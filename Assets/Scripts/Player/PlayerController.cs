@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour, IKillable
     static readonly int SwimCycleHash = Animator.StringToHash("SwimCycle");
     static readonly int SwimPoseHash = Animator.StringToHash("SwimPose");
     static readonly int GroundedHash = Animator.StringToHash("IsGrounded");
+    static readonly int PoisonedHash = Animator.StringToHash("IsPoisoned");
 
     [Header("Death")]
     [SerializeField] Shell shellPrefab;                        // Shell.prefab 연결
@@ -344,6 +345,8 @@ public class PlayerController : MonoBehaviour, IKillable
         animator.SetBool(GroundedHash, !rising && airTime < animGroundGrace);
         animator.SetFloat(SpeedHash, Mathf.Abs(rb.linearVelocity.x - (carryByDisplacement && !jumping ? 0f : groundVelocity.x)));
         animator.SetBool(GroundedHash, grounded);
+        // 독 코루틴이 도는 동안 = 중독 상태 (사망하거나 Die()에서 정지되면 false)
+        animator.SetBool(PoisonedHash, poisonRoutine != null);
 
         if (jumping)
         {
@@ -705,6 +708,14 @@ public class PlayerController : MonoBehaviour, IKillable
 
         if (isDead) yield break;
         Die(DeathType.poison);
+    }
+
+    // 테스트용: 인스펙터에서 PlayerController 컴포넌트의 ⋮ 메뉴 → "Test: Poison" (플레이 모드에서만)
+    [ContextMenu("Test: Poison")]
+    void TestPoison()
+    {
+        if (!Application.isPlaying || isDead || poisonRoutine != null) return;
+        poisonRoutine = StartCoroutine(PoisonRoutine());
     }
 
     // 사망 확정: shell 생성 → 영혼세계 진입 (영혼세계가 없으면 잠시 뒤 부활)
