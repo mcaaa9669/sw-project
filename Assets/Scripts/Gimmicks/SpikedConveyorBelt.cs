@@ -11,6 +11,10 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     [SerializeField, Tooltip("Distance between roller centers at Scale X = 1. Changing Scale X also adjusts only the length.")]
     [Range(0.75f, 24f)] float straightLength = 7.75f;
     [SerializeField] float speed = 1.2f;
+    [SerializeField, Range(1f, 1.5f), Tooltip("Local height of shells caught on this belt. On its side, this becomes extra width.")]
+    float attachedShellHeightScale = 1f;
+
+    public float AttachedShellHeightScale => attachedShellHeightScale;
     [SerializeField] Sprite tread;
     [SerializeField] Sprite roller;
     [SerializeField] SpriteRenderer toothPrefab;

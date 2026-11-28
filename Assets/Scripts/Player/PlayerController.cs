@@ -421,14 +421,15 @@ public class PlayerController : MonoBehaviour, IKillable
                 continue;
 
             MovingPlatform platform = floor.GetComponentInParent<MovingPlatform>();
-            float supportedWidth = bounds.extents.x * (platform != null ? 1f : 0.5f);
+            Shell shell = floor.GetComponentInParent<Shell>();
+            bool onConveyorShell = shell != null && shell.IsAttachedToConveyor;
+            float supportedWidth = bounds.extents.x * (platform != null || onConveyorShell ? 1f : 0.5f);
             if (Mathf.Abs(contact.point.x - bounds.center.x) > supportedWidth + 0.01f)
                 continue;
 
             grounded = true;
 
             onTerrain |= floor.gameObject.layer == terrainLayer;
-            Shell shell = floor.GetComponentInParent<Shell>();
             if (shell != null)
                 groundedShell = shell;
 
@@ -441,6 +442,11 @@ public class PlayerController : MonoBehaviour, IKillable
                 groundSawShell = floor.attachedRigidbody != null
                     ? floor.attachedRigidbody.transform
                     : floor.transform;
+            }
+            else if (onConveyorShell)
+            {
+                groundVelocity = shell.ConveyorVelocity;
+                groundSawShell = shell.transform;
             }
             else if (platform != null)
             {
