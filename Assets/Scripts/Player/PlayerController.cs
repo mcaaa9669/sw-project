@@ -659,7 +659,7 @@ public class PlayerController : MonoBehaviour, IKillable
         Kill(deathType, null);
     }
 
-    public void Kill(DeathType deathType, Transform spikeAnchor)
+    public void Kill(DeathType deathType, Transform spikeAnchor, Transform shellSeat = null)
     {
         if (isSoul && deathType == DeathType.Fall)
         {
@@ -680,7 +680,7 @@ public class PlayerController : MonoBehaviour, IKillable
             case DeathType.saw:
             case DeathType.Icicle:
             case DeathType.Fall:
-                Die(deathType, spikeAnchor);
+                Die(deathType, spikeAnchor, shellSeat);
                 break;
 
             case DeathType.poison:
@@ -689,7 +689,7 @@ public class PlayerController : MonoBehaviour, IKillable
                 break;
 
             case DeathType.DeadZone:
-                Die(deathType, spikeAnchor);
+                Die(deathType, spikeAnchor, shellSeat);
                 break;
 
             default:
@@ -708,7 +708,7 @@ public class PlayerController : MonoBehaviour, IKillable
     }
 
     // 사망 확정: shell 생성 → 영혼세계 진입 (영혼세계가 없으면 잠시 뒤 부활)
-    void Die(DeathType deathType, Transform spikeAnchor = null)
+    void Die(DeathType deathType, Transform spikeAnchor = null, Transform shellSeat = null)
     {
         isDead = true;
 
@@ -726,7 +726,7 @@ public class PlayerController : MonoBehaviour, IKillable
         rb.linearVelocity = Vector2.zero;
 
         // shell을 먼저 만들어야, 영혼세계 진입 시 현실세계와 함께 멈춤
-        Shell shell = SpawnShellFor(deathType, spikeAnchor);
+        Shell shell = SpawnShellFor(deathType, spikeAnchor, shellSeat);
         if (shell == null)
             SHELLSoundAuto.PlayDeath();
 
@@ -762,7 +762,7 @@ public class PlayerController : MonoBehaviour, IKillable
     }
 
     // 사망 종류별 shell 생성 (shell이 없는 사망은 null)
-    Shell SpawnShellFor(DeathType deathType, Transform spikeAnchor)
+    Shell SpawnShellFor(DeathType deathType, Transform spikeAnchor, Transform shellSeat)
     {
         if (shellPrefab == null) return null;
 
@@ -772,7 +772,7 @@ public class PlayerController : MonoBehaviour, IKillable
             case DeathType.saw when spikeAnchor != null:
                 {
                     Shell shell = SpawnShell();
-                    shell.OnSpikeDeath(spikeAnchor);      // 그 자리에 고정
+                    shell.OnSpikeDeath(spikeAnchor, shellSeat);      // 그 자리에 고정
                     return shell;
                 }
             case DeathType.poison:

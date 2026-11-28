@@ -48,7 +48,7 @@ public class Shell : MonoBehaviour
     void Awake() => rb = GetComponent<Rigidbody2D>();
 
     // ����: ���� ��ġ�� ����
-    public void OnSpikeDeath(Transform spikeAnchor = null)
+    public void OnSpikeDeath(Transform spikeAnchor = null, Transform shellSeat = null)
     {
         if (spikeAnchor == null)
         {
@@ -62,6 +62,18 @@ public class Shell : MonoBehaviour
         rb.freezeRotation = false;
 
         transform.SetParent(spikeAnchor, true);
+        if (shellSeat == null)
+            return;
+
+        transform.rotation = shellSeat.rotation;
+        Vector3 baseOffset = Vector3.zero;
+        if (TryGetComponent<BoxCollider2D>(out var box))
+        {
+            Vector2 underside = box.offset - Vector2.up * (box.size.y * 0.5f);
+            baseOffset = transform.TransformVector(underside);
+        }
+
+        transform.position = shellSeat.position - baseOffset;
     }
 
     // ������: ���� ��Ģ�� ���� �������ų� ���ο��� �̲�����
