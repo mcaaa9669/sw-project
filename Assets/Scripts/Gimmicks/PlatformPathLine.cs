@@ -1,9 +1,9 @@
 using UnityEngine;
 
 // 이동 발판의 경로를 게임 화면에 점선으로 표시
-// - MovingPlatform이 붙은 오브젝트에 같이 붙임 (설정 없이 바로 동작)
-// - 경로는 MovingPlatform의 Points를 그대로 사용 (Loop면 닫힌 선, PingPong이면 열린 선)
-// - 선은 발판과 따로 떨어진 오브젝트로 만들어서, 발판이 움직여도 제자리에 남음
+// - MovingPlatform과 같은 오브젝트에 붙임
+// - 선은 MovingPlatform의 마커(Start Point → Points) 위치에 그대로 그려짐 (Loop면 닫힌 선)
+// - 마커는 플레이 시작 순간 위치로 고정되므로, 발판이 움직여도 선은 제자리에 남음
 [RequireComponent(typeof(MovingPlatform))]
 public class PlatformPathLine : MonoBehaviour
 {
@@ -13,16 +13,11 @@ public class PlatformPathLine : MonoBehaviour
     [SerializeField] bool dashed = true;
     [SerializeField, Min(0.05f)] float dashLength = 0.2f;   // 점선 한 칸 길이
 
-    [Header("위치 조정 (실제 이동 경로는 그대로, 보이는 선만 옮김)")]
-    [SerializeField] Vector2 offset = Vector2.zero;
-    [SerializeField] Transform visualStart;
-    [SerializeField] Transform visualEnd;
-
     [Header("지점 표시")]
     [SerializeField] bool showPoints = true;
     [SerializeField, Min(0.01f)] float pointSize = 0.18f;
 
-    [Header("그리는 순서 (해제하면 발판 바로 뒤에 그림)")]
+    [Header("그리기 순서 (해제하면 발판 바로 뒤에 그림)")]
     [SerializeField] bool overrideSorting = false;
     [SerializeField] string sortingLayerName = "Default";
     [SerializeField] int sortingOrder = 0;
@@ -31,18 +26,14 @@ public class PlatformPathLine : MonoBehaviour
     [SerializeField] Material material;
 
     GameObject pathRoot;
-    MovingPlatform platform;
-    LineRenderer line;
-    Vector2 displayedOffset;
 
     void Start()
     {
-        platform = GetComponent<MovingPlatform>();
-        Vector2[] path = GetDisplayPath(platform);
+        var platform = GetComponent<MovingPlatform>();
+        Vector2[] path = platform.GetPathPoints();
         if (path.Length < 2) return;
-        for (int i = 0; i < path.Length; i++) path[i] += offset;
 
-        // 그리는 순서: 발판 렌더러 바로 뒤
+        // 그리기 순서: 발판 렌더러 바로 뒤
         int layerId = SortingLayer.NameToID(sortingLayerName);
         int order = sortingOrder;
         if (!overrideSorting)
@@ -58,9 +49,9 @@ public class PlatformPathLine : MonoBehaviour
         pathRoot = new GameObject($"{name}_Path");
 
         // 선
-        var lr = line = pathRoot.AddComponent<LineRenderer>();
+        var lr = pathRoot.AddComponent<LineRenderer>();
         lr.useWorldSpace = true;
-        lr.loop = !HasVisualPath && platform.IsLoop;
+        lr.loop = platform.IsLoop;
         lr.positionCount = path.Length;
         for (int i = 0; i < path.Length; i++)
             lr.SetPosition(i, new Vector3(path[i].x, path[i].y, 0f));
@@ -101,42 +92,6 @@ public class PlatformPathLine : MonoBehaviour
                 sr.sortingOrder = order;
             }
         }
-
-        displayedOffset = offset;
-        platform.PathChanged += RefreshPath;
-    }
-
-    void LateUpdate()
-    {
-        if (line == null) return;
-
-        if (displayedOffset != offset ||
-            (HasVisualPath && ((Vector2)line.GetPosition(0) != (Vector2)visualStart.position + offset ||
-                               (Vector2)line.GetPosition(1) != (Vector2)visualEnd.position + offset)))
-            RefreshPath();
-    }
-
-    internal bool HasVisualPath => visualStart != null && visualEnd != null;
-
-    Vector2[] GetDisplayPath(MovingPlatform source)
-    {
-        if (HasVisualPath)
-            return new Vector2[] { visualStart.position, visualEnd.position };
-
-        return source.GetPathPoints();
-    }
-
-    void RefreshPath()
-    {
-        Vector2[] path = GetDisplayPath(platform);
-        for (int i = 0; i < path.Length; i++)
-        {
-            Vector2 position = path[i] + offset;
-            line.SetPosition(i, position);
-            if (i < pathRoot.transform.childCount)
-                pathRoot.transform.GetChild(i).position = position;
-        }
-        displayedOffset = offset;
     }
 
     Material CreateMaterial()
@@ -160,54 +115,6 @@ public class PlatformPathLine : MonoBehaviour
         return tex;
     }
 
-    // 씬 뷰 미리보기: 발판을 선택하면 실제로 그려질 선 위치를 노란색으로 표시
-    void OnDrawGizmos()
-    {
-        if (Application.isPlaying || !HasVisualPath) return;
-
-        Vector2 start = (Vector2)visualStart.position + offset;
-        Vector2 end = (Vector2)visualEnd.position + offset;
-        Gizmos.color = color;
-        if (dashed)
-        {
-            float distance = Vector2.Distance(start, end);
-            float segment = Mathf.Max(0.05f, dashLength);
-            for (float along = 0f; along < distance; along += segment * 2f)
-            {
-                Vector2 a = Vector2.Lerp(start, end, along / distance);
-                Vector2 b = Vector2.Lerp(start, end, (along + segment) / distance);
-                Gizmos.DrawLine(a, b);
-            }
-        }
-        else
-        {
-            Gizmos.DrawLine(start, end);
-        }
-
-        if (showPoints)
-        {
-            Gizmos.DrawCube(start, Vector3.one * pointSize);
-            Gizmos.DrawCube(end, Vector3.one * pointSize);
-        }
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        if (HasVisualPath) return;
-
-        var platform = GetComponent<MovingPlatform>();
-        if (platform == null) return;
-
-        Vector2[] path = GetDisplayPath(platform);
-        if (path.Length < 2) return;
-
-        Gizmos.color = Color.yellow;
-        for (int i = 0; i < path.Length - 1; i++)
-            Gizmos.DrawLine(path[i] + offset, path[i + 1] + offset);
-        if (!HasVisualPath && platform.IsLoop)
-            Gizmos.DrawLine(path[^1] + offset, path[0] + offset);
-    }
-
     void OnEnable()
     {
         if (pathRoot != null) pathRoot.SetActive(true);
@@ -220,7 +127,6 @@ public class PlatformPathLine : MonoBehaviour
 
     void OnDestroy()
     {
-        if (platform != null) platform.PathChanged -= RefreshPath;
         if (pathRoot != null) Destroy(pathRoot);
     }
 }
