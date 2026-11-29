@@ -34,6 +34,15 @@ public static class SHELLJungyoonVFXSetup
         Debug.Log("SHELL Jungyoon VFX: Stage01 impact and device prefabs ready.");
     }
 
+    [MenuItem("SHELL/Jungyoon VFX/Build Stage02 Effects")]
+    public static void BuildStage02Effects()
+    {
+        BuildPrefab("FX_Stage02IcicleHit", ImportFrames("FX_Stage02IcicleHit"), 0.36f, 26);
+        BuildPrefab("FX_Stage02LaserSelect", ImportFrames("FX_Stage02LaserSelect"), 0.24f, 26);
+        AssetDatabase.SaveAssets();
+        Debug.Log("SHELL Jungyoon VFX: Stage02 effect prefabs ready.");
+    }
+
     [MenuItem("SHELL/Jungyoon VFX/Build Stage Effects")]
     public static void BuildStageEffects()
     {

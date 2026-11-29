@@ -11,9 +11,11 @@ public class LaserSensor : MonoBehaviour
     [SerializeField] LaserSignal.State laserId = LaserSignal.State.Laser0;   // 1번 레이저는 Laser1로
 
     float lastToggleTime = float.NegativeInfinity;
+    Collider2D beam;
 
     void Awake()
     {
+        beam = GetComponent<Collider2D>();
         if (signal == null)
             signal = FindFirstObjectByType<LaserSignal>();
     }
@@ -24,6 +26,13 @@ public class LaserSensor : MonoBehaviour
         if (other.GetComponentInParent<Shell>() == null) return;
 
         lastToggleTime = Time.time;
+        LaserSignal.State previous = signal.CurrentState;
         signal.Select(laserId);
+        if (signal.CurrentState == previous || signal.CurrentState != laserId)
+            return;
+
+        Vector2 contact = beam.ClosestPoint(other.bounds.center);
+        SHELLJungyoonVFXRuntime.PlayLaserSelection(gameObject.scene,
+            new Vector3(contact.x, contact.y, transform.position.z), laserId);
     }
 }
