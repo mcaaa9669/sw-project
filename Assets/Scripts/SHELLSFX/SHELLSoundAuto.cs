@@ -69,7 +69,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             MenuConfirmClip, "11_footstep_stone_01", "11_footstep_stone_02",
             "corpse_spawn", "corpse_step", IcicleHitClip, LaserSelectClip,
             "stage02_platform_start", "stage02_platform_stop", "stage02_rock_rattle", "stage02_rock_start",
-            "stage02_drain_loop", "stage02_wall_open", "stage02_wall_close", "stage02_lever_on", "stage02_lever_off"
+            "stage02_drain_loop", "stage02_drain_finish", "stage02_wall_open", "stage02_wall_close", "stage02_lever_on", "stage02_lever_off"
         };
         foreach (string name in clipNames)
         {

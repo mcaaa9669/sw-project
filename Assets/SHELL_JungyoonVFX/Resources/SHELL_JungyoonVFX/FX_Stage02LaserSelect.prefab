@@ -114,7 +114,7 @@ MonoBehaviour:
   - {fileID: 252934775, guid: c5e1932bdea8543baae64e305369448a, type: 3}
   - {fileID: 1636292732, guid: c5e1932bdea8543baae64e305369448a, type: 3}
   frameRenderer: {fileID: 0}
-  duration: 0.24
+  duration: 0.32
   destroyAtEnd: 1
   effectEnabled: 1
   intensity: 1

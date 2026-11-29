@@ -144,7 +144,9 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
         if (player == null)
             player = FindFirstObjectByType<PlayerController>();
 
-        if (player != null)
+        if (player == null)
+            return;
+        if (!SHELLStage02Feedback.SoulShift(player, previousWorld == WorldType.Spirit))
             Spawn(SoulPrefabPath, ref soulPrefab, ref soulPrefabChecked, player.transform.position);
     }
 

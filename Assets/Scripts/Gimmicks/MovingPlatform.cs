@@ -47,6 +47,10 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     bool moving;
     bool stage02Feedback;
     bool rockDrive;
+    bool chargePrimed;
+    Vector2 feedbackDirection;
+    internal bool FeedbackMoving => moving;
+    internal Vector2 FeedbackDirection => feedbackDirection;
     Renderer feedbackRenderer;
     bool wasInMotion;
     bool paused;
@@ -108,8 +112,20 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     }
 
     // 레버 등에서 연결
-    public void StartMoving() => moving = true;
-    public void StopMoving() => moving = false;
+    public void StartMoving()
+    {
+        bool starting = !moving;
+        moving = true;
+        if (starting && stage02Feedback && !paused && waitTimer <= 0f &&
+            route != null && route.Length > 1 && rb.position != route[targetIndex])
+            PrimeMotionFeedback();
+    }
+
+    public void StopMoving()
+    {
+        moving = false;
+        chargePrimed = false;
+    }
 
     // 경로를 화면에 그릴 때 사용 (발판 중심 기준 월드 좌표)
     public bool IsLoop => mode == PathMode.Loop;
@@ -172,7 +188,11 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
         {
             UpdateMotionFeedback(false);
             if (moving)
+            {
                 waitTimer -= Time.fixedDeltaTime;
+                if (stage02Feedback && waitTimer > 0f && waitTimer <= 0.13f)
+                    PrimeMotionFeedback();
+            }
             if (stabilizeShellRiders)
                 SyncShellRiders(Vector2.zero);
             return;
@@ -237,7 +257,20 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     {
         if (!stage02Feedback || inMotion == wasInMotion) return;
         wasInMotion = inMotion;
+        if (inMotion)
+        {
+            feedbackDirection = Velocity.normalized;
+            PrimeMotionFeedback();
+            chargePrimed = false;
+        }
         SHELLStage02Feedback.PlatformMotion(this, inMotion, rockDrive);
+    }
+
+    void PrimeMotionFeedback()
+    {
+        if (chargePrimed) return;
+        chargePrimed = true;
+        SHELLStage02Feedback.PlatformCharge(this, rockDrive);
     }
 
     // 올라탄 시체를 발판이 움직인 만큼 같이 옮김 (플레이어는 PlayerController가 처리)

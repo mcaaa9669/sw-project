@@ -38,7 +38,7 @@ public static class SHELLJungyoonVFXSetup
     public static void BuildStage02Effects()
     {
         BuildPrefab("FX_Stage02IcicleHit", ImportFrames("FX_Stage02IcicleHit"), 0.36f, 26);
-        BuildPrefab("FX_Stage02LaserSelect", ImportFrames("FX_Stage02LaserSelect"), 0.24f, 26);
+        BuildPrefab("FX_Stage02LaserSelect", ImportFrames("FX_Stage02LaserSelect"), 0.32f, 26);
         BuildPrefab("FX_Stage02MotionStart", ImportFrames("FX_Stage02MotionStart"), 0.30f, 8);
         BuildPrefab("FX_Stage02MotionStop", ImportFrames("FX_Stage02MotionStop"), 0.32f, 8);
         BuildPrefab("FX_Stage02RockPulse", ImportFrames("FX_Stage02RockPulse"), 0.38f, 8);
@@ -47,8 +47,28 @@ public static class SHELLJungyoonVFXSetup
         BuildPrefab("FX_Stage02LeverOn", ImportFrames("FX_Stage02LeverOn"), 0.32f, 9);
         BuildPrefab("FX_Stage02LeverOff", ImportFrames("FX_Stage02LeverOff"), 0.30f, 9);
         BuildPrefab("FX_Stage02SpiritReveal", ImportFrames("FX_Stage02SpiritReveal"), 0.44f, 8);
+        BuildPrefab("FX_Stage02SignalArrival", ImportFrames("FX_Stage02SignalArrival"), 0.24f, 25);
+        BuildPrefab("FX_Stage02MotionCharge", ImportFrames("FX_Stage02MotionCharge"), 0.16f, 8);
+        BuildPrefab("FX_Stage02SoulWave", ImportFrames("FX_Stage02SoulWave"), 0.60f, 24);
+        BuildPrefab("FX_Stage02DrainFinish", ImportFrames("FX_Stage02DrainFinish"), 0.54f, 8);
+        BuildStage02Trace(ImportFrames("FX_Stage02EnergyPixel"));
         AssetDatabase.SaveAssets();
         Debug.Log("SHELL Jungyoon VFX: Stage02 effect prefabs ready.");
+    }
+
+    private static void BuildStage02Trace(Sprite[] pixels)
+    {
+        CreatePrefabIfMissing("FX_Stage02EnergyTrace", root =>
+        {
+            SHELLStage02EnergyTrace trace = root.AddComponent<SHELLStage02EnergyTrace>();
+            SpriteRenderer[] sparks = new SpriteRenderer[16];
+            for (int i = 0; i < sparks.Length; i++)
+            {
+                sparks[i] = AddSprite(root.transform, $"Spark {i + 1}", pixels[(i / 2) % pixels.Length], 25);
+                sparks[i].enabled = false;
+            }
+            AssignRenderers(trace, "sparks", sparks);
+        });
     }
 
     [MenuItem("SHELL/Jungyoon VFX/Build Stage Effects")]

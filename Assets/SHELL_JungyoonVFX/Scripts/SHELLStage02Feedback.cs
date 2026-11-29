@@ -11,13 +11,25 @@ public static class SHELLStage02Feedback
 
     public static bool AppliesTo(Component source) => source.gameObject.scene.name == "Stage02";
 
+    public static void PlatformCharge(MovingPlatform platform, bool rock)
+    {
+        Color tint = rock ? new Color(1f, 0.64f, 0.34f) : new Color(0.51f, 0.91f, 1f);
+        GameObject glow = Burst(platform, "MotionCharge", Edge(platform, false), rock ? 0.9f : 0.74f, tint);
+        if (glow != null)
+            glow.transform.SetParent(platform.transform, true);
+    }
+
     public static void PlatformMotion(MovingPlatform platform, bool starting, bool rock)
     {
         if (!AppliesTo(platform)) return;
         Vector3 edge = Edge(platform, false);
         string effect = rock && starting ? "RockPulse" : starting ? "MotionStart" : "MotionStop";
         string sound = rock && starting ? "stage02_rock_start" : starting ? "stage02_platform_start" : "stage02_platform_stop";
-        Burst(platform, effect, edge, rock ? 0.9f : 0.68f);
+        Vector2 direction = platform.FeedbackDirection;
+        float tilt = Mathf.Clamp(direction.x * (starting ? -16f : 16f), -16f, 16f);
+        Color? tint = rock && !starting ? new Color(1f, 0.66f, 0.38f) : null;
+        bool flip = starting ? direction.y < -0.4f : direction.y > 0.4f;
+        Burst(platform, effect, edge, rock ? 0.9f : 0.74f, tint, flip, tilt);
         Cue(sound, edge, rock ? 0.42f : 0.38f);
     }
 
@@ -59,7 +71,36 @@ public static class SHELLStage02Feedback
         Vector3 center = rock.transform.position;
         if (rock.GetComponentInChildren<Renderer>() is Renderer visual)
             center = visual.bounds.center;
-        Burst(rock, "SpiritReveal", center, 0.74f);
+        Burst(rock, "SpiritReveal", center, 0.76f);
+    }
+
+    public static bool SoulShift(PlayerController player, bool entering)
+    {
+        if (!AppliesTo(player)) return false;
+        Color tint = entering ? new Color(0.87f, 0.68f, 1f) : new Color(0.62f, 0.98f, 1f);
+        GameObject wave = Burst(player, "SoulWave", player.transform.position, 1.06f, tint, !entering);
+        if (entering)
+        {
+            foreach (Lever lever in Object.FindObjectsByType<Lever>(FindObjectsSortMode.None))
+            {
+                if (lever.gameObject.scene != player.gameObject.scene ||
+                    !lever.TryGetComponent(out WorldObject visibility) ||
+                    visibility.Visible != WorldObject.VisibleIn.SpiritOnly)
+                    continue;
+
+                Renderer plate = lever.GetComponentInChildren<Renderer>();
+                Burst(lever, "SpiritReveal", plate != null ? plate.bounds.center : lever.transform.position, 0.60f);
+            }
+        }
+        return wave != null;
+    }
+
+    public static void DrainFinished(PoisonLower drain, Vector3 position, AudioSource loop)
+    {
+        GameObject finish = Burst(drain, "DrainFinish", position, 0.79f);
+        if (finish != null && loop != null && loop.isPlaying && loop.clip != null)
+            finish.AddComponent<SHELLStage02DrainTail>().FadeFrom(loop);
+        Cue("stage02_drain_finish", position, 0.29f);
     }
 
     public static void UpdateDrainLoop(PoisonLower drain, ref AudioSource source, Vector3 position, bool running)
@@ -115,7 +156,8 @@ public static class SHELLStage02Feedback
             SHELLSoundAuto.PlayStage02Cue(key, volume * gain);
     }
 
-    private static void Burst(Component owner, string name, Vector3 position, float scale, Color? tint = null, bool flip = false)
+    internal static GameObject Burst(Component owner, string name, Vector3 position, float scale,
+        Color? tint = null, bool flip = false, float angle = 0f)
     {
         if (!prefabs.TryGetValue(name, out GameObject prefab) || prefab == null)
         {
@@ -125,9 +167,9 @@ public static class SHELLStage02Feedback
 
         if (prefab == null || !prefab.activeSelf ||
             !prefab.TryGetComponent(out SHELLVFXFramePlayer player) || !player.CanPlay)
-            return;
+            return null;
 
-        GameObject effect = Object.Instantiate(prefab, position, Quaternion.identity);
+        GameObject effect = Object.Instantiate(prefab, position, Quaternion.Euler(0f, 0f, angle));
         if (effect.scene != owner.gameObject.scene)
             SceneManager.MoveGameObjectToScene(effect, owner.gameObject.scene);
         effect.transform.localScale = new Vector3(scale, scale, 1f);
@@ -136,5 +178,6 @@ public static class SHELLStage02Feedback
             if (tint.HasValue) visual.color *= tint.Value;
             visual.flipY = flip;
         }
+        return effect;
     }
 }

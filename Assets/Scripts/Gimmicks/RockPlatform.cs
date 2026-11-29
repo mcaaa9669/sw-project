@@ -26,6 +26,7 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
     MovingPlatform platform;
     bool pressureControlled;
     bool pressureHeld;
+    internal bool FeedbackPressureHeld => pressureHeld;
     Vector2 pressureRattleCenter;
     Rigidbody2D rb;
     Vector2 checkOffset;

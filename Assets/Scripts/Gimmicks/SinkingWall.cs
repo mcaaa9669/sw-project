@@ -12,6 +12,7 @@ public class SinkingWall : MonoBehaviour, IWorldPausable
     Vector3 upPosition;
     internal Vector3 ClosedPosition => upPosition;     // 원래 위치
     Vector3 target;
+    internal Vector3 FeedbackTarget => target;
     bool paused;
     bool openingSoundPending;
     bool activationVfxPlayed;

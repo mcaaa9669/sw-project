@@ -1,0 +1,388 @@
+fileFormatVersion: 2
+guid: 4a56cf8ff34864ddf96662989f025ee4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2516208459587242264
+    second: FX_Stage02SignalArrival_0
+  - first:
+      213: 5638502260265747267
+    second: FX_Stage02SignalArrival_1
+  - first:
+      213: -741363302619444725
+    second: FX_Stage02SignalArrival_2
+  - first:
+      213: -2584572221431477924
+    second: FX_Stage02SignalArrival_3
+  - first:
+      213: -8288825776634206239
+    second: FX_Stage02SignalArrival_4
+  - first:
+      213: -6967699678136766722
+    second: FX_Stage02SignalArrival_5
+  - first:
+      213: 6990268071095705182
+    second: FX_Stage02SignalArrival_6
+  - first:
+      213: 3145772978857925805
+    second: FX_Stage02SignalArrival_7
+  - first:
+      213: 6841608305585143684
+    second: FX_Stage02SignalArrival_8
+  - first:
+      213: -5679589232359727142
+    second: FX_Stage02SignalArrival_9
+  - first:
+      213: 692176834399241679
+    second: FX_Stage02SignalArrival_10
+  - first:
+      213: -3446430945079344278
+    second: FX_Stage02SignalArrival_11
+  - first:
+      213: 6409999039815203640
+    second: FX_Stage02SignalArrival_12
+  - first:
+      213: -2407874476313851866
+    second: FX_Stage02SignalArrival_13
+  - first:
+      213: 7071384506879567210
+    second: FX_Stage02SignalArrival_14
+  - first:
+      213: 1311298870588714726
+    second: FX_Stage02SignalArrival_15
+  - first:
+      213: 8352466250851283004
+    second: FX_Stage02SignalArrival_16
+  - first:
+      213: -7456654078851917398
+    second: FX_Stage02SignalArrival_17
+  - first:
+      213: -1361610677452710222
+    second: FX_Stage02SignalArrival_18
+  - first:
+      213: 6500551656594611921
+    second: FX_Stage02SignalArrival_19
+  - first:
+      213: 1947084414952506662
+    second: FX_Stage02SignalArrival_20
+  - first:
+      213: 985863087609996108
+    second: FX_Stage02SignalArrival_21
+  - first:
+      213: 5884016543165544883
+    second: FX_Stage02SignalArrival_22
+  - first:
+      213: 7222646371139087058
+    second: FX_Stage02SignalArrival_23
+  - first:
+      213: 8396799095734530470
+    second: FX_Stage02SignalArrival_24
+  - first:
+      213: 8044917536554290273
+    second: FX_Stage02SignalArrival_25
+  - first:
+      213: -2135767029823439893
+    second: FX_Stage02SignalArrival_26
+  - first:
+      213: -7433359853609132717
+    second: FX_Stage02SignalArrival_27
+  - first:
+      213: -4683867376189319643
+    second: FX_Stage02SignalArrival_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_Stage02SignalArrival_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9a6952140bd64f5aa555b49af86e2e1
+      internalID: 266830080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SignalArrival_01
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b81d01b1b63434cb1aa85108aace3dd2
+      internalID: 254356635
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SignalArrival_02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02e7c8b4903d64108b22bca5491a04a4
+      internalID: -639818275
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SignalArrival_03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70d2e9288f92148958203c412e854173
+      internalID: -1955703240
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SignalArrival_04
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8235d2343e843454b97292266f8dce54
+      internalID: -18518894
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SignalArrival_05
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b4948ba967b1469e8040ee9168267ba
+      internalID: 1226534710
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SignalArrival_06
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d75ab8d214e5f4ac9a5b3bd654c05aba
+      internalID: -1363003368
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SignalArrival_07
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b2ce0af5551f46f0b60ccf5abc24481
+      internalID: 1307965951
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: b508c06fec70441d8ae1d6fe5ff87ecf
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FX_Stage02SignalArrival_00: 266830080
+      FX_Stage02SignalArrival_01: 254356635
+      FX_Stage02SignalArrival_02: -639818275
+      FX_Stage02SignalArrival_03: -1955703240
+      FX_Stage02SignalArrival_04: -18518894
+      FX_Stage02SignalArrival_05: 1226534710
+      FX_Stage02SignalArrival_06: -1363003368
+      FX_Stage02SignalArrival_07: 1307965951
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

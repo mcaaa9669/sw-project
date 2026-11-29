@@ -20,6 +20,9 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
     PixelWater water;
     float targetFill;
     bool lowering;
+    internal bool FeedbackLowering => lowering;
+    internal Vector3 SurfaceCenter => water != null
+        ? water.transform.TransformPoint(0f, water.TopPosLocal, 0f) : transform.position;
     bool stage02Feedback;
     float bubbleDelay;
     int bubbleSide = 1;
@@ -69,13 +72,16 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
         water.fill = Mathf.MoveTowards(water.fill, targetFill, lowerSpeed / height * Time.deltaTime);
         water.Refresh();    // 메시·콜라이더·부력을 새 수위에 맞춤
 
-        if (stage02Feedback)
+        bool finished = Mathf.Approximately(water.fill, targetFill);
+        if (stage02Feedback && !finished)
             UpdateDrainFeedback(water.fill < previousFill);
 
-        if (Mathf.Approximately(water.fill, targetFill))
+        if (finished)
         {
             lowering = false;
             done = true;
+            if (stage02Feedback && water.fill < previousFill)
+                SHELLStage02Feedback.DrainFinished(this, SurfaceCenter, drainAudio);
             if (drainAudio != null) drainAudio.Stop();
 
             if (hideWhenEmpty && targetFill <= 0f)
@@ -86,7 +92,7 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
     void UpdateDrainFeedback(bool flowing)
     {
         Transform surface = water.transform;
-        Vector3 center = surface.TransformPoint(0f, water.TopPosLocal, 0f);
+        Vector3 center = SurfaceCenter;
         SHELLStage02Feedback.UpdateDrainLoop(this, ref drainAudio, center, flowing);
         if (!flowing) return;
 

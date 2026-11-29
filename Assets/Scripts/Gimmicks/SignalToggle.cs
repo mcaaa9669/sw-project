@@ -9,6 +9,7 @@ public class SignalToggle : MonoBehaviour
 {
     [SerializeField] LaserSignal signal;
     [SerializeField] SpriteRenderer indicator;
+    internal SpriteRenderer Indicator => indicator;
     [SerializeField] Sprite indicatorOff;
     [SerializeField] Sprite indicatorOn;
 
