@@ -39,6 +39,14 @@ public static class SHELLJungyoonVFXSetup
     {
         BuildPrefab("FX_Stage02IcicleHit", ImportFrames("FX_Stage02IcicleHit"), 0.36f, 26);
         BuildPrefab("FX_Stage02LaserSelect", ImportFrames("FX_Stage02LaserSelect"), 0.24f, 26);
+        BuildPrefab("FX_Stage02MotionStart", ImportFrames("FX_Stage02MotionStart"), 0.30f, 8);
+        BuildPrefab("FX_Stage02MotionStop", ImportFrames("FX_Stage02MotionStop"), 0.32f, 8);
+        BuildPrefab("FX_Stage02RockPulse", ImportFrames("FX_Stage02RockPulse"), 0.38f, 8);
+        BuildPrefab("FX_Stage02DrainBubbles", ImportFrames("FX_Stage02DrainBubbles"), 0.48f, 8);
+        BuildPrefab("FX_Stage02WallScrape", ImportFrames("FX_Stage02WallScrape"), 0.42f, 8);
+        BuildPrefab("FX_Stage02LeverOn", ImportFrames("FX_Stage02LeverOn"), 0.32f, 9);
+        BuildPrefab("FX_Stage02LeverOff", ImportFrames("FX_Stage02LeverOff"), 0.30f, 9);
+        BuildPrefab("FX_Stage02SpiritReveal", ImportFrames("FX_Stage02SpiritReveal"), 0.44f, 8);
         AssetDatabase.SaveAssets();
         Debug.Log("SHELL Jungyoon VFX: Stage02 effect prefabs ready.");
     }

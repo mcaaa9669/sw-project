@@ -9,15 +9,20 @@ public class SinkingWall : MonoBehaviour, IWorldPausable
 
     [SerializeField] bool moveInSpiritWorld;
 
-    Vector3 upPosition;     // 원래 위치
+    Vector3 upPosition;
+    internal Vector3 ClosedPosition => upPosition;     // 원래 위치
     Vector3 target;
     bool paused;
     bool openingSoundPending;
     bool activationVfxPlayed;
+    bool stage02Feedback;
+    bool wasMoving;
+    Vector3 lastMotionTarget;
 
     void Awake()
     {
         upPosition = transform.position;
+        stage02Feedback = SHELLStage02Feedback.AppliesTo(this);
         target = upPosition;
     }
 
@@ -56,6 +61,15 @@ public class SinkingWall : MonoBehaviour, IWorldPausable
         Vector3 current = transform.position;
         Vector3 next = Vector3.MoveTowards(current, target, speed * Time.deltaTime);
         transform.position = next;
+        if (stage02Feedback)
+        {
+            bool moving = !next.Equals(current);
+            if (moving && (!wasMoving || lastMotionTarget != target))
+                SHELLStage02Feedback.WallMotion(this, target == upPosition, next.y > current.y);
+            wasMoving = moving;
+            lastMotionTarget = target;
+            return;
+        }
         if (openingSoundPending && !next.Equals(current))
         {
             openingSoundPending = false;

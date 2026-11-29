@@ -35,6 +35,7 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     public Vector2 Velocity { get; private set; }
     public Vector2 StartPosition => route != null ? route[0] : (Vector2)transform.position;
     public event System.Action PathChanged;
+    internal Vector3 FeedbackCenter => feedbackRenderer != null ? feedbackRenderer.bounds.center : transform.position;
 
     Rigidbody2D rb;
     Vector2[] route;            // transform이 갈 위치. [0] = 출발점
@@ -44,6 +45,10 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     int direction = 1;          // PingPong 전용. 1: 정방향, -1: 역방향
     float waitTimer;
     bool moving;
+    bool stage02Feedback;
+    bool rockDrive;
+    Renderer feedbackRenderer;
+    bool wasInMotion;
     bool paused;
 
     // 발판 위에 올라탄 시체
@@ -53,6 +58,10 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        stage02Feedback = SHELLStage02Feedback.AppliesTo(this);
+        rockDrive = stage02Feedback && TryGetComponent<RockPlatform>(out _);
+        if (stage02Feedback)
+            feedbackRenderer = GetComponentInChildren<Renderer>();
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
 
@@ -161,6 +170,7 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
         if (paused) return;
         if (!moving || waitTimer > 0f)
         {
+            UpdateMotionFeedback(false);
             if (moving)
                 waitTimer -= Time.fixedDeltaTime;
             if (stabilizeShellRiders)
@@ -173,6 +183,7 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
         Vector2 delta = next - current;
 
         Velocity = delta / Time.fixedDeltaTime;
+        UpdateMotionFeedback(delta.sqrMagnitude > 0.00000001f);
         rb.MovePosition(next);
         if (stabilizeShellRiders)
             SyncShellRiders(Velocity);
@@ -220,6 +231,13 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
 
         if (waitAtEveryPoint || isEnd)
             waitTimer = waitTime;
+    }
+
+    void UpdateMotionFeedback(bool inMotion)
+    {
+        if (!stage02Feedback || inMotion == wasInMotion) return;
+        wasInMotion = inMotion;
+        SHELLStage02Feedback.PlatformMotion(this, inMotion, rockDrive);
     }
 
     // 올라탄 시체를 발판이 움직인 만큼 같이 옮김 (플레이어는 PlayerController가 처리)

@@ -1,0 +1,370 @@
+fileFormatVersion: 2
+guid: 0256929bb37aa4140bfa4b07cc3be707
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2963911455442138169
+    second: FX_Stage02WallScrape_0
+  - first:
+      213: -8932178286503622882
+    second: FX_Stage02WallScrape_1
+  - first:
+      213: 7275569057542496125
+    second: FX_Stage02WallScrape_2
+  - first:
+      213: -2583027741182704774
+    second: FX_Stage02WallScrape_3
+  - first:
+      213: 1178644039726520889
+    second: FX_Stage02WallScrape_4
+  - first:
+      213: -6340539022796774268
+    second: FX_Stage02WallScrape_5
+  - first:
+      213: 892726093204983035
+    second: FX_Stage02WallScrape_6
+  - first:
+      213: -8998953265553454390
+    second: FX_Stage02WallScrape_7
+  - first:
+      213: -229469661953799364
+    second: FX_Stage02WallScrape_8
+  - first:
+      213: -3791112644438739268
+    second: FX_Stage02WallScrape_9
+  - first:
+      213: 5176794390308448456
+    second: FX_Stage02WallScrape_10
+  - first:
+      213: -5220652745039386761
+    second: FX_Stage02WallScrape_11
+  - first:
+      213: 1742778912583177573
+    second: FX_Stage02WallScrape_12
+  - first:
+      213: -3217291806993051168
+    second: FX_Stage02WallScrape_13
+  - first:
+      213: 4452361443705587209
+    second: FX_Stage02WallScrape_14
+  - first:
+      213: -4113388408709463616
+    second: FX_Stage02WallScrape_15
+  - first:
+      213: 2262497908916275135
+    second: FX_Stage02WallScrape_16
+  - first:
+      213: -3308948564796360539
+    second: FX_Stage02WallScrape_17
+  - first:
+      213: 8496885917662115580
+    second: FX_Stage02WallScrape_18
+  - first:
+      213: -3539378222110014751
+    second: FX_Stage02WallScrape_19
+  - first:
+      213: -9155036447914080540
+    second: FX_Stage02WallScrape_20
+  - first:
+      213: 245939645632851907
+    second: FX_Stage02WallScrape_21
+  - first:
+      213: -8697905580690754952
+    second: FX_Stage02WallScrape_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_Stage02WallScrape_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39d1acac65c0e4fe4b410820d9aa87d8
+      internalID: 1784362328
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02WallScrape_01
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87ac046ab59d04a6783eb215350090c2
+      internalID: 704463795
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02WallScrape_02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a7e9d5a74ee74dc5aef79115d4089fe
+      internalID: 2026281043
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02WallScrape_03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e02df801d1c4e9aa96018fedd77708
+      internalID: 365782282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02WallScrape_04
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fe933b6873084aeba820f23a8b577fd
+      internalID: 1287470353
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02WallScrape_05
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b034a4cbd36e4e9da69ee425dc29463
+      internalID: -98377325
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02WallScrape_06
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd95fcb348ad64592a4b06f1c7f158d2
+      internalID: 998813278
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02WallScrape_07
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f519f1e8864944461b5abf84820461e9
+      internalID: -2113912482
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 0f139746e1fbe4a3ba4f9721f4e96004
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FX_Stage02WallScrape_00: 1784362328
+      FX_Stage02WallScrape_01: 704463795
+      FX_Stage02WallScrape_02: 2026281043
+      FX_Stage02WallScrape_03: 365782282
+      FX_Stage02WallScrape_04: 1287470353
+      FX_Stage02WallScrape_05: -98377325
+      FX_Stage02WallScrape_06: 998813278
+      FX_Stage02WallScrape_07: -2113912482
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

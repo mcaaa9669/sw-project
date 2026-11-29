@@ -112,9 +112,11 @@ public class Lever : MonoBehaviour
 
     void SetPulled(bool pulled)
     {
+        bool changed = IsPulled != pulled;
         IsPulled = pulled;
         UpdateSprite();
         SHELLGimmickVFX.InvokeWithPlatformReveal(pulled ? onActivated : onDeactivated);
+        if (changed) SHELLStage02Feedback.LeverChanged(this, targetRenderer, pulled);
     }
 
     void UpdateSprite()

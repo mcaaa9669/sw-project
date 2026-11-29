@@ -1,0 +1,409 @@
+fileFormatVersion: 2
+guid: e8d74e2608a3e484bbbaac1d2b007e0e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5569121376264533877
+    second: FX_Stage02SpiritReveal_0
+  - first:
+      213: -7702095661279798557
+    second: FX_Stage02SpiritReveal_1
+  - first:
+      213: -4314712857012796681
+    second: FX_Stage02SpiritReveal_2
+  - first:
+      213: -249988244650069685
+    second: FX_Stage02SpiritReveal_3
+  - first:
+      213: -7245889163626361520
+    second: FX_Stage02SpiritReveal_4
+  - first:
+      213: -1832512511838207679
+    second: FX_Stage02SpiritReveal_5
+  - first:
+      213: -4257022447759001846
+    second: FX_Stage02SpiritReveal_6
+  - first:
+      213: 339243774133352783
+    second: FX_Stage02SpiritReveal_7
+  - first:
+      213: -9151354539647922484
+    second: FX_Stage02SpiritReveal_8
+  - first:
+      213: -5389703972311755312
+    second: FX_Stage02SpiritReveal_9
+  - first:
+      213: 8625616461674672104
+    second: FX_Stage02SpiritReveal_10
+  - first:
+      213: 1688828190992417271
+    second: FX_Stage02SpiritReveal_11
+  - first:
+      213: -4183910290735548626
+    second: FX_Stage02SpiritReveal_12
+  - first:
+      213: 1821091772439183193
+    second: FX_Stage02SpiritReveal_13
+  - first:
+      213: -6528231619183696074
+    second: FX_Stage02SpiritReveal_14
+  - first:
+      213: -1160051733150911339
+    second: FX_Stage02SpiritReveal_15
+  - first:
+      213: 2856559654014979787
+    second: FX_Stage02SpiritReveal_16
+  - first:
+      213: 2163454265423079695
+    second: FX_Stage02SpiritReveal_17
+  - first:
+      213: -1213901895123780712
+    second: FX_Stage02SpiritReveal_18
+  - first:
+      213: -3334236550489662402
+    second: FX_Stage02SpiritReveal_19
+  - first:
+      213: 5226607842793572640
+    second: FX_Stage02SpiritReveal_20
+  - first:
+      213: -5124163311662950737
+    second: FX_Stage02SpiritReveal_21
+  - first:
+      213: -7332055757223531510
+    second: FX_Stage02SpiritReveal_22
+  - first:
+      213: -528067825325985726
+    second: FX_Stage02SpiritReveal_23
+  - first:
+      213: -7028092814771703184
+    second: FX_Stage02SpiritReveal_24
+  - first:
+      213: -659914350211241136
+    second: FX_Stage02SpiritReveal_25
+  - first:
+      213: 3352662281812765794
+    second: FX_Stage02SpiritReveal_26
+  - first:
+      213: 6916612319296253189
+    second: FX_Stage02SpiritReveal_27
+  - first:
+      213: 1157024973837500017
+    second: FX_Stage02SpiritReveal_28
+  - first:
+      213: 7237863641095289868
+    second: FX_Stage02SpiritReveal_29
+  - first:
+      213: 4867239035444887245
+    second: FX_Stage02SpiritReveal_30
+  - first:
+      213: 4306641630088124969
+    second: FX_Stage02SpiritReveal_31
+  - first:
+      213: 3756648164910729213
+    second: FX_Stage02SpiritReveal_32
+  - first:
+      213: -6507632394428901540
+    second: FX_Stage02SpiritReveal_33
+  - first:
+      213: -4298672183037911328
+    second: FX_Stage02SpiritReveal_34
+  - first:
+      213: 4968835379294192710
+    second: FX_Stage02SpiritReveal_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_Stage02SpiritReveal_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab5337ddb74384cbcb3f18e9c74925b9
+      internalID: -1243005367
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SpiritReveal_01
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cd68447653b1476d814e55f02826f23
+      internalID: -47837900
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SpiritReveal_02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be44cc4e3e9b74e91b15c648c30cfbcf
+      internalID: -2069753995
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SpiritReveal_03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebaf154a44f834a22997274149413b97
+      internalID: -255278244
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SpiritReveal_04
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87092b9f3b0e74b698ec9f2141eb6ceb
+      internalID: 1717951610
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SpiritReveal_05
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa3b67c5fef7a4eeeb915b12ef22e888
+      internalID: -1759038268
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SpiritReveal_06
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a666986bdfe7942fd8c11eeb9e3cda87
+      internalID: 620218223
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SpiritReveal_07
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc007d952516a42d9a592a4605b79ea7
+      internalID: 1402385475
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 873f154d3dd6d4b2d88d85e010a042db
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FX_Stage02SpiritReveal_00: -1243005367
+      FX_Stage02SpiritReveal_01: -47837900
+      FX_Stage02SpiritReveal_02: -2069753995
+      FX_Stage02SpiritReveal_03: -255278244
+      FX_Stage02SpiritReveal_04: 1717951610
+      FX_Stage02SpiritReveal_05: -1759038268
+      FX_Stage02SpiritReveal_06: 620218223
+      FX_Stage02SpiritReveal_07: 1402385475
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
