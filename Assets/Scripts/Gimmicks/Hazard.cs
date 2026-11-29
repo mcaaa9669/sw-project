@@ -5,6 +5,8 @@ public class Hazard : MonoBehaviour
     [SerializeField] private bool isActive = true;
     [SerializeField] private DeathType deathType = DeathType.None;
     [SerializeField] private bool stickShellToSaw;
+    [SerializeField] private bool stickShellToSpike;
+    [SerializeField] private Transform shellSeat;
 
     public void SetLethal(bool active)
     {
@@ -35,13 +37,14 @@ public class Hazard : MonoBehaviour
         Transform anchor = deathType switch
         {
             DeathType.saw when stickShellToSaw => transform,
+            DeathType.Spike when stickShellToSpike => transform,
             DeathType.Spike => GetComponentInParent<RotatingSpikeBlock>()?.transform,
             _ => null
         };
         bool wasAlive = !player.IsDead;
         Vector2 hit = contact ?? other.ClosestPoint(transform.position);
         Vector3 effectPosition = new Vector3(hit.x, hit.y, player.transform.position.z);
-        player.Kill(deathType, anchor);
+        player.Kill(deathType, anchor, stickShellToSpike ? shellSeat : null);
         if (wasAlive && player.IsDead)
             SHELLJungyoonVFXRuntime.PlayHazardImpact(gameObject.scene, deathType, effectPosition);
     }

@@ -1,0 +1,478 @@
+fileFormatVersion: 2
+guid: 56336046877590a4fb94b034c4faf487
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6116479064239528582
+    second: Dungeon Platfom Edited_Clean_0
+  - first:
+      213: 5927898298448034942
+    second: Dungeon Platfom Edited_Clean_1
+  - first:
+      213: -394638792305146646
+    second: Dungeon Platfom Edited_Clean_2
+  - first:
+      213: -2251870964951934408
+    second: Dungeon Platfom Edited_Clean_3
+  - first:
+      213: -3103588338246687719
+    second: Dungeon Platfom Edited_Clean_4
+  - first:
+      213: 2009566121394153414
+    second: Dungeon Platfom Edited_Clean_5
+  - first:
+      213: 7295718361498251507
+    second: Dungeon Platfom Edited_Clean_6
+  - first:
+      213: -4500588582276868911
+    second: Dungeon Platfom Edited_Clean_7
+  - first:
+      213: -5513902560132652994
+    second: Dungeon Platfom Edited_Clean_8
+  - first:
+      213: -1692461460231741392
+    second: Dungeon Platfom Edited_Clean_9
+  - first:
+      213: -2946004188370449419
+    second: Dungeon Platfom Edited_Clean_10
+  - first:
+      213: -6900757342228553348
+    second: Dungeon Platfom Edited_Clean_11
+  - first:
+      213: 1370627756166983969
+    second: Dungeon Platfom Edited_Clean_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_10
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 547
+        width: 82
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fbcd5d9cc0bd17d0800000000000000
+      internalID: -2946004188370449419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_11
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 391
+        width: 82
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c716c4f42c59b30a0800000000000000
+      internalID: -6900757342228553348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 233
+        width: 236
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121bf9daea2750310800000000000000
+      internalID: 1370627756166983969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1018
+        width: 237
+        height: 236
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88d0836bcb0ba694a8ec732e4429d3be
+      internalID: 1335869490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_01
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1096
+        width: 160
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dec388ab5270d3e4cadc4aca6d4b7902
+      internalID: 307479302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_02
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 1096
+        width: 82
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ecd77c6dcf6d7418e3d5e2c6c2dc28
+      internalID: -1287402968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_03
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1175
+        width: 160
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f44459f6fb2d6694b877e35a7da63b52
+      internalID: 1871265164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_04
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 1096
+        width: 82
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b26e3f354b29e6c4587b88d176a53f98
+      internalID: 337663477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_05
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 1096
+        width: 82
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79f9c37fde454b141b444dd3ae7dabef
+      internalID: -518548519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_06
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 942
+        height: 1021
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3bcdbc0a19b2aa42ba8761ca225b106
+      internalID: -1625113194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_07
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 939
+        width: 82
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b37742eef3c31b84c8fb3f5e09bd054a
+      internalID: 1780655564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 700
+        width: 236
+        height: 242
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ede79cb0ba179549bf808bba6614706
+      internalID: 76164351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 80
+        height: 239
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39b1a78833489dd4ca268f7298090809
+      internalID: -1824994319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Platfom Edited_Clean_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 77
+        width: 236
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 631bf7b5f8873bf42b64d018f798153f
+      internalID: 1950024444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 19287bff5e97d1842a95cf61dcc4529e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dungeon Platfom Edited_Clean_00: 1335869490
+      Dungeon Platfom Edited_Clean_01: 307479302
+      Dungeon Platfom Edited_Clean_02: -1287402968
+      Dungeon Platfom Edited_Clean_03: 1871265164
+      Dungeon Platfom Edited_Clean_04: 337663477
+      Dungeon Platfom Edited_Clean_05: -518548519
+      Dungeon Platfom Edited_Clean_06: -1625113194
+      Dungeon Platfom Edited_Clean_07: 1780655564
+      Dungeon Platfom Edited_Clean_08: 76164351
+      Dungeon Platfom Edited_Clean_09: -1824994319
+      Dungeon Platfom Edited_Clean_10: -2946004188370449419
+      Dungeon Platfom Edited_Clean_11: -6900757342228553348
+      Dungeon Platfom Edited_Clean_12: 1370627756166983969
+      Dungeon Platfom Edited_Clean_13: 1950024444
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

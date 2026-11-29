@@ -49,6 +49,7 @@ public sealed class StageViewController : MonoBehaviour
     [SerializeField] private View[] views;
 
     private int currentView = -1;
+    private StageViewCenter stageCenter;
     private Camera viewCamera;
     private float startingSize;
     private float startingFrameSize;
@@ -148,6 +149,7 @@ public sealed class StageViewController : MonoBehaviour
 
         currentView = index;
         View view = views[index];
+        stageCenter = FindStageCenter(view.name);
         if (view.spiritBackground != null)
             view.spiritBackground.SetActive(true);
         UpdateHud(view, deferStageBadge);
@@ -208,6 +210,24 @@ public sealed class StageViewController : MonoBehaviour
         elapsed = 0f;
     }
 
+    private StageViewCenter FindStageCenter(string viewName)
+    {
+        foreach (var marker in FindObjectsByType<StageViewCenter>(FindObjectsSortMode.None))
+        {
+            if (marker.isActiveAndEnabled && marker.gameObject.scene == gameObject.scene &&
+                marker.StageName == viewName)
+                return marker;
+        }
+        return null;
+    }
+
+    private Vector2 GetStageCenter(View view)
+    {
+        return stageCenter != null && stageCenter.isActiveAndEnabled
+            ? (Vector2)stageCenter.transform.position
+            : view.cameraCenter;
+    }
+
     private void ActivateLeftExitBarrier(View view, bool tightenOnly = false)
     {
         BoxCollider2D barrier = view.leftExitBarrier;
@@ -215,7 +235,8 @@ public sealed class StageViewController : MonoBehaviour
             return;
 
         float size = view.orthographicSize > 0f ? view.orthographicSize : sceneSize;
-        float leftEdge = view.cameraCenter.x - size * viewCamera.aspect;
+        Vector2 center = GetStageCenter(view);
+        float leftEdge = center.x - size * viewCamera.aspect;
         if (player != null && player.TryGetComponent(out Collider2D playerCollider))
             leftEdge = Mathf.Min(leftEdge, playerCollider.bounds.min.x - 0.01f);
 
@@ -223,7 +244,7 @@ public sealed class StageViewController : MonoBehaviour
         if (tightenOnly && barrierX <= barrier.transform.position.x)
             return;
 
-        SetCenter(barrier.transform, new Vector2(barrierX, view.cameraCenter.y));
+        SetCenter(barrier.transform, new Vector2(barrierX, center.y));
         barrier.enabled = true;
     }
 
@@ -252,7 +273,7 @@ public sealed class StageViewController : MonoBehaviour
     private void UpdateView(float t)
     {
         View view = views[currentView];
-        Vector2 cameraGoal = view.cameraCenter;
+        Vector2 cameraGoal = GetStageCenter(view);
         if (followingHeightOverride)
             cameraGoal = view.useHeightCameraCenter ? view.heightCameraCenter : (Vector2)player.position;
         else if (view.cameraMode == ViewMode.FollowPlayer && player != null)
