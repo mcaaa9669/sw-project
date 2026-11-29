@@ -9,10 +9,12 @@ public class Shell : MonoBehaviour
 {
     Rigidbody2D rb;
     Transform conveyorSeat;
+    SpikedConveyorBelt conveyor;
     BoxCollider2D conveyorBody;
     bool attachedToConveyor;
 
     public bool IsAttachedToConveyor => conveyorSeat != null;
+    public bool IsTurningOnConveyor { get; private set; }
     public Vector2 ConveyorVelocity { get; private set; }
     [SerializeField, Min(0f)] float poisonHorizontalDamping = 8f;
 
@@ -36,8 +38,10 @@ public class Shell : MonoBehaviour
             if (conveyorSeat != null)
             {
                 Vector2 previousPosition = transform.position;
+                UpdateConveyorSupport();
                 FollowConveyorSeat();
-                ConveyorVelocity = ((Vector2)transform.position - previousPosition) / Time.fixedDeltaTime;
+                ConveyorVelocity = IsTurningOnConveyor ? Vector2.zero
+                    : ((Vector2)transform.position - previousPosition) / Time.fixedDeltaTime;
             }
             else
                 Destroy(gameObject);
@@ -87,18 +91,32 @@ public class Shell : MonoBehaviour
             return;
         }
 
-        SpikedConveyorBelt belt = spikeAnchor.GetComponentInParent<SpikedConveyorBelt>();
-        if (belt != null)
+        conveyor = spikeAnchor.GetComponentInParent<SpikedConveyorBelt>();
+        if (conveyor != null)
         {
             Vector3 scale = transform.localScale;
-            scale.y *= belt.AttachedShellHeightScale;
+            scale.y *= conveyor.AttachedShellHeightScale;
             transform.localScale = scale;
         }
 
         conveyorSeat = shellSeat;
         attachedToConveyor = true;
         TryGetComponent(out conveyorBody);
+        UpdateConveyorSupport();
         FollowConveyorSeat();
+    }
+
+    void UpdateConveyorSupport()
+    {
+        if (conveyor == null) return;
+
+        // Keep sensor overlap active through the turn, but remove the rotating contact surface.
+        bool turning = Mathf.Abs(Vector3.Dot(conveyorSeat.up, conveyor.transform.up)) < 0.9999f;
+        if (turning == IsTurningOnConveyor) return;
+
+        IsTurningOnConveyor = turning;
+        if (conveyorBody != null)
+            conveyorBody.isTrigger = turning;
     }
 
     void FollowConveyorSeat()

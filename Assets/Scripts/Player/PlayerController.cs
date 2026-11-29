@@ -422,6 +422,9 @@ public class PlayerController : MonoBehaviour, IKillable
 
             MovingPlatform platform = floor.GetComponentInParent<MovingPlatform>();
             Shell shell = floor.GetComponentInParent<Shell>();
+            if (shell != null && shell.IsTurningOnConveyor)
+                continue;
+
             bool onConveyorShell = shell != null && shell.IsAttachedToConveyor;
             float supportedWidth = bounds.extents.x * (platform != null || onConveyorShell ? 1f : 0.5f);
             if (Mathf.Abs(contact.point.x - bounds.center.x) > supportedWidth + 0.01f)
@@ -530,6 +533,15 @@ public class PlayerController : MonoBehaviour, IKillable
     Vector2 RideSawShell(Vector2 velocity, bool grounded)
     {
         float dt = Time.fixedDeltaTime;
+
+        if (rideShell != null && rideShell.TryGetComponent(out Shell previousShell) &&
+            previousShell.IsTurningOnConveyor)
+        {
+            rideShell = null;
+            rideGraceTimer = 0f;
+            if (!grounded && velocity.y * gravitySign > 0f)
+                velocity.y = 0f;
+        }
 
         if (grounded && groundSawShell != null)
             rideGraceTimer = sawShellRideGrace;
@@ -805,11 +817,28 @@ public class PlayerController : MonoBehaviour, IKillable
         }
     }
 
+    Vector2 GetShellScaleAtSpawn()
+    {
+        foreach (var marker in FindObjectsByType<StageViewCenter>(FindObjectsSortMode.None))
+        {
+            if (marker.isActiveAndEnabled && marker.gameObject.scene == gameObject.scene &&
+                marker.ContainsShellSpawn(transform.position))
+                return marker.ShellScale;
+        }
+
+        return Vector2.one;
+    }
+
     Shell SpawnShell()
     {
         Shell shell = Instantiate(shellPrefab, transform.position, Quaternion.identity);
         if (shell != null)
+        {
+            Vector2 scale = GetShellScaleAtSpawn();
+            shell.transform.localScale = Vector3.Scale(
+                shell.transform.localScale, new Vector3(scale.x, scale.y, 1f));
             SHELLJungyoonVFXRuntime.PlayCorpseSpawn(shell.transform.position);
+        }
         return shell;
     }
 
