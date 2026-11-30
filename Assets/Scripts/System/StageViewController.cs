@@ -14,6 +14,7 @@ public sealed class StageViewController : MonoBehaviour
         public string hudLabel;
         public bool hideStageBadge;
         public bool hideDeathCount;
+        [Min(0)] public int deathLimit;
         public ViewMode cameraMode;
         public Vector2 cameraCenter;
         public bool followBelowHeight;
@@ -153,13 +154,18 @@ public sealed class StageViewController : MonoBehaviour
         if (view.spiritBackground != null)
             view.spiritBackground.SetActive(true);
         UpdateHud(view, deferStageBadge);
+        if (!firstView && !deferStageBadge && gameObject.scene.name != "Stage01")
+            SHELLSFX8.PlayCheckpoint();
         followingHeightOverride = ShouldFollowAtHeight(view);
         BeginTransition();
         ActivateLeftExitBarrier(view);
         if (view.disableOnEntry != null)
             view.disableOnEntry.SetActive(false);
         if (soulWorldController != null)
+        {
             soulWorldController.SetStageTimeOverride(view.soulWorldTimeOverride);
+            soulWorldController.SetSectionDeathLimit(view.name, view.deathLimit);
+        }
         if (view.enableSoulWorld && player != null && player.TryGetComponent(out PlayerController controller))
             controller.SetSoulWorldEnabled(true);
         if (soulVignette != null)
@@ -178,7 +184,10 @@ public sealed class StageViewController : MonoBehaviour
     public void RevealStageBadge(int index)
     {
         if (currentView == index)
+        {
             UpdateHud(views[index], false);
+            SHELLSFX8.PlayCheckpoint();
+        }
     }
 
     private void UpdateHud(View view, bool deferStageBadge)

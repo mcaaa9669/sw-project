@@ -48,7 +48,7 @@ public sealed class StageViewTrigger : MonoBehaviour
         if (introFallCheckpoint != null)
         {
             introPlayer = player;
-            introPlayer.FallRespawned += PlayIntroDialogue;
+            introPlayer.DeathRespawned += PlayIntroDialogue;
         }
     }
 
@@ -68,7 +68,7 @@ public sealed class StageViewTrigger : MonoBehaviour
     private void StopListeningForIntroRespawn()
     {
         if (introPlayer != null)
-            introPlayer.FallRespawned -= PlayIntroDialogue;
+            introPlayer.DeathRespawned -= PlayIntroDialogue;
         introPlayer = null;
     }
 }

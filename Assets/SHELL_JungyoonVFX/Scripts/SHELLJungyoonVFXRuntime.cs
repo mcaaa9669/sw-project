@@ -144,13 +144,29 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
             Spawn(SoulPrefabPath, ref soulPrefab, ref soulPrefabChecked, player.transform.position);
     }
 
-    public static void PlayCorpseSpawn(Vector3 position)
+    public static void PlayCorpseSpawn(Vector3 position, bool playSound)
     {
-        SHELLSoundAuto.PlayCorpseSpawn();
+        if (playSound)
+            SHELLSoundAuto.PlayCorpseSpawn();
         Spawn(CorpsePrefabPath, ref corpsePrefab, ref corpsePrefabChecked, position);
     }
 
-    public static void PlayLanding(Vector3 position) => PlayBurst(LandingPath, ref landingPrefab, position);
+    public static void PlayLanding(Vector3 position, bool onGrass = false, bool walking = false)
+    {
+        GameObject burst = PlayBurst(LandingPath, ref landingPrefab, position);
+        if (burst == null || !onGrass)
+            return;
+
+        if (walking)
+            burst.transform.localScale *= 0.58f;
+
+        foreach (SpriteRenderer renderer in burst.GetComponentsInChildren<SpriteRenderer>())
+        {
+            Color color = renderer.color;
+            renderer.color = new Color(color.r * 0.70f, color.g * 0.90f, color.b * 0.43f,
+                color.a * (walking ? 0.72f : 1f));
+        }
+    }
 
     public static void PlayCheckpointPulse(Vector3 position) =>
         PlayBurst(CheckpointPath, ref checkpointPrefab, position);
@@ -177,14 +193,16 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
         PlayBurst(DeviceActivatePath, ref deviceActivatePrefab, center);
     }
 
-    private static void PlayBurst(string path, ref GameObject prefab, Vector3 position)
+    private static GameObject PlayBurst(string path, ref GameObject prefab, Vector3 position)
     {
         if (prefab == null)
             prefab = Resources.Load<GameObject>(path);
 
         if (prefab != null && prefab.activeSelf &&
             prefab.TryGetComponent(out SHELLVFXFramePlayer settings) && settings.CanPlay)
-            Instantiate(prefab, position, Quaternion.identity);
+            return Instantiate(prefab, position, Quaternion.identity);
+
+        return null;
     }
 
     private static void Spawn(string resourcePath, ref GameObject prefab, ref bool checkedForPrefab, Vector3 position)

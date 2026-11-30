@@ -1,10 +1,9 @@
 // SHELL SFX5 - runtime-only automatic event wiring (25 Nov 2026).
 // Only this new file is required. No changes to scenes, prefabs or gameplay scripts.
-// Uses the already-installed SHELLSFX8.cs, SHELLSFX8UIHover.cs and five WAV files.
+// Uses the installed SHELLSFX8 audio helper.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 [DefaultExecutionOrder(100)]
 public sealed class SHELLSFX5AutoWiring : MonoBehaviour
@@ -14,7 +13,6 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
     private readonly Dictionary<Lever, bool> leverStates = new Dictionary<Lever, bool>();
     private readonly List<MovingPlatform> platforms = new List<MovingPlatform>();
     private readonly Dictionary<MovingPlatform, AudioSource> platformSources = new Dictionary<MovingPlatform, AudioSource>();
-    private readonly HashSet<RespawnPoint> checkpoints = new HashSet<RespawnPoint>();
     private float nextScanTime;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -113,23 +111,6 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             platforms.Add(platform);
         }
 
-        foreach (RespawnPoint checkpoint in FindObjectsByType<RespawnPoint>(FindObjectsSortMode.None))
-        {
-            if (!checkpoints.Add(checkpoint)) continue;
-            checkpoint.Reached += OnCheckpointReached;
-        }
-
-        // 18 UI: only buttons belonging to SHELL's Title and Pause menus.
-        // Existing hover component handles both pointer hover and keyboard selection.
-        foreach (Button button in FindObjectsByType<Button>(FindObjectsSortMode.None))
-        {
-            if (button.GetComponentInParent<TitleSaveMenu>() == null &&
-                button.GetComponentInParent<PauseMenuController>() == null)
-                continue;
-            if (button.GetComponent<SHELLSFX8UIHover>() == null)
-                button.gameObject.AddComponent<SHELLSFX8UIHover>();
-        }
-
         // Remove destroyed objects from the trackers when changing or editing scenes.
         levers.RemoveAll(item => item == null);
         platforms.RemoveAll(item => item == null);
@@ -139,20 +120,10 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
         var deadPlatforms = new List<MovingPlatform>();
         foreach (MovingPlatform item in platformSources.Keys) if (item == null) deadPlatforms.Add(item);
         foreach (MovingPlatform item in deadPlatforms) platformSources.Remove(item);
-        checkpoints.RemoveWhere(item => item == null);
-    }
-
-    private void OnCheckpointReached(PlayerController player)
-    {
-        // RespawnPoint fires Reached only after PlayerController.SetRespawnPoint succeeds.
-        SHELLSFX8.PlayCheckpoint();
     }
 
     private void ClearTrackedObjects()
     {
-        foreach (RespawnPoint point in checkpoints)
-            if (point != null) point.Reached -= OnCheckpointReached;
-        checkpoints.Clear();
         levers.Clear();
         leverStates.Clear();
         platforms.Clear();

@@ -43,7 +43,7 @@ public class PlayerController : MonoBehaviour, IKillable
     [SerializeField, Range(0f, 1f)]
     float swimMoveMultiplier = 0.5f;
 
-    public event System.Action FallRespawned;
+    public event System.Action DeathRespawned;
 
     Rigidbody2D rb;
     Collider2D col;           // 추가: 끄면 낭떠러지 사망은 영혼세계 없이 바로 부활
@@ -53,6 +53,7 @@ public class PlayerController : MonoBehaviour, IKillable
     bool[] originalEnabled;
 
     float inputX;
+    float grassStepDistance;
     float swimCycle;
     bool jumpRequested;
     bool wasWallBlocked;
@@ -188,6 +189,8 @@ public class PlayerController : MonoBehaviour, IKillable
         MovingPlatform previousPlatform = groundPlatform;
         float previousPlatformVerticalSpeed = groundVelocity.y;
         bool grounded = IsGrounded(out bool onBelt, out float beltSpeed, out Shell groundedShell, out bool onTerrain);
+        float horizontalTravelSpeed = Mathf.Abs(rb.linearVelocity.x - groundVelocity.x);
+        bool onGrass = gameObject.scene.name == "Stage01" && onTerrain;
         if (!grounded && rb.linearVelocity.y * g < -0.1f)
             wasFalling = true;
 
@@ -201,7 +204,7 @@ public class PlayerController : MonoBehaviour, IKillable
                 (poisonSwim == null || !poisonSwim.IsSwimming))
             {
                 Vector2 feet = FootPoint();
-                SHELLJungyoonVFXRuntime.PlayLanding(new Vector3(feet.x, feet.y, transform.position.z));
+                SHELLJungyoonVFXRuntime.PlayLanding(new Vector3(feet.x, feet.y, transform.position.z), onGrass);
             }
 
             wasFalling = false;
@@ -369,6 +372,24 @@ public class PlayerController : MonoBehaviour, IKillable
         swimCycle = swimPose == 0 ? 0f : Mathf.Repeat(swimCycle + Time.fixedDeltaTime * 1.5f, 1f);
         animator.SetFloat(SwimCycleHash, swimCycle);
         animator.SetInteger(SwimPoseHash, swimPose);
+
+        if (onGrass && grounded && groundedShell == null && !onBelt && !inPoison &&
+            !jumping && !playingInteraction && !wallBlocked && inputX != 0f && horizontalTravelSpeed > 0.2f)
+        {
+            const float stepSpacing = 0.9f;
+            grassStepDistance += horizontalTravelSpeed * Time.fixedDeltaTime;
+            if (grassStepDistance >= stepSpacing)
+            {
+                Vector2 feet = FootPoint();
+                SHELLJungyoonVFXRuntime.PlayLanding(new Vector3(feet.x, feet.y, transform.position.z),
+                    onGrass: true, walking: true);
+                grassStepDistance %= stepSpacing;
+            }
+        }
+        else
+        {
+            grassStepDistance = 0f;
+        }
 
         if (inputX != 0 && !playingInteraction)
             spriteRenderer.flipX = inputX < 0;
@@ -756,8 +777,20 @@ public class PlayerController : MonoBehaviour, IKillable
 
         // shell을 먼저 만들어야, 영혼세계 진입 시 현실세계와 함께 멈춤
         Shell shell = SpawnShellFor(deathType, spikeAnchor, shellSeat);
-        if (shell == null)
+        if (shell == null || gameObject.scene.name == "Stage01")
             SHELLSoundAuto.PlayDeath();
+
+        SoulWorldController deathCounter = soulWorldController != null
+            ? soulWorldController
+            : FindFirstObjectByType<SoulWorldController>();
+        if (deathCounter != null && deathCounter.NextDeathExceedsLimit)
+        {
+            rb.simulated = false;
+            if (col) col.enabled = false;
+            SetBodyVisible(false);
+            deathCounter.RegisterDeath();
+            return;
+        }
 
         bool canUseSoulWorld = useSoulWorld && soulWorldController != null;
 
@@ -774,19 +807,14 @@ public class PlayerController : MonoBehaviour, IKillable
         }
         else
         {
-            if (deathType == DeathType.Fall)
-            {
-                SoulWorldController deathCounter = soulWorldController != null
-                    ? soulWorldController
-                    : FindFirstObjectByType<SoulWorldController>();
-                deathCounter?.RegisterDeath();
-            }
+            if (deathCounter != null && (deathType == DeathType.Fall || deathCounter.HasSectionDeathLimit))
+                deathCounter.RegisterDeath();
 
             // 몸을 숨기고 잠시 뒤 체크포인트에서 부활
             rb.simulated = false;
             if (col) col.enabled = false;
             SetBodyVisible(false);
-            StartCoroutine(RespawnAfterDelay(deathType));
+            StartCoroutine(RespawnAfterDelay());
         }
     }
 
@@ -848,7 +876,7 @@ public class PlayerController : MonoBehaviour, IKillable
             Vector2 scale = GetShellScaleAtSpawn();
             shell.transform.localScale = Vector3.Scale(
                 shell.transform.localScale, new Vector3(scale.x, scale.y, 1f));
-            SHELLJungyoonVFXRuntime.PlayCorpseSpawn(shell.transform.position);
+            SHELLJungyoonVFXRuntime.PlayCorpseSpawn(shell.transform.position, playSound: gameObject.scene.name != "Stage01");
         }
         return shell;
     }
@@ -878,18 +906,17 @@ public class PlayerController : MonoBehaviour, IKillable
     // 영혼세계 종료(5초 경과 또는 E키) → 부활
     void HandleReturn()
     {
-        if (!isDead) return;
+        if (!isDead || (soulWorldController != null && soulWorldController.IsGameOverPending)) return;
         Revive(GetRespawnPosition());
     }
 
-    IEnumerator RespawnAfterDelay(DeathType deathType)
+    IEnumerator RespawnAfterDelay()
     {
         yield return new WaitForSeconds(respawnDelay);
         if (!isDead) yield break;
 
         HandleReturn();
-        if (deathType == DeathType.Fall)
-            FallRespawned?.Invoke();
+        DeathRespawned?.Invoke();
     }
 
     Vector3 GetRespawnPosition()

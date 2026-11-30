@@ -103,11 +103,19 @@ public class DialogueBox : MonoBehaviour
 
         nextClicked = false;
         float shown = 0f;
+        int revealed = 0;
         while (shown < total)
         {
-            if (ConsumeNext()) break;
+            if (ConsumeNext(out _)) break;
             shown += charsPerSecond * Time.unscaledDeltaTime;
-            bodyText.maxVisibleCharacters = Mathf.Min((int)shown, total);
+            int visible = Mathf.Min((int)shown, total);
+            bodyText.maxVisibleCharacters = visible;
+            while (revealed < visible)
+            {
+                char character = bodyText.textInfo.characterInfo[revealed++].character;
+                if (char.IsLetterOrDigit(character))
+                    SHELLSoundAuto.PlayDialogueCharacter();
+            }
             yield return null;
         }
         bodyText.maxVisibleCharacters = total;
@@ -119,22 +127,22 @@ public class DialogueBox : MonoBehaviour
             ? Time.unscaledTime + autoAdvanceDelay
             : float.PositiveInfinity;
         bool advanceRequested;
-        while (!(advanceRequested = ConsumeNext()) && Time.unscaledTime < autoAdvanceAt)
+        bool advancedWithSpace;
+        while (!(advanceRequested = ConsumeNext(out advancedWithSpace)) && Time.unscaledTime < autoAdvanceAt)
         {
             yield return null;
         }
         nextIndicator.SetActive(false);
-        if (advanceRequested)
+        if (advanceRequested && !advancedWithSpace)
             SHELLSoundAuto.PlayDialogueAdvance();
         yield return null;
     }
 
-    bool ConsumeNext()
+    bool ConsumeNext(out bool pressedSpace)
     {
         var kb = Keyboard.current;
-        bool key = kb != null &&
-                   (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame);
-        bool pressed = key || nextClicked;
+        pressedSpace = kb != null && kb.spaceKey.wasPressedThisFrame;
+        bool pressed = pressedSpace || (kb != null && kb.enterKey.wasPressedThisFrame) || nextClicked;
         nextClicked = false;
         return pressed;
     }
