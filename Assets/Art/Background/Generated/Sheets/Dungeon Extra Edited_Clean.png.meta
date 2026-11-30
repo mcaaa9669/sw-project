@@ -1,0 +1,666 @@
+fileFormatVersion: 2
+guid: 95ef0eaa52003fe4aa9527d4e63c63fc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9034624193975164828
+    second: Dungeon Extra Edited_Clean_0
+  - first:
+      213: 3037011793590830524
+    second: Dungeon Extra Edited_Clean_1
+  - first:
+      213: 3461847029876557678
+    second: Dungeon Extra Edited_Clean_2
+  - first:
+      213: -989052213205676308
+    second: Dungeon Extra Edited_Clean_3
+  - first:
+      213: 7262492864875748909
+    second: Dungeon Extra Edited_Clean_4
+  - first:
+      213: 7607883136507292057
+    second: Dungeon Extra Edited_Clean_5
+  - first:
+      213: -5664286600017928631
+    second: Dungeon Extra Edited_Clean_6
+  - first:
+      213: 6074243548982855468
+    second: Dungeon Extra Edited_Clean_7
+  - first:
+      213: 8805289507385627560
+    second: Dungeon Extra Edited_Clean_8
+  - first:
+      213: 4659171464941382586
+    second: Dungeon Extra Edited_Clean_9
+  - first:
+      213: 6170948482136594988
+    second: Dungeon Extra Edited_Clean_10
+  - first:
+      213: 1273950062340853032
+    second: Dungeon Extra Edited_Clean_11
+  - first:
+      213: -5059997767045163791
+    second: Dungeon Extra Edited_Clean_12
+  - first:
+      213: -7332816998328441616
+    second: Dungeon Extra Edited_Clean_13
+  - first:
+      213: -4103802981190701053
+    second: Dungeon Extra Edited_Clean_14
+  - first:
+      213: 2296599799994636803
+    second: Dungeon Extra Edited_Clean_15
+  - first:
+      213: 4758233749555220789
+    second: Dungeon Extra Edited_Clean_16
+  - first:
+      213: -6502314567041061194
+    second: Dungeon Extra Edited_Clean_17
+  - first:
+      213: -7952275992753516626
+    second: Dungeon Extra Edited_Clean_18
+  - first:
+      213: -3341484333186684431
+    second: Dungeon Extra Edited_Clean_19
+  - first:
+      213: 7550182183066899286
+    second: Dungeon Extra Edited_Clean_20
+  - first:
+      213: -3729768387440973672
+    second: Dungeon Extra Edited_Clean_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_10
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 860
+        width: 166
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2adcfc03fc93a550800000000000000
+      internalID: 6170948482136594988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_11
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 857
+        width: 177
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82dc96ff4dafda110800000000000000
+      internalID: 1273950062340853032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 621
+        width: 238
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4d00307d647c9b0800000000000000
+      internalID: -5059997767045163791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_13
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 621
+        width: 242
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4efab7ac99c3a90800000000000000
+      internalID: -7332816998328441616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_14
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 701
+        width: 157
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30070f57eec5c07c0800000000000000
+      internalID: -4103802981190701053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_15
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 704
+        width: 157
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ad9e5a9592fdf10800000000000000
+      internalID: 2296599799994636803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_16
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 230
+        width: 162
+        height: 399
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53193809264a80240800000000000000
+      internalID: 4758233749555220789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_17
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 233
+        width: 161
+        height: 396
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be6bad1a5323c5a0800000000000000
+      internalID: -6502314567041061194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 238
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaf4f081e17d3a190800000000000000
+      internalID: -7952275992753516626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_19
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 387
+        width: 242
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9efd1f3b9a0a1d0800000000000000
+      internalID: -3341484333186684431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 155
+        width: 394
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6539f2361b2a7c860800000000000000
+      internalID: 7550182183066899286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_00
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1093
+        width: 150
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de1165ee1f119ed498612bee6e5db37d
+      internalID: -434809797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_01
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 1096
+        width: 161
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fac92961d8ddfc44aeccfbbc36b411e
+      internalID: -1064180258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_02
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 1093
+        width: 160
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04b76e67277857140b1c30506aeba531
+      internalID: 1856717396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_03
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 1171
+        width: 141
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efb7b58071440a5418b2160eacec5030
+      internalID: 1821213126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_04
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 1170
+        width: 142
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dacee5c04ba5d4b44a5c6e02751920af
+      internalID: 539132430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_05
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 1017
+        width: 220
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd3bbea2392dec840996e437de424729
+      internalID: 1146573610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_06
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 1017
+        width: 161
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f92641a4ae683b418edf0b519b5d5ff
+      internalID: -2081165512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_07
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 860
+        width: 159
+        height: 161
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bb9766551fee8845bc6d5df0ccb4ae2
+      internalID: -2145195111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_08
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 860
+        width: 161
+        height: 161
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec7b8c4263611e34994e6ddee278f03a
+      internalID: -162039637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dungeon Extra Edited_Clean_09
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 860
+        width: 161
+        height: 161
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a610d8e799805804db9f3c9147e9811a
+      internalID: -863838482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 16bb8dc0983c33b42b254a26d8ea9930
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dungeon Extra Edited_Clean_00: -434809797
+      Dungeon Extra Edited_Clean_01: -1064180258
+      Dungeon Extra Edited_Clean_02: 1856717396
+      Dungeon Extra Edited_Clean_03: 1821213126
+      Dungeon Extra Edited_Clean_04: 539132430
+      Dungeon Extra Edited_Clean_05: 1146573610
+      Dungeon Extra Edited_Clean_06: -2081165512
+      Dungeon Extra Edited_Clean_07: -2145195111
+      Dungeon Extra Edited_Clean_08: -162039637
+      Dungeon Extra Edited_Clean_09: -863838482
+      Dungeon Extra Edited_Clean_10: 6170948482136594988
+      Dungeon Extra Edited_Clean_11: 1273950062340853032
+      Dungeon Extra Edited_Clean_12: -5059997767045163791
+      Dungeon Extra Edited_Clean_13: -7332816998328441616
+      Dungeon Extra Edited_Clean_14: -4103802981190701053
+      Dungeon Extra Edited_Clean_15: 2296599799994636803
+      Dungeon Extra Edited_Clean_16: 4758233749555220789
+      Dungeon Extra Edited_Clean_17: -6502314567041061194
+      Dungeon Extra Edited_Clean_18: -7952275992753516626
+      Dungeon Extra Edited_Clean_19: -3341484333186684431
+      Dungeon Extra Edited_Clean_20: 7550182183066899286
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
