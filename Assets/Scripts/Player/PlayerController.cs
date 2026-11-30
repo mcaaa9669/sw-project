@@ -196,10 +196,6 @@ public class PlayerController : MonoBehaviour, IKillable
 
         if (grounded)
         {
-            if (groundedShell != null && groundedShell != previousGroundedShell && !isDead && !isSoul &&
-                (wasFalling || Mathf.Abs(rb.linearVelocity.x) > 0.1f))
-                SHELLSoundAuto.PlayCorpseStep();
-
             if (wasFalling && onTerrain && groundedShell == null && !onBelt && !isDead &&
                 (poisonSwim == null || !poisonSwim.IsSwimming))
             {
@@ -761,6 +757,7 @@ public class PlayerController : MonoBehaviour, IKillable
     void Die(DeathType deathType, Transform spikeAnchor = null, Transform shellSeat = null)
     {
         isDead = true;
+        SHELLJungyoonVFXRuntime.PlayDeath(this, deathType);
 
         if (poisonRoutine != null)
         {
@@ -957,6 +954,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
     public void Revive(Vector3 position)
     {
+        bool wasDead = isDead;
         if (soulShellCollider != null && col != null)
             Physics2D.IgnoreCollision(col, soulShellCollider, false);
 
@@ -991,6 +989,9 @@ public class PlayerController : MonoBehaviour, IKillable
 
         SetSoulLook(false);
         SetBodyVisible(true);
+
+        if (wasDead)
+            SHELLJungyoonVFXRuntime.PlayRespawn(this);
     }
 
     void SetSoulLook(bool soul)

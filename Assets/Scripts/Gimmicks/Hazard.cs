@@ -41,11 +41,6 @@ public class Hazard : MonoBehaviour
             DeathType.Spike => GetComponentInParent<RotatingSpikeBlock>()?.transform,
             _ => null
         };
-        bool wasAlive = !player.IsDead;
-        Vector2 hit = contact ?? other.ClosestPoint(transform.position);
-        Vector3 effectPosition = new Vector3(hit.x, hit.y, player.transform.position.z);
         player.Kill(deathType, anchor, stickShellToSpike ? shellSeat : null);
-        if (wasAlive && player.IsDead)
-            SHELLJungyoonVFXRuntime.PlayHazardImpact(gameObject.scene, deathType, effectPosition);
     }
 }

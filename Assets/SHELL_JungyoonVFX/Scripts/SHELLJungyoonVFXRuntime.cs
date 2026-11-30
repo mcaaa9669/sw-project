@@ -9,8 +9,8 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
     private const string ForestLeavesPath = "SHELL_JungyoonVFX/FX_ForestLeaves";
     private const string LandingPath = "SHELL_JungyoonVFX/FX_LandingDust";
     private const string CheckpointPath = "SHELL_JungyoonVFX/FX_CheckpointPulse";
-    private const string GearHitPath = "SHELL_JungyoonVFX/FX_GearHit";
-    private const string SpikeHitPath = "SHELL_JungyoonVFX/FX_SpikeHit";
+    private const string GearHitPath = "SHELL_JungyoonVFX/FX_GearHitForest";
+    private const string SpikeHitPath = "SHELL_JungyoonVFX/FX_SpikeHitForest";
     private const string DeviceActivatePath = "SHELL_JungyoonVFX/FX_DeviceActivate";
 
     private static SHELLJungyoonVFXRuntime instance;
@@ -18,6 +18,9 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
     private static GameObject soulPrefab;
     private static bool corpsePrefabChecked;
     private static bool soulPrefabChecked;
+    private const string RespawnPath = "SHELL_JungyoonVFX/FX_RespawnForest";
+    private static GameObject respawnPrefab;
+    private static GameObject forestCorpsePrefab;
     private static GameObject landingPrefab;
     private static GameObject checkpointPrefab;
     private static GameObject gearHitPrefab;
@@ -132,7 +135,9 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
 
         // Let the world-return listeners move the player to the checkpoint first.
         returnEffectPending = false;
-        PlaySoulShift();
+        // Stage01 plays its own burst directly from Revive, including non-soul deaths.
+        if (player == null || player.gameObject.scene.name != "Stage01")
+            PlaySoulShift();
     }
 
     private void PlaySoulShift()
@@ -141,14 +146,46 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
             player = FindFirstObjectByType<PlayerController>();
 
         if (player != null)
-            Spawn(SoulPrefabPath, ref soulPrefab, ref soulPrefabChecked, player.transform.position);
+        {
+            if (player.gameObject.scene.name == "Stage01")
+                PlayBurst(RespawnPath, ref respawnPrefab, player.transform.position);
+            else
+                Spawn(SoulPrefabPath, ref soulPrefab, ref soulPrefabChecked, player.transform.position);
+        }
+    }
+
+    public static void PlayRespawn(PlayerController revivedPlayer)
+    {
+        if (revivedPlayer == null || revivedPlayer.gameObject.scene.name != "Stage01")
+            return;
+
+        Vector3 center = revivedPlayer.transform.position;
+        SpriteRenderer body = revivedPlayer.GetComponent<SpriteRenderer>();
+        if (body != null)
+            center = body.bounds.center;
+
+        GameObject burst = PlayBurst(RespawnPath, ref respawnPrefab, center);
+        if (burst == null)
+            return;
+
+        // Keep the brief mint shimmer visible above the cat, without a screen flash.
+        if (body != null)
+        {
+            foreach (SpriteRenderer renderer in burst.GetComponentsInChildren<SpriteRenderer>())
+            {
+                renderer.sortingLayerID = body.sortingLayerID;
+                renderer.sortingOrder = body.sortingOrder + 1;
+            }
+        }
     }
 
     public static void PlayCorpseSpawn(Vector3 position, bool playSound)
     {
         if (playSound)
             SHELLSoundAuto.PlayCorpseSpawn();
-        Spawn(CorpsePrefabPath, ref corpsePrefab, ref corpsePrefabChecked, position);
+        // Stage01's death burst is emitted once from PlayerController.Die.
+        if (SceneManager.GetActiveScene().name != "Stage01")
+            Spawn(CorpsePrefabPath, ref corpsePrefab, ref corpsePrefabChecked, position);
     }
 
     public static void PlayLanding(Vector3 position, bool onGrass = false, bool walking = false)
@@ -170,6 +207,32 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
 
     public static void PlayCheckpointPulse(Vector3 position) =>
         PlayBurst(CheckpointPath, ref checkpointPrefab, position);
+
+    public static void PlayDeath(PlayerController victim, DeathType type)
+    {
+        if (victim == null || victim.gameObject.scene.name != "Stage01")
+            return;
+
+        SpriteRenderer body = victim.GetComponent<SpriteRenderer>();
+        Vector3 center = body != null ? body.bounds.center : victim.transform.position;
+        // The reused dust frames are bottom-weighted; raise their origin to surround the body.
+        center += Vector3.up * 0.55f;
+        GameObject burst;
+        if (type == DeathType.saw)
+            burst = PlayBurst(GearHitPath, ref gearHitPrefab, center);
+        else if (type == DeathType.Spike)
+            burst = PlayBurst(SpikeHitPath, ref spikeHitPrefab, center);
+        else
+            burst = PlayBurst("SHELL_JungyoonVFX/FX_CorpseSpawnForest", ref forestCorpsePrefab, center);
+
+        if (burst == null)
+            return;
+        foreach (SpriteRenderer renderer in burst.GetComponentsInChildren<SpriteRenderer>())
+        {
+            renderer.sortingLayerID = body != null ? body.sortingLayerID : 0;
+            renderer.sortingOrder = Mathf.Max(1000, body != null ? body.sortingOrder + 1 : 1000);
+        }
+    }
 
     public static void PlayHazardImpact(Scene scene, DeathType type, Vector3 position)
     {

@@ -62,11 +62,11 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             "04_soul_transition", "06_stage_fail",
             "07_button_toggle", "08_button_pressure", "09_wall_vanish",
             MenuConfirmClip, "dialogue_pop_round",
-            "corpse_spawn", "corpse_step"
+            "corpse_spawn"
         };
         foreach (string name in clipNames)
         {
-            string resourcePath = name == "corpse_spawn" || name == "corpse_step"
+            string resourcePath = name == "corpse_spawn"
                 ? "SHELL_JungyoonVFX/" + name
                 : "SHELL_SFX/" + name;
             AudioClip clip = Resources.Load<AudioClip>(resourcePath);
@@ -250,14 +250,6 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     {
         if (instance != null)
             instance.Play("corpse_spawn", 0.68f);
-    }
-
-    public static void PlayCorpseStep()
-    {
-        if (instance != null)
-        {
-            instance.Play("corpse_step", 0.55f);
-        }
     }
 
     public static void PlayDeath() { if (instance != null) instance.Play("03_death", 0.80f); }
