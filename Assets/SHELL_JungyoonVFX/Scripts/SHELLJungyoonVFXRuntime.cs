@@ -122,7 +122,6 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
             return;
 
         previousWorld = world;
-        SHELLSoundAuto.PlaySoulTransition();
         returnEffectPending = world == WorldType.Real;
         if (!returnEffectPending)
             PlaySoulShift();

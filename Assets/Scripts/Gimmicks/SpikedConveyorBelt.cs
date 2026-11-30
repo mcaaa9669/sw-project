@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [ExecuteAlways]
@@ -7,25 +8,38 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
 {
     const float RollerRadius = 5f / 32f;
     const float ToothPitch = 9.5f / 32f;
+    const int TreadOrder = 1;
+    const int RetractedToothOrder = TreadOrder - 1;
 
     [SerializeField, Tooltip("Distance between roller centers at Scale X = 1. Changing Scale X also adjusts only the length.")]
     [Range(0.75f, 24f)] float straightLength = 7.75f;
     [SerializeField] float speed = 1.2f;
+    [SerializeField] bool solidBody;
     [SerializeField, Range(1f, 1.5f), Tooltip("Local height of shells caught on this belt. On its side, this becomes extra width.")]
     float attachedShellHeightScale = 1f;
 
     public float AttachedShellHeightScale => attachedShellHeightScale;
+    public bool AreSpikesRetracting => retractSpikes;
+    public bool HasSolidBody => solidBody;
     [SerializeField] Sprite tread;
     [SerializeField] Sprite roller;
     [SerializeField] SpriteRenderer toothPrefab;
 
     Transform generated;
     Transform[] links;
+    SpriteRenderer[] teeth;
+    Collider2D[] toothTriggers;
+    SurfaceEffector2D treadEffector;
+    readonly List<Collider2D> emergingSpikeContacts = new();
+    bool retractSpikes;
+    float retraction;
     float builtLength;
     float builtHorizontalScale;
     float distance;
     bool builtForPlay;
     bool paused;
+    bool reversed;
+    float TrackSpeed => reversed ? -speed : speed;
 #if UNITY_EDITOR
     bool previewDirty = true;
 #endif
@@ -71,14 +85,68 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         if (!generated || !builtForPlay)
             Rebuild(true);
 
-        if (links == null || paused || speed == 0f)
+        if (links == null)
             return;
 
-        distance = Mathf.Repeat(distance + speed * Time.fixedDeltaTime, LoopLength);
-        PositionLinks();
+        float previousRetraction = retraction;
+        retraction = Mathf.MoveTowards(retraction, retractSpikes ? 1f : 0f, Time.fixedDeltaTime / 0.35f);
+        bool moving = !paused && speed != 0f;
+        if (moving)
+            distance = Mathf.Repeat(distance + TrackSpeed * Time.fixedDeltaTime, LoopLength);
+        if (moving || retraction != previousRetraction)
+            PositionLinks();
+        if (retraction < previousRetraction)
+            CheckEmergingSpikeContacts();
     }
 
-    public void SetWorldPaused(bool value) => paused = value;
+    public void SetDirectionReversed(bool value)
+    {
+        reversed = value;
+        if (treadEffector != null)
+            treadEffector.speed = TrackSpeed;
+    }
+
+    public void SetWorldPaused(bool value)
+    {
+        paused = value;
+        if (treadEffector != null)
+            treadEffector.enabled = !value && speed != 0f;
+    }
+
+    public void SetSpikesRetracted(bool value)
+    {
+        retractSpikes = value;
+        SetSpikeTriggers(!value);
+    }
+
+    void CheckEmergingSpikeContacts()
+    {
+        if (toothTriggers == null)
+            return;
+
+        // The teeth moved this step, so query their current shapes before physics callbacks.
+        Physics2D.SyncTransforms();
+        var filter = new ContactFilter2D { useTriggers = false };
+        foreach (Collider2D trigger in toothTriggers)
+        {
+            if (trigger == null || !trigger.TryGetComponent(out Hazard hazard))
+                continue;
+
+            trigger.Overlap(filter, emergingSpikeContacts);
+            foreach (Collider2D contact in emergingSpikeContacts)
+                hazard.ResolveEmergingSpikeContact(contact);
+        }
+    }
+
+    void SetSpikeTriggers(bool enabled)
+    {
+        if (toothTriggers == null)
+            return;
+
+        foreach (Collider2D trigger in toothTriggers)
+            if (trigger != null)
+                trigger.enabled = enabled;
+    }
 
     void Rebuild(bool forPlay)
     {
@@ -116,14 +184,19 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         // Convert local horizontal scale into track length before positioning teeth on the loop.
         generated.localScale = new Vector3(1f / builtHorizontalScale, 1f, 1f);
 
-        SpriteRenderer middle = AddVisual("Repeating tread", tread, 1);
+        SpriteRenderer middle = AddVisual("Repeating tread", tread, TreadOrder);
         middle.drawMode = SpriteDrawMode.Tiled;
         middle.size = new Vector2(builtLength, tread.bounds.size.y);
 
         AddVisual("Left roller", roller, 3).transform.localPosition = Vector3.left * (builtLength * 0.5f);
         AddVisual("Right roller", roller, 3).transform.localPosition = Vector3.right * (builtLength * 0.5f);
 
+        if (solidBody)
+            AddBodyColliders(middle.size);
+
         links = new Transform[Mathf.Max(4, Mathf.RoundToInt(LoopLength / ToothPitch))];
+        teeth = new SpriteRenderer[links.Length];
+        toothTriggers = forPlay ? new Collider2D[links.Length] : null;
         for (int i = 0; i < links.Length; i++)
         {
             SpriteRenderer tooth = forPlay
@@ -131,10 +204,49 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
                 : AddVisual("Spike preview", toothPrefab.sprite, toothPrefab.sortingOrder);
             tooth.gameObject.layer = gameObject.layer;
             links[i] = tooth.transform;
+            teeth[i] = tooth;
+            if (forPlay)
+            {
+                Collider2D trigger = tooth.GetComponent<Collider2D>();
+                toothTriggers[i] = trigger;
+                if (retractSpikes && trigger != null)
+                    trigger.enabled = false;
+            }
         }
 
         PositionLinks();
     }
+
+    void AddBodyColliders(Vector2 treadSize)
+    {
+        var body = new GameObject("Solid conveyor body");
+        body.layer = LayerMask.NameToLayer("Ground");
+        body.transform.SetParent(generated, false);
+        if (!builtForPlay)
+            body.hideFlags = HideFlags.DontSave;
+
+        var treadCollider = body.AddComponent<BoxCollider2D>();
+        treadCollider.size = treadSize;
+        treadCollider.usedByEffector = true;
+
+        treadEffector = body.AddComponent<SurfaceEffector2D>();
+        treadEffector.speed = TrackSpeed;
+        treadEffector.forceScale = 0.8f;
+        treadEffector.useContactForce = false;
+        treadEffector.useFriction = true;
+        treadEffector.useBounce = false;
+        treadEffector.enabled = !paused && speed != 0f;
+
+        // Match the roller ends without putting rectangular corners outside the sprite.
+        for (int side = -1; side <= 1; side += 2)
+        {
+            var rollerCollider = body.AddComponent<CircleCollider2D>();
+            rollerCollider.offset = Vector2.right * (side * builtLength * 0.5f);
+            rollerCollider.radius = Mathf.Min(roller.bounds.extents.x, roller.bounds.extents.y);
+            rollerCollider.usedByEffector = true;
+        }
+    }
+
 
     SpriteRenderer AddVisual(string objectName, Sprite sprite, int order)
     {
@@ -156,7 +268,14 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         {
             float offset = Mathf.Repeat(distance + i * spacing, LoopLength);
             SamplePath(offset, out Vector2 position, out float angle);
-            links[i].SetLocalPositionAndRotation(position, Quaternion.Euler(0f, 0f, angle));
+            Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
+            if (retraction > 0f)
+                position -= (Vector2)(rotation * Vector3.up) * (teeth[i].sprite.bounds.max.y * retraction);
+
+            links[i].SetLocalPositionAndRotation(position, rotation);
+            SpriteRenderer tooth = teeth[i];
+            tooth.sortingOrder = retraction > 0f ? RetractedToothOrder : toothPrefab.sortingOrder;
+            tooth.enabled = retraction < 1f;
         }
     }
 

@@ -11,14 +11,18 @@ public class Shell : MonoBehaviour
     Transform conveyorSeat;
     SpikedConveyorBelt conveyor;
     BoxCollider2D conveyorBody;
-    bool attachedToConveyor;
+    bool attachedToSpikeSeat;
+    bool frozeRotationBeforeAttachment;
+    Vector3 scaleBeforeConveyor;
 
-    public bool IsAttachedToConveyor => conveyorSeat != null;
+    public bool IsAttachedToConveyor => conveyor != null && conveyorSeat != null;
     public bool IsTurningOnConveyor { get; private set; }
     public Vector2 ConveyorVelocity { get; private set; }
     [SerializeField, Min(0f)] float poisonHorizontalDamping = 8f;
 
     readonly HashSet<Collider2D> poisonContacts = new();
+    readonly List<RaycastHit2D> conveyorMoveHits = new();
+    readonly List<Collider2D> conveyorPoseHits = new();
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -33,13 +37,24 @@ public class Shell : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (attachedToConveyor)
+        if (attachedToSpikeSeat)
         {
+            if (conveyor != null && conveyor.AreSpikesRetracting)
+            {
+                ReleaseFromConveyor();
+                return;
+            }
+
             if (conveyorSeat != null)
             {
                 Vector2 previousPosition = transform.position;
                 UpdateConveyorSupport();
-                FollowConveyorSeat();
+                if (!TryFollowConveyorSeat())
+                {
+                    ReleaseFromConveyor();
+                    return;
+                }
+
                 ConveyorVelocity = IsTurningOnConveyor ? Vector2.zero
                     : ((Vector2)transform.position - previousPosition) / Time.fixedDeltaTime;
             }
@@ -83,6 +98,7 @@ public class Shell : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
         rb.bodyType = RigidbodyType2D.Kinematic;
+        frozeRotationBeforeAttachment = rb.freezeRotation;
         rb.freezeRotation = false;
 
         if (shellSeat == null)
@@ -94,16 +110,44 @@ public class Shell : MonoBehaviour
         conveyor = spikeAnchor.GetComponentInParent<SpikedConveyorBelt>();
         if (conveyor != null)
         {
-            Vector3 scale = transform.localScale;
+            scaleBeforeConveyor = transform.localScale;
+            Vector3 scale = scaleBeforeConveyor;
             scale.y *= conveyor.AttachedShellHeightScale;
             transform.localScale = scale;
         }
 
         conveyorSeat = shellSeat;
-        attachedToConveyor = true;
+        attachedToSpikeSeat = true;
         TryGetComponent(out conveyorBody);
         UpdateConveyorSupport();
-        FollowConveyorSeat();
+        if (!TryFollowConveyorSeat())
+            ReleaseFromConveyor();
+    }
+
+    void ReleaseFromConveyor()
+    {
+        if (conveyor != null && conveyor.HasSolidBody)
+            rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+
+        attachedToSpikeSeat = false;
+        conveyor = null;
+        conveyorSeat = null;
+        IsTurningOnConveyor = false;
+        ConveyorVelocity = Vector2.zero;
+
+        transform.localScale = scaleBeforeConveyor;
+
+        if (conveyorBody != null)
+            conveyorBody.isTrigger = false;
+        conveyorBody = null;
+
+        rb.freezeRotation = frozeRotationBeforeAttachment;
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        if (WorldStateManager.Instance != null)
+            WorldStateManager.Instance.ResumeReleasedShell(rb);
+        else
+            rb.bodyType = RigidbodyType2D.Dynamic;
     }
 
     void UpdateConveyorSupport()
@@ -119,7 +163,7 @@ public class Shell : MonoBehaviour
             conveyorBody.isTrigger = turning;
     }
 
-    void FollowConveyorSeat()
+    bool TryFollowConveyorSeat()
     {
         Quaternion rotation = conveyorSeat.rotation;
         Vector3 offset = Vector3.zero;
@@ -129,8 +173,45 @@ public class Shell : MonoBehaviour
             offset = rotation * Vector3.Scale(underside, transform.lossyScale);
         }
 
-        transform.SetPositionAndRotation(conveyorSeat.position - offset, rotation);
+        Vector3 position = conveyorSeat.position - offset;
+        if (conveyor != null && conveyor.HasSolidBody && conveyorBody != null &&
+            IsConveyorPoseBlocked(position, rotation))
+            return false;
+
+        transform.SetPositionAndRotation(position, rotation);
+        return true;
     }
+
+    bool IsConveyorPoseBlocked(Vector3 position, Quaternion rotation)
+    {
+        // The attached shell is kinematic. Test its route before moving it into a wall.
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(LayerMask.GetMask("Ground", "Wall"));
+        Vector2 size = Vector2.Scale(conveyorBody.size, transform.lossyScale);
+        size = Vector2.Max(size - Vector2.one * 0.02f, Vector2.one * 0.01f);
+        Vector3 localCenter = Vector3.Scale(conveyorBody.offset, transform.lossyScale);
+        Vector2 from = transform.position + transform.rotation * localCenter;
+        Vector2 to = position + rotation * localCenter;
+        Vector2 travel = to - from;
+        if (travel.sqrMagnitude > 0.000001f)
+        {
+            Vector2 direction = travel.normalized;
+            Physics2D.BoxCast(from, size, transform.eulerAngles.z, direction, filter,
+                conveyorMoveHits, travel.magnitude);
+            foreach (RaycastHit2D hit in conveyorMoveHits)
+                if (!hit.collider.transform.IsChildOf(conveyor.transform) &&
+                    Vector2.Dot(hit.normal, direction) < -0.01f)
+                    return true;
+        }
+
+        // Check the destination too because the shell can rotate around the rollers.
+        Physics2D.OverlapBox(to, size, rotation.eulerAngles.z, filter, conveyorPoseHits);
+        foreach (Collider2D hit in conveyorPoseHits)
+            if (!hit.transform.IsChildOf(conveyor.transform))
+                return true;
+        return false;
+    }
+
 
     // ������: ���� ��Ģ�� ���� �������ų� ���ο��� �̲�����
     public void OnLaserDeath()

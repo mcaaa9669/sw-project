@@ -293,7 +293,14 @@ public class PlayerController : MonoBehaviour, IKillable
 
         // 바닥에 있으면 타이머를 채우고, 공중이면 줄임
         // 올라가는 중(점프 직후)의 접촉은 바닥으로 치지 않음 → 이단 점프 방지
-        if (grounded && (keptLoopSupport || rb.linearVelocity.y * g <= groundVelocity.y * g + 0.01f))
+        float jumpSupportSpeed = groundVelocity.y;
+        if (groundedShell != null && groundSawShell == null &&
+            groundedShell.TryGetComponent(out Rigidbody2D shellBody))
+        {
+            jumpSupportSpeed = shellBody.linearVelocity.y;
+        }
+        float supportTolerance = groundedShell != null ? 0.1f : 0.01f;
+        if (grounded && (keptLoopSupport || (rb.linearVelocity.y - jumpSupportSpeed) * g <= supportTolerance))
             coyoteTimer = coyoteTime;
         else
             coyoteTimer = Mathf.Max(0f, coyoteTimer - Time.fixedDeltaTime);
@@ -434,19 +441,19 @@ public class PlayerController : MonoBehaviour, IKillable
             // 톱니에 붙은 시체인지 (시체는 톱니의 자식이 됨 → Shell.OnSpikeDeath)
             // 톱니 시체는 돌면서 기울어지므로 경사 허용 범위를 넓힘
             SawRotate saw = floor.GetComponentInParent<SawRotate>();
-            float minNormalY = saw != null ? sawShellMinNormalY : 0.9f;
+            Shell shell = floor.GetComponentInParent<Shell>();
+            float minNormalY = saw != null ? sawShellMinNormalY : shell != null ? 0.7f : 0.9f;
 
             // 반전 상태면 천장 면(법선이 아래)을 바닥으로 인정
             if (contact.normal.y * g < minNormalY || (contact.point.y - bounds.center.y) * g >= 0f)
                 continue;
 
             MovingPlatform platform = floor.GetComponentInParent<MovingPlatform>();
-            Shell shell = floor.GetComponentInParent<Shell>();
             if (shell != null && shell.IsTurningOnConveyor)
                 continue;
 
             bool onConveyorShell = shell != null && shell.IsAttachedToConveyor;
-            float supportedWidth = bounds.extents.x * (platform != null || onConveyorShell ? 1f : 0.5f);
+            float supportedWidth = bounds.extents.x * (platform != null || shell != null ? 1f : 0.5f);
             if (Mathf.Abs(contact.point.x - bounds.center.x) > supportedWidth + 0.01f)
                 continue;
 
@@ -495,12 +502,33 @@ public class PlayerController : MonoBehaviour, IKillable
             for (int i = 0; i < hits; i++)
             {
                 RaycastHit2D hit = movingGroundHits[i];
-                if (hit.collider == null || hit.normal.y * g < 0.9f || (hit.point.y - bounds.center.y) * g >= 0f ||
+                if (hit.collider == null || (hit.point.y - bounds.center.y) * g >= 0f ||
                     hit.distance >= closestDistance)
                     continue;
 
+                Shell shell = hit.collider.GetComponentInParent<Shell>();
+                if (shell != null)
+                {
+                    if (shell.IsTurningOnConveyor || hit.normal.y * g < 0.7f)
+                        continue;
+
+                    Rigidbody2D shellBody = hit.collider.attachedRigidbody;
+                    Vector2 shellVelocity = shell.IsAttachedToConveyor ? shell.ConveyorVelocity
+                        : shellBody != null ? shellBody.linearVelocity : Vector2.zero;
+                    if ((rb.linearVelocity.y - shellVelocity.y) * g > 0.1f)
+                        continue;
+
+                    grounded = true;
+                    groundedShell = shell;
+                    groundPlatform = null;
+                    groundSawShell = shell.IsAttachedToConveyor ? shell.transform : null;
+                    groundVelocity = shell.IsAttachedToConveyor ? shellVelocity : Vector2.zero;
+                    closestDistance = hit.distance;
+                    continue;
+                }
+
                 MovingPlatform platform = hit.collider.GetComponentInParent<MovingPlatform>();
-                if (platform == null)
+                if (platform == null || hit.normal.y * g < 0.9f)
                     continue;
 
                 float supportSpeed = platform.Velocity.y;
@@ -512,6 +540,8 @@ public class PlayerController : MonoBehaviour, IKillable
                     continue;
 
                 grounded = true;
+                groundedShell = null;
+                groundSawShell = null;
                 groundPlatform = platform;
                 groundVelocity = platform.Velocity;
                 closestDistance = hit.distance;
