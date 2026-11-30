@@ -67,6 +67,7 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             }
             if (pulled == previous) continue;
             leverStates[lever] = pulled;
+            if (SHELLStage02Feedback.AppliesTo(lever)) continue;
             if (pulled) SHELLSFX8.PlayLeverOn();
             else SHELLSFX8.PlayLeverOff();
         }
@@ -82,10 +83,14 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
 
             bool moving = platform.isActiveAndEnabled &&
                           platform.Velocity.sqrMagnitude > 0.0016f && Time.timeScale > 0f;
-            if (moving && !source.isPlaying) source.Play();
             float targetVolume = moving ? 0.27f : 0f;
+            if (moving && SHELLStage02Feedback.AppliesTo(platform))
+                targetVolume = (source.clip.name == SHELLStage02Feedback.RockDrive ? 0.22f : 0.27f) *
+                    SHELLStage02Feedback.CameraGain(platform.FeedbackCenter);
+
+            if (targetVolume > 0f && !source.isPlaying) source.Play();
             source.volume = Mathf.MoveTowards(source.volume, targetVolume, Time.unscaledDeltaTime * 1.8f);
-            if (!moving && source.volume < 0.001f && source.isPlaying) source.Stop();
+            if (targetVolume <= 0f && source.volume < 0.001f && source.isPlaying) source.Stop();
         }
     }
 
@@ -106,7 +111,9 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             source.loop = true;
             source.spatialBlend = 0f;
             source.volume = 0f;
-            source.clip = SHELLSFX8.Clip(SHELLSFX8.PlatformMove);
+            bool rockDrive = SHELLStage02Feedback.AppliesTo(platform) && platform.GetComponent<RockPlatform>() != null;
+            source.clip = (rockDrive ? Resources.Load<AudioClip>("SHELL_SFX/" + SHELLStage02Feedback.RockDrive) : null)
+                ?? SHELLSFX8.Clip(SHELLSFX8.PlatformMove);
             platformSources.Add(platform, source);
             platforms.Add(platform);
         }

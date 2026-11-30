@@ -20,12 +20,20 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
     PixelWater water;
     float targetFill;
     bool lowering;
+    internal bool FeedbackLowering => lowering;
+    internal Vector3 SurfaceCenter => water != null
+        ? water.transform.TransformPoint(0f, water.TopPosLocal, 0f) : transform.position;
+    bool stage02Feedback;
+    float bubbleDelay;
+    int bubbleSide = 1;
+    AudioSource drainAudio;
     bool done;
     bool paused;
 
     void Awake()
     {
         water = GetComponentInChildren<PixelWater>();
+        stage02Feedback = SHELLStage02Feedback.AppliesTo(this);
         if (water == null)
         {
             Debug.LogWarning($"[PoisonLower] {name}: 자식에서 PixelWater를 찾지 못했습니다.");
@@ -48,24 +56,58 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
         float height = water.size.y * water.transform.lossyScale.y;
         targetFill = Mathf.Clamp01((targetLevel.position.y - water.BottomPos) / height);
         lowering = true;
+        bubbleDelay = 0f;
     }
 
     void Update()
     {
-        if (!lowering || (paused && !lowerInSpiritWorld)) return;
+        if (!lowering || (paused && !lowerInSpiritWorld))
+        {
+            if (drainAudio != null && drainAudio.isPlaying) drainAudio.Stop();
+            return;
+        }
 
         float height = water.size.y * water.transform.lossyScale.y;
+        float previousFill = water.fill;
         water.fill = Mathf.MoveTowards(water.fill, targetFill, lowerSpeed / height * Time.deltaTime);
         water.Refresh();    // 메시·콜라이더·부력을 새 수위에 맞춤
 
-        if (Mathf.Approximately(water.fill, targetFill))
+        bool finished = Mathf.Approximately(water.fill, targetFill);
+        if (stage02Feedback && !finished)
+            UpdateDrainFeedback(water.fill < previousFill);
+
+        if (finished)
         {
             lowering = false;
             done = true;
+            if (stage02Feedback && water.fill < previousFill)
+                SHELLStage02Feedback.DrainFinished(this, SurfaceCenter, drainAudio);
+            if (drainAudio != null) drainAudio.Stop();
 
             if (hideWhenEmpty && targetFill <= 0f)
                 gameObject.SetActive(false);
         }
+    }
+
+    void UpdateDrainFeedback(bool flowing)
+    {
+        Transform surface = water.transform;
+        Vector3 center = SurfaceCenter;
+        SHELLStage02Feedback.UpdateDrainLoop(this, ref drainAudio, center, flowing);
+        if (!flowing) return;
+
+        bubbleDelay -= Time.deltaTime;
+        if (bubbleDelay > 0f) return;
+
+        float offset = Mathf.Min(water.size.x * Mathf.Abs(surface.lossyScale.x) * 0.22f, 0.9f);
+        SHELLStage02Feedback.DrainBubbles(this, center + Vector3.right * (bubbleSide * offset));
+        bubbleSide = -bubbleSide;
+        bubbleDelay = 0.36f;
+    }
+
+    void OnDisable()
+    {
+        if (drainAudio != null) drainAudio.Stop();
     }
 
     public void SetWorldPaused(bool value)

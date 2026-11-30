@@ -33,6 +33,8 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     // This is a temporary threshold cue; it is not an authoritative game-over event.
     private const int DeathLimitCue = 5;
     private const string MenuConfirmClip = "SHELL_Menu_Confirm";
+    private const string IcicleHitClip = "stage02_icicle_hit";
+    private const string LaserSelectClip = "stage02_laser_select";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void CreateRuntimeAudio()
@@ -252,6 +254,16 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             instance.Play("corpse_spawn", 0.68f);
     }
 
+    internal static AudioClip GetStage02Clip(string key) =>
+        instance != null && instance.clips.TryGetValue(key, out AudioClip clip) ? clip : null;
+
+    internal static void PlayStage02Cue(string key, float volume)
+    {
+        if (instance != null) instance.Play(key, volume);
+    }
+
+    public static void PlayIcicleHit() { if (instance != null) instance.Play(IcicleHitClip, 0.5f); }
+    public static void PlayLaserSelection() { if (instance != null) instance.Play(LaserSelectClip, 0.48f); }
     public static void PlayDeath() { if (instance != null) instance.Play("03_death", 0.80f); }
     public static void PlaySoulTransition() { if (instance != null) instance.Play("04_soul_transition", 0.65f); }
     public static void PlayWallVanish()

@@ -1,0 +1,367 @@
+fileFormatVersion: 2
+guid: 884ee416cc8f9478f8866e802082e81e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6799306454445692911
+    second: FX_Stage02DrainBubbles_0
+  - first:
+      213: 782310159527075911
+    second: FX_Stage02DrainBubbles_1
+  - first:
+      213: 9122387927956299134
+    second: FX_Stage02DrainBubbles_2
+  - first:
+      213: 3849219319943232331
+    second: FX_Stage02DrainBubbles_3
+  - first:
+      213: 2282557525700851436
+    second: FX_Stage02DrainBubbles_4
+  - first:
+      213: 5949632019994780965
+    second: FX_Stage02DrainBubbles_5
+  - first:
+      213: 1078101548027683184
+    second: FX_Stage02DrainBubbles_6
+  - first:
+      213: 9018801917483894146
+    second: FX_Stage02DrainBubbles_7
+  - first:
+      213: -7957879890833277620
+    second: FX_Stage02DrainBubbles_8
+  - first:
+      213: 5780422129760365651
+    second: FX_Stage02DrainBubbles_9
+  - first:
+      213: -7309666164107926755
+    second: FX_Stage02DrainBubbles_10
+  - first:
+      213: 3895335879780882693
+    second: FX_Stage02DrainBubbles_11
+  - first:
+      213: 8052320689760322269
+    second: FX_Stage02DrainBubbles_12
+  - first:
+      213: 6092757119366313619
+    second: FX_Stage02DrainBubbles_13
+  - first:
+      213: 6379412528030034573
+    second: FX_Stage02DrainBubbles_14
+  - first:
+      213: -7843847519437479593
+    second: FX_Stage02DrainBubbles_15
+  - first:
+      213: -3880451952561911524
+    second: FX_Stage02DrainBubbles_16
+  - first:
+      213: 2923966881817960567
+    second: FX_Stage02DrainBubbles_17
+  - first:
+      213: 6391908002094975192
+    second: FX_Stage02DrainBubbles_18
+  - first:
+      213: 2632913267984434856
+    second: FX_Stage02DrainBubbles_19
+  - first:
+      213: -5464406327509597137
+    second: FX_Stage02DrainBubbles_20
+  - first:
+      213: 4690283408645049964
+    second: FX_Stage02DrainBubbles_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_Stage02DrainBubbles_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03a7f940d6ce84e939d845c3d9389abd
+      internalID: 66380543
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02DrainBubbles_01
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d286a89fe51054154a8dfd3030a456bc
+      internalID: 1998678464
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02DrainBubbles_02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0529a5001f0664ca98e5be6ae5937f9b
+      internalID: 5457482
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02DrainBubbles_03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa45db744f9b34be78c730c56cc8746b
+      internalID: -1947371910
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02DrainBubbles_04
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f765701c5fef466bb77959d87f3ca6d
+      internalID: -1686727681
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02DrainBubbles_05
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8c0135b94f7b43fab2b21a401ef5b2f
+      internalID: -1096039387
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02DrainBubbles_06
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f73aaa38c5d2f440898d4ae3af69d3cb
+      internalID: 209907909
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02DrainBubbles_07
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35f815010d40045b0b14db880f2249a2
+      internalID: 1291940607
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 09c82d26d71044a609f29968807a7082
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FX_Stage02DrainBubbles_00: 66380543
+      FX_Stage02DrainBubbles_01: 1998678464
+      FX_Stage02DrainBubbles_02: 5457482
+      FX_Stage02DrainBubbles_03: -1947371910
+      FX_Stage02DrainBubbles_04: -1686727681
+      FX_Stage02DrainBubbles_05: -1096039387
+      FX_Stage02DrainBubbles_06: 209907909
+      FX_Stage02DrainBubbles_07: 1291940607
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

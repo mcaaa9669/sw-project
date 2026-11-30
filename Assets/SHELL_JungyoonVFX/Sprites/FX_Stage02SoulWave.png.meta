@@ -1,0 +1,388 @@
+fileFormatVersion: 2
+guid: 3832bbd1b8e0f4ce8a1fd138b703403c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7660345070498475735
+    second: FX_Stage02SoulWave_0
+  - first:
+      213: -3605221962054313280
+    second: FX_Stage02SoulWave_1
+  - first:
+      213: 7063167751311195452
+    second: FX_Stage02SoulWave_2
+  - first:
+      213: -7076732372898851290
+    second: FX_Stage02SoulWave_3
+  - first:
+      213: 961489752071160948
+    second: FX_Stage02SoulWave_4
+  - first:
+      213: -7278028133079329175
+    second: FX_Stage02SoulWave_5
+  - first:
+      213: 3743937963188890349
+    second: FX_Stage02SoulWave_6
+  - first:
+      213: -1839739366086858119
+    second: FX_Stage02SoulWave_7
+  - first:
+      213: 3571264760577851431
+    second: FX_Stage02SoulWave_8
+  - first:
+      213: 5046179354878887490
+    second: FX_Stage02SoulWave_9
+  - first:
+      213: -5161680179928280640
+    second: FX_Stage02SoulWave_10
+  - first:
+      213: -1088343896335924313
+    second: FX_Stage02SoulWave_11
+  - first:
+      213: 5261186957186496478
+    second: FX_Stage02SoulWave_12
+  - first:
+      213: 6762303236144638727
+    second: FX_Stage02SoulWave_13
+  - first:
+      213: 145387489738810596
+    second: FX_Stage02SoulWave_14
+  - first:
+      213: 6387825423455535127
+    second: FX_Stage02SoulWave_15
+  - first:
+      213: -5575914761216303099
+    second: FX_Stage02SoulWave_16
+  - first:
+      213: -1351337918766093298
+    second: FX_Stage02SoulWave_17
+  - first:
+      213: 6405808493952244085
+    second: FX_Stage02SoulWave_18
+  - first:
+      213: 5003133369744043067
+    second: FX_Stage02SoulWave_19
+  - first:
+      213: -7343965697974351917
+    second: FX_Stage02SoulWave_20
+  - first:
+      213: -4874675473992360028
+    second: FX_Stage02SoulWave_21
+  - first:
+      213: -5857541424065415957
+    second: FX_Stage02SoulWave_22
+  - first:
+      213: 6126366112473214263
+    second: FX_Stage02SoulWave_23
+  - first:
+      213: -7687973274894913173
+    second: FX_Stage02SoulWave_24
+  - first:
+      213: -5676773902638678097
+    second: FX_Stage02SoulWave_25
+  - first:
+      213: 299504150831952891
+    second: FX_Stage02SoulWave_26
+  - first:
+      213: -5706566697087285857
+    second: FX_Stage02SoulWave_27
+  - first:
+      213: 3710499949529089772
+    second: FX_Stage02SoulWave_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_Stage02SoulWave_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edbad415ecf794b25963a4a2f42356df
+      internalID: 2056347542
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SoulWave_01
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c259e5fc1812461e80087b139daac26
+      internalID: 1522703470
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SoulWave_02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45d9cbee049c844a6a4d7dbdf037af64
+      internalID: -1139333787
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SoulWave_03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6839ad46f0ee34670be006843b95bfdb
+      internalID: 1112242410
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SoulWave_04
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28337c05eb9074194a19735ac1389464
+      internalID: 1260856748
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SoulWave_05
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31f85720a6dfc4878aaa9909d74a3519
+      internalID: -1451760416
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SoulWave_06
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ee1e5a972b594f63ba4a2b4b65f1eb8
+      internalID: -726643498
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_Stage02SoulWave_07
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baee3e2fb52d04e8ca5b2e69d00ebeef
+      internalID: 1608967333
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 213997fee48394bc285eff8eca1c54e0
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FX_Stage02SoulWave_00: 2056347542
+      FX_Stage02SoulWave_01: 1522703470
+      FX_Stage02SoulWave_02: -1139333787
+      FX_Stage02SoulWave_03: 1112242410
+      FX_Stage02SoulWave_04: 1260856748
+      FX_Stage02SoulWave_05: -1451760416
+      FX_Stage02SoulWave_06: -726643498
+      FX_Stage02SoulWave_07: 1608967333
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

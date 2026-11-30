@@ -38,7 +38,7 @@ public static class SHELLGimmickVFX
         }
     }
 
-    public static void InvokeWithPlatformReveal(UnityEvent signal)
+    public static void InvokeWithPlatformReveal(UnityEvent signal, Component source, SpriteRenderer plate)
     {
         if (signal == null)
             return;
@@ -57,7 +57,9 @@ public static class SHELLGimmickVFX
                 hiddenTargets.Add(target);
         }
 
+        var connections = SHELLStage02Signals.Capture(source, signal);
         signal.Invoke();
+        SHELLStage02Signals.PlayChanges(source, plate, connections);
 
         if (hiddenTargets == null)
             return;

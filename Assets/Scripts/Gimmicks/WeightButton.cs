@@ -85,14 +85,14 @@ public class WeightButton : MonoBehaviour
             UpdateSprite();
             Debug.Log("버튼 눌림!");
             SHELLGimmickVFX.PlayButtonPress(targetRenderer, transform);
-            SHELLGimmickVFX.InvokeWithPlatformReveal(onPressed);
+            SHELLGimmickVFX.InvokeWithPlatformReveal(onPressed, this, targetRenderer);
         }
         else if (!shouldBePressed && IsPressed)
         {
             IsPressed = false;
             UpdateSprite();
             Debug.Log("버튼 복구!");
-            SHELLGimmickVFX.InvokeWithPlatformReveal(onReleased);
+            SHELLGimmickVFX.InvokeWithPlatformReveal(onReleased, this, targetRenderer);
         }
 
         if (platformWhilePressed != null && platformWhilePressed.activeSelf != shouldBePressed)

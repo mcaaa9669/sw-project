@@ -12,6 +12,8 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
     private const string GearHitPath = "SHELL_JungyoonVFX/FX_GearHitForest";
     private const string SpikeHitPath = "SHELL_JungyoonVFX/FX_SpikeHitForest";
     private const string DeviceActivatePath = "SHELL_JungyoonVFX/FX_DeviceActivate";
+    private const string IcicleHitPath = "SHELL_JungyoonVFX/FX_Stage02IcicleHit";
+    private const string LaserSelectPath = "SHELL_JungyoonVFX/FX_Stage02LaserSelect";
 
     private static SHELLJungyoonVFXRuntime instance;
     private static GameObject corpsePrefab;
@@ -26,6 +28,8 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
     private static GameObject gearHitPrefab;
     private static GameObject spikeHitPrefab;
     private static GameObject deviceActivatePrefab;
+    private static GameObject icicleHitPrefab;
+    private static GameObject laserSelectPrefab;
 
     private PlayerController player;
     private WorldType previousWorld;
@@ -235,7 +239,8 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
 
     public static void PlayHazardImpact(Scene scene, DeathType type, Vector3 position)
     {
-        if (scene.name != "Stage01")
+        bool isStage02 = scene.name == "Stage02";
+        if (scene.name != "Stage01" && !isStage02)
             return;
 
         // Unparented so hiding the victim or freezing the hazard does not stop playback.
@@ -243,6 +248,24 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
             PlayBurst(GearHitPath, ref gearHitPrefab, position);
         else if (type == DeathType.Spike)
             PlayBurst(SpikeHitPath, ref spikeHitPrefab, position);
+        else if (isStage02 && type == DeathType.Icicle)
+        {
+            PlayBurst(IcicleHitPath, ref icicleHitPrefab, position);
+            SHELLSoundAuto.PlayIcicleHit();
+        }
+    }
+
+    public static void PlayLaserSelection(Scene scene, Vector3 position, LaserSignal.State selection)
+    {
+        if (scene.name != "Stage02" || selection is not (LaserSignal.State.Laser0 or LaserSignal.State.Laser1))
+            return;
+
+        // Laser0 is the amber lens in Stage02. Laser1 is the cyan lens.
+        Color tint = selection == LaserSignal.State.Laser0
+            ? new Color(1f, 0.72f, 0.38f)
+            : new Color(0.45f, 0.9f, 1f);
+        PlayBurst(LaserSelectPath, ref laserSelectPrefab, position, tint);
+        SHELLSoundAuto.PlayLaserSelection();
     }
 
     public static void PlayDeviceActivation(Component device)
@@ -255,16 +278,20 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
         PlayBurst(DeviceActivatePath, ref deviceActivatePrefab, center);
     }
 
-    private static GameObject PlayBurst(string path, ref GameObject prefab, Vector3 position)
+private static GameObject PlayBurst(string path, ref GameObject prefab, Vector3 position, Color? tint = null)
     {
         if (prefab == null)
             prefab = Resources.Load<GameObject>(path);
 
-        if (prefab != null && prefab.activeSelf &&
-            prefab.TryGetComponent(out SHELLVFXFramePlayer settings) && settings.CanPlay)
-            return Instantiate(prefab, position, Quaternion.identity);
+if (prefab == null || !prefab.activeSelf ||
+    !prefab.TryGetComponent(out SHELLVFXFramePlayer settings) || !settings.CanPlay)
+    return null;
 
-        return null;
+GameObject effect = Instantiate(prefab, position, Quaternion.identity);
+if (tint.HasValue && effect.TryGetComponent(out SpriteRenderer renderer))
+    renderer.color *= tint.Value;
+
+return effect;
     }
 
     private static void Spawn(string resourcePath, ref GameObject prefab, ref bool checkedForPrefab, Vector3 position)
