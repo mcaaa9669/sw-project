@@ -1,11 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 // 정해진 지점들을 따라 움직이는 이동 발판 (일반 오브젝트·타일맵 모두 사용 가능)
-// - 출발점 = 발판의 현재 중심(눈에 보이는 범위의 중심)
-// - points = 발판 "중심"이 지나갈 지점들 (타일맵이어도 보이는 곳 기준으로 찍으면 됨)
+//
+// [설정 방법] 점은 "위치"가 아니라 "이동량"으로 해석됨
+// - Start Point: 발판 위 아무 지점에 둔 기준 마커 (예: 발판 가운데)
+// - Points: 그 기준 지점이 도착할 곳에 둔 마커들
+// - 발판은 (각 Point - Start Point) 만큼 움직임. 플레이 시작 시 순간이동하지 않음
+// - Start Point를 비우면 발판의 "보이는 중심"(실제로 칠해진 타일 범위)이 기준점
+// - 마커는 플레이 시작 순간의 위치로 고정됨 → 발판의 자식으로 둬도 같이 끌려가지 않음
+//
 // - PingPong: 출발점 → A → B → A → 출발점 → ... (왕복)
 // - Loop:     출발점 → A → B → C → 출발점 → ... (순환, 사각형 궤도 등)
+// - Once:     출발점 → A → B 에서 멈춤
 // - 플레이어는 PlayerController가 Velocity를 읽어서 같이 움직임
 // - 떨어진 시체(Shell)는 이 스크립트가 같이 옮김
 // - 영혼세계에서는 현실세계와 함께 멈춤
@@ -15,12 +23,12 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
 {
     public enum PathMode { PingPong, Loop, Once }
 
-    [Header("경로 (출발점 = 발판의 현재 중심)")]
+    [Header("경로 (발판은 Start Point → 각 Point 만큼 이동)")]
     [SerializeField] PathMode mode = PathMode.PingPong;
-    [Tooltip("Optional starting corner. If empty, the platform starts at its visual center.")]
+    [Tooltip("발판 위의 기준 마커. 비우면 발판의 보이는 중심이 기준점")]
     [SerializeField] Transform startPoint;
-    [SerializeField] Transform attachedPathFrame;
-    [SerializeField] Transform[] points;                    // 발판 중심이 지나갈 지점 (1개 이상)
+    [Tooltip("기준 지점이 도착할 위치들 (1개 이상)")]
+    [SerializeField] Transform[] points;
 
     [Header("이동")]
     [SerializeField, Min(0.01f)] float speed = 2f;          // 초당 이동 거리
@@ -28,19 +36,19 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     [Tooltip("해제: 왕복은 양 끝, 순환은 출발점에서만 멈춤 / 체크: 모든 지점에서 멈춤")]
     [SerializeField] bool waitAtEveryPoint = false;
     [SerializeField] bool moveOnStart = true;               // 해제하면 레버 등으로 StartMoving() 호출 시 출발
-
-    // 이번 물리 프레임의 이동 속도 (멈춰 있으면 0). PlayerController가 읽음
     [SerializeField] bool stabilizeShellRiders;
 
+    // 이번 물리 프레임의 이동 속도 (멈춰 있으면 0). PlayerController가 읽음
     public Vector2 Velocity { get; private set; }
+    // Rigidbody가 출발하는 위치 (= 플레이 시작 시 발판 위치)
     public Vector2 StartPosition => route != null ? route[0] : (Vector2)transform.position;
     public event System.Action PathChanged;
     internal Vector3 FeedbackCenter => feedbackRenderer != null ? feedbackRenderer.bounds.center : transform.position;
+    public bool IsLoop => mode == PathMode.Loop;
 
     Rigidbody2D rb;
-    Vector2[] route;            // transform이 갈 위치. [0] = 출발점
-    Vector2 centerOffset;       // transform 위치 - 발판 중심
-    Matrix4x4 startPointFrame;
+    Vector2[] route;            // Rigidbody가 갈 위치. [0] = 출발점
+    Vector2[] markers;          // 마커 위치 (경로 표시용). [0] = 기준점
     int targetIndex;
     int direction = 1;          // PingPong 전용. 1: 정방향, -1: 역방향
     float waitTimer;
@@ -69,39 +77,47 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
 
-        // 타일맵은 transform 위치와 보이는 위치가 다르므로, 보이는 중심을 기준으로 경로를 만듦
-        centerOffset = (Vector2)transform.position - GetVisualCenter();
-        Transform pathFrame = attachedPathFrame != null ? attachedPathFrame : transform;
-        startPointFrame = pathFrame.localToWorldMatrix;
-        if (attachedPathFrame != null)
-            centerOffset = (Vector2)(transform.position - attachedPathFrame.position);
-
-        Vector2 startPosition = startPoint != null
-            ? GetRoutePoint(startPoint)
-            : (Vector2)transform.position;
-        var list = new List<Vector2> { startPosition };
-        if (points != null)
-            foreach (var p in points)
-                if (p != null) list.Add(GetRoutePoint(p));
-        route = list.ToArray();
-
-        if (route.Length < 2)
+        markers = CollectMarkers().ToArray();
+        if (markers.Length < 2)
         {
-            Debug.LogWarning($"[MovingPlatform] {name}: 지점이 1개 이상 필요합니다.");
+            Debug.LogWarning($"[MovingPlatform] {name}: Points가 1개 이상 필요합니다.", this);
             enabled = false;
             return;
         }
 
-        if (startPoint != null)
-            rb.position = startPosition;
+        Vector2 origin = transform.position;
+        route = new Vector2[markers.Length];
+        for (int i = 0; i < markers.Length; i++)
+            route[i] = origin + (markers[i] - markers[0]);
 
         targetIndex = 1;
         moving = moveOnStart;
     }
 
-    // 보이는 범위의 중심 (렌더러 → 콜라이더 → transform 순)
+    // [0] = 기준점, 이후 = Points (월드 좌표)
+    List<Vector2> CollectMarkers()
+    {
+        var list = new List<Vector2> { GetAnchor() };
+        if (points != null)
+            foreach (var p in points)
+                if (p != null) list.Add(p.position);
+        return list;
+    }
+
+    Vector2 GetAnchor()
+    {
+        // 발판 자신의 transform은 타일맵 피벗이라 보이는 위치와 다르므로 기준점으로 쓰지 않음
+        if (startPoint != null && startPoint != transform)
+            return startPoint.position;
+        return GetVisualCenter();
+    }
+
+    // 보이는 범위의 중심 (실제 타일 → 렌더러 → 콜라이더 → transform 순)
     Vector2 GetVisualCenter()
     {
+        if (TryGetComponent(out Tilemap tilemap) && TryGetTileBounds(tilemap, out Bounds tileBounds))
+            return tileBounds.center;
+
         var r = GetComponentInChildren<Renderer>();
         if (r != null) return r.bounds.center;
 
@@ -111,77 +127,42 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
         return transform.position;
     }
 
+    // 타일맵의 bounds는 타일을 지워도 줄어들지 않으므로, 실제로 칠해진 칸만으로 범위를 계산
+    static bool TryGetTileBounds(Tilemap tilemap, out Bounds bounds)
+    {
+        bounds = default;
+        bool found = false;
+        foreach (var cell in tilemap.cellBounds.allPositionsWithin)
+        {
+            if (!tilemap.HasTile(cell)) continue;
+
+            Vector3 min = tilemap.CellToWorld(cell);
+            Vector3 max = tilemap.CellToWorld(cell + new Vector3Int(1, 1, 0));
+            if (!found)
+            {
+                bounds = new Bounds(min, Vector3.zero);
+                found = true;
+            }
+            bounds.Encapsulate(min);
+            bounds.Encapsulate(max);
+        }
+        return found;
+    }
+
     // 레버 등에서 연결
-    public void StartMoving()
-    {
-        bool starting = !moving;
-        moving = true;
-        if (starting && stage02Feedback && !paused && waitTimer <= 0f &&
-            route != null && route.Length > 1 && rb.position != route[targetIndex])
-            PrimeMotionFeedback();
-    }
+    public void StartMoving() => moving = true;
+    public void StopMoving() => moving = false;
 
-    public void StopMoving()
-    {
-        moving = false;
-        chargePrimed = false;
-    }
-
-    // 경로를 화면에 그릴 때 사용 (발판 중심 기준 월드 좌표)
-    public bool IsLoop => mode == PathMode.Loop;
-
+    // 경로를 화면에 그릴 때 사용 (마커 위치, 월드 좌표)
     public Vector2[] GetPathPoints()
     {
-        if (route == null) return System.Array.Empty<Vector2>();
-        var result = new Vector2[route.Length];
-        for (int i = 0; i < route.Length; i++)
-            result[i] = route[i] - centerOffset;
-        return result;
-    }
-
-    Vector2 GetRoutePoint(Transform point)
-    {
-        // Attached points move with the block in edit mode, but keep the original
-        // world frame when the rigidbody moves during play.
-        Transform frame = attachedPathFrame != null ? attachedPathFrame : transform;
-        bool usesFrame = point.parent == frame && (attachedPathFrame != null || point == startPoint);
-        Vector2 center = usesFrame
-            ? (Vector2)startPointFrame.MultiplyPoint3x4(point.localPosition)
-            : (Vector2)point.position;
-        return center + centerOffset;
-    }
-
-    void RefreshExplicitRoute()
-    {
-        if (startPoint == null || points == null) return;
-
-        Vector2 previousStart = route[0];
-        Vector2 newStart = GetRoutePoint(startPoint);
-        bool changed = !newStart.Equals(previousStart);
-        route[0] = newStart;
-
-        int index = 1;
-        foreach (var point in points)
-        {
-            if (point == null) continue;
-            if (index >= route.Length) break;
-
-            Vector2 position = GetRoutePoint(point);
-            changed |= !route[index].Equals(position);
-            route[index++] = position;
-        }
-
-        if (!changed) return;
-        if (!moving && rb.position == previousStart)
-            rb.position = newStart;
-
-        PathChanged?.Invoke();
+        if (markers != null) return (Vector2[])markers.Clone();
+        return CollectMarkers().ToArray();
     }
 
     void FixedUpdate()
     {
         Velocity = Vector2.zero;
-        RefreshExplicitRoute();
 
         if (paused) return;
         if (!moving || waitTimer > 0f)
@@ -214,7 +195,6 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
             ArriveAtTarget();
     }
 
-    // 지점 도착: 다음 목표를 정하고, 필요하면 잠시 대기
     // 지점 도착: 다음 목표를 정하고, 필요하면 잠시 대기
     void ArriveAtTarget()
     {
@@ -367,36 +347,34 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
         paused = value;
     }
 
-    // 씬 뷰에서 경로 표시 (발판 중심 기준)
+    // 씬 뷰에서 경로 표시: 기준점(노란 십자)이 각 마커(하늘색 원)로 이동
     void OnDrawGizmos()
     {
-        if (TryGetComponent(out PlatformPathLine trail) && trail.HasVisualPath)
-            return;
+        if (Application.isPlaying && !enabled) return;
 
-        var path = new List<Vector2>();
+        Vector2[] path = GetPathPoints();
+        if (path.Length < 1) return;
 
-        if (Application.isPlaying && route != null)
-        {
-            foreach (var p in route) path.Add(p - centerOffset);
-        }
-        else
-        {
-            path.Add(startPoint != null ? (Vector2)startPoint.position : GetVisualCenter());
-            if (points != null)
-                foreach (var p in points)
-                    if (p != null) path.Add(p.position);
-        }
+        Gizmos.color = Color.yellow;
+        const float cross = 0.3f;
+        Gizmos.DrawLine(path[0] + Vector2.left * cross, path[0] + Vector2.right * cross);
+        Gizmos.DrawLine(path[0] + Vector2.down * cross, path[0] + Vector2.up * cross);
 
-        if (path.Count < 2) return;
+        if (path.Length < 2) return;
 
         Gizmos.color = Color.cyan;
-        for (int i = 0; i < path.Count - 1; i++)
+        for (int i = 0; i < path.Length - 1; i++)
             Gizmos.DrawLine(path[i], path[i + 1]);
-
         if (mode == PathMode.Loop)
             Gizmos.DrawLine(path[^1], path[0]);
 
-        foreach (var p in path)
-            Gizmos.DrawWireSphere(p, 0.15f);
+        for (int i = 1; i < path.Length; i++)
+            Gizmos.DrawWireSphere(path[i], 0.15f);
+    }
+
+    void OnValidate()
+    {
+        if (startPoint != null && startPoint == transform)
+            Debug.LogWarning($"[MovingPlatform] {name}: Start Point에 발판 자신을 넣으면 무시되고 보이는 중심이 기준점이 됩니다.", this);
     }
 }

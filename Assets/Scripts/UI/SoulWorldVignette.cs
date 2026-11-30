@@ -8,6 +8,7 @@ public class SoulWorldVignette : MonoBehaviour
     [SerializeField] SoulWorldController soulWorldController;
 
     Volume volume;
+    PlayerController player;
 
     void Awake()
     {
@@ -33,7 +34,7 @@ public class SoulWorldVignette : MonoBehaviour
         soulWorldController.OnSoulWorldEntered += Show;
         soulWorldController.OnReturnRequested += Hide;
 
-        volume.weight = soulWorldController.IsSoulWorld ? 1f : 0f;
+        RefreshVisibility();
     }
 
     void OnDisable()
@@ -58,9 +59,28 @@ public class SoulWorldVignette : MonoBehaviour
         vignette.smoothness.value = maximum ? 1f : defaults.smoothness.value;
     }
 
-    void Show()
+    void LateUpdate()
     {
-        volume.weight = 1f;
+        if (soulWorldController != null && soulWorldController.IsSoulWorld)
+            RefreshVisibility();
+    }
+
+    void Show() => RefreshVisibility();
+
+    void RefreshVisibility()
+    {
+        if (!soulWorldController.IsSoulWorld)
+        {
+            volume.weight = 0f;
+            return;
+        }
+
+        if (player == null)
+            player = FindFirstObjectByType<PlayerController>();
+
+        bool excluded = player != null &&
+            SoulVignetteExclusionZone.Contains(player.transform.position, gameObject.scene);
+        volume.weight = excluded ? 0f : 1f;
     }
 
     void Hide()

@@ -121,6 +121,8 @@ MonoBehaviour:
   isActive: 1
   deathType: 3
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}
 --- !u!1001 &2763711574036998072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -285,3 +287,5 @@ MonoBehaviour:
   isActive: 1
   deathType: 3
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}

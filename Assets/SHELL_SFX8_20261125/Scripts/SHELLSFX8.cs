@@ -1,4 +1,4 @@
-// SHELL SFX: only 11, 12, 16, 17, 18 are active.
+// SHELL SFX: only 11, 12, 16, 17 are active.
 // Original class/folder names are kept for compatibility with the previous 8-pack.
 // 13 Saw / 14 Conveyor / 15 Laser are deliberately excluded from THIS pack.
 using System.Collections.Generic;
@@ -23,13 +23,12 @@ public static class SHELLSFX8
 
     public static bool IsEnabled(string key)
     {
-        return key == LeverOn || key == LeverOff || key == PlatformMove ||
-               key == Checkpoint || key == MenuHover;
+        return key == LeverOn || key == LeverOff || key == PlatformMove || key == Checkpoint;
     }
 
     public static AudioClip Clip(string key)
     {
-        // Reject previous 13/14/15 sounds even if WAVs were left in a prior installation.
+        // Reject disabled sounds even if WAVs were left in a prior installation.
         if (!IsEnabled(key)) return null;
         if (cache.TryGetValue(key, out AudioClip cached)) return cached;
         AudioClip clip = Resources.Load<AudioClip>("SHELL_SFX8/" + key);
