@@ -80,7 +80,7 @@ public class LightsOutBoard : MonoBehaviour
         if (!solved && IsGoal())
         {
             solved = true;
-            SHELLGimmickVFX.InvokeWithPlatformReveal(onSolved);   // 숨겨진 발판이 켜지면 등장 이펙트 자동 재생
+            SHELLGimmickVFX.InvokeWithPlatformReveal(onSolved, this, null);   // 숨겨진 발판이 켜지면 등장 이펙트 자동 재생
         }
     }
 
