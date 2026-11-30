@@ -179,6 +179,15 @@ public class WorldStateManager : MonoBehaviour
         }
     }
 
+    internal void ResumeReleasedShell(Rigidbody2D body)
+    {
+        // The lever releases this shell immediately, including in the spirit world.
+        // Discard the old snapshot so returning cannot reattach or freeze it.
+        if (IsSpirit)
+            frozenBodies.RemoveAll(saved => saved.rb == body);
+        body.bodyType = RigidbodyType2D.Dynamic;
+    }
+
     void UnfreezeRealWorld()
     {
         foreach (var f in frozenBodies)

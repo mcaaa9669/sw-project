@@ -13,6 +13,12 @@ public class Hazard : MonoBehaviour
         isActive = active;
     }
 
+    internal void SetSpikeShellSeat(Transform seat)
+    {
+        stickShellToSpike = true;
+        shellSeat = seat;
+    }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         TryKill(other);
@@ -21,6 +27,23 @@ public class Hazard : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         TryKill(collision.collider, collision.contactCount > 0 ? collision.GetContact(0).point : null);
+    }
+
+    internal void ResolveEmergingSpikeContact(Collider2D other)
+    {
+        if (!isActive || other == null)
+            return;
+
+        if (stickShellToSpike && shellSeat != null &&
+            other.attachedRigidbody != null && other.attachedRigidbody.bodyType == RigidbodyType2D.Dynamic &&
+            other.attachedRigidbody.TryGetComponent(out Shell shell) && !shell.IsAttachedToConveyor &&
+            Vector2.Dot(other.bounds.center - transform.position, transform.up) >= 0f)
+        {
+            shell.OnSpikeDeath(transform, shellSeat);
+            return;
+        }
+
+        TryKill(other);
     }
 
     void TryKill(Collider2D other, Vector2? contact = null)
@@ -41,11 +64,6 @@ public class Hazard : MonoBehaviour
             DeathType.Spike => GetComponentInParent<RotatingSpikeBlock>()?.transform,
             _ => null
         };
-        bool wasAlive = !player.IsDead;
-        Vector2 hit = contact ?? other.ClosestPoint(transform.position);
-        Vector3 effectPosition = new Vector3(hit.x, hit.y, player.transform.position.z);
         player.Kill(deathType, anchor, stickShellToSpike ? shellSeat : null);
-        if (wasAlive && player.IsDead)
-            SHELLJungyoonVFXRuntime.PlayHazardImpact(gameObject.scene, deathType, effectPosition);
     }
 }

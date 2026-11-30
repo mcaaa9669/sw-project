@@ -66,7 +66,11 @@ public class RespawnPoint : MonoBehaviour
         if (player.SetRespawnPoint(this))
         {
             if (firstActivation)
+            {
                 SHELLJungyoonVFXRuntime.PlayCheckpointPulse(marker != null ? marker.bounds.center : transform.position);
+                if (gameObject.scene.name == "Stage01")
+                    SHELLSFX8.PlayCheckpoint();
+            }
 
             Reached?.Invoke(player);
         }
