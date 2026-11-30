@@ -17,21 +17,17 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     private Rigidbody2D playerBody;
     private Animator playerAnimator;
     private PoisonSwim playerPoison;
-    private SoulWorldController soulController;
 
     private readonly HashSet<int> boundWeightButtons = new HashSet<int>();
     private readonly HashSet<int> boundPressureButtons = new HashSet<int>();
 
     private bool playerInitialized;
     private bool previousGrounded;
-    private int previousDeaths;
-    private bool failPlayed;
     private int lastWallSoundFrame = -1;
     private float nextScanAt;
 
     // Read from the HUD/SoulWorldController of the supplied project (Deaths: 0 / 5).
     // This is a temporary threshold cue; it is not an authoritative game-over event.
-    private const int DeathLimitCue = 5;
     private const string MenuConfirmClip = "SHELL_Menu_Confirm";
     private const string IcicleHitClip = "stage02_icicle_hit";
     private const string LaserSelectClip = "stage02_laser_select";
@@ -121,10 +117,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         boundWeightButtons.Clear();
         boundPressureButtons.Clear();
         player = null;
-        soulController = null;
         playerInitialized = false;
-        failPlayed = false;
-        previousDeaths = 0;
         nextScanAt = 0f;
         ScanScene(true);
     }
@@ -144,16 +137,6 @@ public sealed class SHELLSoundAuto : MonoBehaviour
                 playerAnimator = player.GetComponentInChildren<Animator>();
                 playerPoison = player.GetComponent<PoisonSwim>();
                 playerInitialized = false;
-            }
-        }
-
-        if (soulController == null)
-        {
-            soulController = FindFirstObjectByType<SoulWorldController>();
-            if (soulController != null)
-            {
-                previousDeaths = soulController.DeathCount;
-                failPlayed = previousDeaths >= DeathLimitCue;
             }
         }
 
@@ -182,7 +165,6 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         ScanScene(false);
         if (Time.timeScale <= 0f) return;
         UpdatePlayerSounds();
-        UpdateFailureCue();
     }
 
     private void UpdatePlayerSounds()
@@ -206,22 +188,6 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             Play("02_jump", 0.38f);
 
         previousGrounded = grounded;
-    }
-
-    private void UpdateFailureCue()
-    {
-        if (soulController == null) return;
-        int deaths = soulController.DeathCount;
-        if (deaths >= DeathLimitCue && previousDeaths < DeathLimitCue && !failPlayed)
-        {
-            // The supplied project has a counter but no definitive game-over event.
-            // Cue at 5 deaths as a preview, not a guaranteed "failed stage" rule.
-            Play("06_stage_fail", 0.88f);
-            failPlayed = true;
-        }
-        if (deaths == 0 && previousDeaths != 0)
-            failPlayed = false;
-        previousDeaths = deaths;
     }
 
     private void Play(string key, float strength)
