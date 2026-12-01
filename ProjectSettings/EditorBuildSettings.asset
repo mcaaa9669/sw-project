@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Main/Ending.unity
     guid: d44ac6764753e164fbe1fc71bb456a7a
+  - enabled: 1
+    path: Assets/Scenes/Main/GameOver.unity
+    guid: 783c81d389a8405398cac6419ee04963
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

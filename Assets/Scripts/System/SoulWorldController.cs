@@ -1,7 +1,9 @@
 
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class SoulWorldController : MonoBehaviour
 {
@@ -30,7 +32,8 @@ public class SoulWorldController : MonoBehaviour
     private void UpdateDeathDisplay()
     {
         if (gameHUD != null)
-            gameHUD.SetDeathCount(deathCount, maxDeaths);
+            gameHUD.SetDeathCount(HasSectionDeathLimit ? sectionDeaths : deathCount,
+                HasSectionDeathLimit ? sectionDeathLimit : maxDeaths);
     }
 
     public event Action OnSoulWorldEntered;
@@ -44,6 +47,22 @@ public class SoulWorldController : MonoBehaviour
 
     public bool IsSoulWorld => isSoulWorld;
     public int DeathCount => deathCount;
+    public bool HasSectionDeathLimit => sectionDeathLimit > 0;
+    public bool NextDeathExceedsLimit => HasSectionDeathLimit && sectionDeaths >= sectionDeathLimit;
+    public bool IsGameOverPending => gameOverPending;
+
+    private int sectionDeathLimit;
+    private int sectionDeaths;
+    private string limitedSection;
+    private bool gameOverPending;
+
+    public void SetSectionDeathLimit(string section, int limit)
+    {
+        limitedSection = section;
+        sectionDeathLimit = limit;
+        sectionDeaths = 0;
+        UpdateDeathDisplay();
+    }
 
     private float StageDuration => stageTimeOverride > 0f ? stageTimeOverride : maxSoulTime;
 
@@ -69,13 +88,35 @@ public class SoulWorldController : MonoBehaviour
             return;
 
         RegisterDeath();
-        EnterSoulWorld();
+        if (!gameOverPending)
+            EnterSoulWorld();
     }
 
     public void RegisterDeath()
     {
+        if (gameOverPending)
+            return;
+
         deathCount++;
+        if (HasSectionDeathLimit)
+            sectionDeaths++;
         UpdateDeathDisplay();
+
+        if (!HasSectionDeathLimit || sectionDeaths <= sectionDeathLimit)
+            return;
+
+        gameOverPending = true;
+        GameOverScreen.SetRetryTarget(gameObject.scene.name, limitedSection);
+        StartCoroutine(TransitionToGameOver());
+    }
+
+    private IEnumerator TransitionToGameOver()
+    {
+        CanvasGroup overlay = UIFade.CreateBlackOverlay(0f);
+        yield return new WaitForSecondsRealtime(0.22f);
+        yield return UIFade.Fade(overlay, 0f, 1f, 0.68f);
+        Time.timeScale = 1f;
+        yield return SceneManager.LoadSceneAsync("GameOver");
     }
 
     // 영혼세계 진입 및 타이머 시작

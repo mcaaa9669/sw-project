@@ -9154,18 +9154,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1255553188441909577, guid: f9294fe866f7d264d82ef149ac7780e5, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 51
-      objectReference: {fileID: 0}
-    - target: {fileID: 1255553188441909577, guid: f9294fe866f7d264d82ef149ac7780e5, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -50
-      objectReference: {fileID: 0}
-    - target: {fileID: 2499708990167453483, guid: f9294fe866f7d264d82ef149ac7780e5, type: 3}
-      propertyPath: m_margin.w
-      value: 5.056885
-      objectReference: {fileID: 0}
     - target: {fileID: 6543192609599689721, guid: f9294fe866f7d264d82ef149ac7780e5, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -9257,14 +9245,6 @@ PrefabInstance:
     - target: {fileID: 6543192609599689721, guid: f9294fe866f7d264d82ef149ac7780e5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6884485012764976937, guid: f9294fe866f7d264d82ef149ac7780e5, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 46
-      objectReference: {fileID: 0}
-    - target: {fileID: 6884485012764976937, guid: f9294fe866f7d264d82ef149ac7780e5, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -153
       objectReference: {fileID: 0}
     - target: {fileID: 8559787028446228039, guid: f9294fe866f7d264d82ef149ac7780e5, type: 3}
       propertyPath: m_Name
