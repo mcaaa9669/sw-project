@@ -73,7 +73,7 @@ public sealed class SHELL_CrumblingMossPlatform : MonoBehaviour
     {
         yield return new WaitForSeconds(firstCrackTime);
         SetVisual(cracked);
-        if (crackSound != null && audioSource != null) audioSource.PlayOneShot(crackSound, soundVolume);
+        if (crackSound != null && audioSource != null) audioSource.PlayOneShot(crackSound, soundVolume * ShellAudioSettings.Effects);
         yield return new WaitForSeconds(secondCrackTime);
         SetVisual(fractured);
         yield return new WaitForSeconds(breakTime);

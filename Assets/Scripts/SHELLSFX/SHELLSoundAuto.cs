@@ -83,9 +83,12 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         ScanScene(true);
     }
 
+    internal static bool UsesStage01Audio(Scene scene) =>
+        scene.name is "Stage01" or "Stage01_tmp_sh";
+
     private void UpdateStageMusic(Scene scene)
     {
-        if (scene.name != "Stage01")
+        if (!UsesStage01Audio(scene))
         {
             if (stageMusic != null)
                 stageMusic.Stop();
@@ -103,7 +106,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             stageMusic.playOnAwake = false;
             stageMusic.spatialBlend = 0f;
             stageMusic.loop = true;
-            stageMusic.volume = 0.29f;
+            stageMusic.volume = 0.29f * ShellAudioSettings.Music;
         }
 
         if (!stageMusic.isPlaying)
@@ -162,6 +165,8 @@ public sealed class SHELLSoundAuto : MonoBehaviour
 
     private void Update()
     {
+        if (stageMusic != null)
+            stageMusic.volume = 0.29f * ShellAudioSettings.Music;
         ScanScene(false);
         if (Time.timeScale <= 0f) return;
         UpdatePlayerSounds();
@@ -193,7 +198,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     private void Play(string key, float strength)
     {
         if (audioSource != null && clips.TryGetValue(key, out AudioClip clip) && clip != null)
-            audioSource.PlayOneShot(clip, strength);
+            audioSource.PlayOneShot(clip, strength * ShellAudioSettings.Effects);
     }
 
     public static void PlayMenuClick()
@@ -232,6 +237,9 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     public static void PlayLaserSelection() { if (instance != null) instance.Play(LaserSelectClip, 0.48f); }
     public static void PlayDeath() { if (instance != null) instance.Play("03_death", 0.80f); }
     public static void PlaySoulTransition() { if (instance != null) instance.Play("04_soul_transition", 0.65f); }
+    internal static bool MuteTestStage01DeviceSounds(Component device) =>
+        device.gameObject.scene.name is "Stage01_tmp_sh" or "Stage01_test_sh";
+
     public static void PlayWallVanish()
     {
         if (instance == null || instance.lastWallSoundFrame == Time.frameCount)

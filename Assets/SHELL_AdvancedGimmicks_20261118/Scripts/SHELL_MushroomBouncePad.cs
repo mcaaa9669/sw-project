@@ -45,7 +45,7 @@ public sealed class SHELL_MushroomBouncePad : MonoBehaviour
         if (body.linearVelocity.y > 0.75f) return;
         nextBounceTime = Time.time + cooldown;
         body.linearVelocity = new Vector2(body.linearVelocity.x, bounceVelocity);
-        if (bounceSound != null && audioSource != null) audioSource.PlayOneShot(bounceSound, soundVolume);
+        if (bounceSound != null && audioSource != null) audioSource.PlayOneShot(bounceSound, soundVolume * ShellAudioSettings.Effects);
         if (animationRoutine != null) StopCoroutine(animationRoutine);
         animationRoutine = StartCoroutine(BounceAnimation());
     }

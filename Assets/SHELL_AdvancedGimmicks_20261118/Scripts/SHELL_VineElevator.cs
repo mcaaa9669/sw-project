@@ -83,7 +83,7 @@ public sealed class SHELL_VineElevator : MonoBehaviour
         movingUp = up;
         moving = true;
         if (movingSprite != null) visual.sprite = movingSprite;
-        if (motionSound != null && audioSource != null) audioSource.PlayOneShot(motionSound, soundVolume);
+        if (motionSound != null && audioSource != null) audioSource.PlayOneShot(motionSound, soundVolume * ShellAudioSettings.Effects);
         if (fallingLeaves != null && !fallingLeaves.isPlaying) fallingLeaves.Play();
     }
 

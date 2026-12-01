@@ -105,7 +105,7 @@ public static class SHELLStage02Feedback
 
     public static void UpdateDrainLoop(PoisonLower drain, ref AudioSource source, Vector3 position, bool running)
     {
-        float volume = running ? CameraGain(position) * 0.19f : 0f;
+        float volume = running ? CameraGain(position) * 0.19f * ShellAudioSettings.Effects : 0f;
         if (volume <= 0f)
         {
             if (source != null && source.isPlaying)
