@@ -1,10 +1,9 @@
 // SHELL SFX5 - runtime-only automatic event wiring (25 Nov 2026).
 // Only this new file is required. No changes to scenes, prefabs or gameplay scripts.
-// Uses the already-installed SHELLSFX8.cs, SHELLSFX8UIHover.cs and five WAV files.
+// Uses the installed SHELLSFX8 audio helper.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 [DefaultExecutionOrder(100)]
 public sealed class SHELLSFX5AutoWiring : MonoBehaviour
@@ -14,7 +13,6 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
     private readonly Dictionary<Lever, bool> leverStates = new Dictionary<Lever, bool>();
     private readonly List<MovingPlatform> platforms = new List<MovingPlatform>();
     private readonly Dictionary<MovingPlatform, AudioSource> platformSources = new Dictionary<MovingPlatform, AudioSource>();
-    private readonly HashSet<RespawnPoint> checkpoints = new HashSet<RespawnPoint>();
     private float nextScanTime;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -69,6 +67,7 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             }
             if (pulled == previous) continue;
             leverStates[lever] = pulled;
+            if (SHELLStage02Feedback.AppliesTo(lever)) continue;
             if (pulled) SHELLSFX8.PlayLeverOn();
             else SHELLSFX8.PlayLeverOff();
         }
@@ -84,10 +83,14 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
 
             bool moving = platform.isActiveAndEnabled &&
                           platform.Velocity.sqrMagnitude > 0.0016f && Time.timeScale > 0f;
-            if (moving && !source.isPlaying) source.Play();
             float targetVolume = moving ? 0.27f : 0f;
+            if (moving && SHELLStage02Feedback.AppliesTo(platform))
+                targetVolume = (source.clip.name == SHELLStage02Feedback.RockDrive ? 0.22f : 0.27f) *
+                    SHELLStage02Feedback.CameraGain(platform.FeedbackCenter);
+
+            if (targetVolume > 0f && !source.isPlaying) source.Play();
             source.volume = Mathf.MoveTowards(source.volume, targetVolume, Time.unscaledDeltaTime * 1.8f);
-            if (!moving && source.volume < 0.001f && source.isPlaying) source.Stop();
+            if (targetVolume <= 0f && source.volume < 0.001f && source.isPlaying) source.Stop();
         }
     }
 
@@ -108,26 +111,11 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             source.loop = true;
             source.spatialBlend = 0f;
             source.volume = 0f;
-            source.clip = SHELLSFX8.Clip(SHELLSFX8.PlatformMove);
+            bool rockDrive = SHELLStage02Feedback.AppliesTo(platform) && platform.GetComponent<RockPlatform>() != null;
+            source.clip = (rockDrive ? Resources.Load<AudioClip>("SHELL_SFX/" + SHELLStage02Feedback.RockDrive) : null)
+                ?? SHELLSFX8.Clip(SHELLSFX8.PlatformMove);
             platformSources.Add(platform, source);
             platforms.Add(platform);
-        }
-
-        foreach (RespawnPoint checkpoint in FindObjectsByType<RespawnPoint>(FindObjectsSortMode.None))
-        {
-            if (!checkpoints.Add(checkpoint)) continue;
-            checkpoint.Reached += OnCheckpointReached;
-        }
-
-        // 18 UI: only buttons belonging to SHELL's Title and Pause menus.
-        // Existing hover component handles both pointer hover and keyboard selection.
-        foreach (Button button in FindObjectsByType<Button>(FindObjectsSortMode.None))
-        {
-            if (button.GetComponentInParent<TitleSaveMenu>() == null &&
-                button.GetComponentInParent<PauseMenuController>() == null)
-                continue;
-            if (button.GetComponent<SHELLSFX8UIHover>() == null)
-                button.gameObject.AddComponent<SHELLSFX8UIHover>();
         }
 
         // Remove destroyed objects from the trackers when changing or editing scenes.
@@ -139,20 +127,10 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
         var deadPlatforms = new List<MovingPlatform>();
         foreach (MovingPlatform item in platformSources.Keys) if (item == null) deadPlatforms.Add(item);
         foreach (MovingPlatform item in deadPlatforms) platformSources.Remove(item);
-        checkpoints.RemoveWhere(item => item == null);
-    }
-
-    private void OnCheckpointReached(PlayerController player)
-    {
-        // RespawnPoint fires Reached only after PlayerController.SetRespawnPoint succeeds.
-        SHELLSFX8.PlayCheckpoint();
     }
 
     private void ClearTrackedObjects()
     {
-        foreach (RespawnPoint point in checkpoints)
-            if (point != null) point.Reached -= OnCheckpointReached;
-        checkpoints.Clear();
         levers.Clear();
         leverStates.Clear();
         platforms.Clear();

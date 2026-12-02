@@ -13,6 +13,7 @@ public class SpiritOnlyRock : MonoBehaviour
     Rigidbody2D rb;
     Renderer[] renderers;
     Collider2D[] colliders;
+    bool wasSpirit;
 
     void Awake()
     {
@@ -48,5 +49,8 @@ public class SpiritOnlyRock : MonoBehaviour
         rb.bodyType = spirit ? RigidbodyType2D.Dynamic : RigidbodyType2D.Kinematic;
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
+        if (spirit && !wasSpirit)
+            SHELLStage02Feedback.SpiritReveal(this);
+        wasSpirit = spirit;
     }
 }

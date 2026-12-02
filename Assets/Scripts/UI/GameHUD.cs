@@ -7,6 +7,7 @@ public class GameHUD : MonoBehaviour
 {
     [SerializeField] private GameObject stageBadge;
     [SerializeField] private TMP_Text stageText;
+    [SerializeField] private GameObject deathBadge;
     [SerializeField] private TMP_Text deathText;
     [SerializeField] private PauseMenuController pauseMenuPrefab;
     [SerializeField] private Sprite controlFrame;
@@ -25,7 +26,9 @@ public class GameHUD : MonoBehaviour
             stageText.text = string.IsNullOrEmpty(section) ? string.Empty : $"STAGE {section}";
         }
 
-        if (deathText != null)
+        if (deathBadge != null)
+            deathBadge.SetActive(showDeaths);
+        else if (deathText != null)
             deathText.gameObject.SetActive(showDeaths);
     }
 

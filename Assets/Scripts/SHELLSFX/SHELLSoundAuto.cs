@@ -11,31 +11,26 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     private static SHELLSoundAuto instance;
     private readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
     private AudioSource audioSource;
+    private AudioSource stageMusic;
 
     private PlayerController player;
     private Rigidbody2D playerBody;
     private Animator playerAnimator;
     private PoisonSwim playerPoison;
-    private SoulWorldController soulController;
 
     private readonly HashSet<int> boundWeightButtons = new HashSet<int>();
     private readonly HashSet<int> boundPressureButtons = new HashSet<int>();
 
     private bool playerInitialized;
     private bool previousGrounded;
-    private bool previousPoison;
-    private int previousDeaths;
-    private bool failPlayed;
-    private int stepVariant;
     private int lastWallSoundFrame = -1;
-    private float nextFootstepAt;
     private float nextScanAt;
-    private string currentSceneName;
 
     // Read from the HUD/SoulWorldController of the supplied project (Deaths: 0 / 5).
     // This is a temporary threshold cue; it is not an authoritative game-over event.
-    private const int DeathLimitCue = 5;
     private const string MenuConfirmClip = "SHELL_Menu_Confirm";
+    private const string IcicleHitClip = "stage02_icicle_hit";
+    private const string LaserSelectClip = "stage02_laser_select";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void CreateRuntimeAudio()
@@ -61,15 +56,15 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         audioSource.volume = 0.65f;
 
         string[] clipNames = {
-            "01_footstep_grass_01", "01_footstep_grass_02", "02_jump", "03_death",
-            "04_soul_transition", "05_stage_clear", "06_stage_fail",
-            "07_button_toggle", "08_button_pressure", "09_wall_vanish", "10_poison_enter",
-            MenuConfirmClip, "11_footstep_stone_01", "11_footstep_stone_02",
-            "corpse_spawn", "corpse_step"
+            "02_jump", "03_death",
+            "04_soul_transition", "06_stage_fail",
+            "07_button_toggle", "08_button_pressure", "09_wall_vanish",
+            MenuConfirmClip, "dialogue_pop_round",
+            "corpse_spawn"
         };
         foreach (string name in clipNames)
         {
-            string resourcePath = name == "corpse_spawn" || name == "corpse_step"
+            string resourcePath = name == "corpse_spawn"
                 ? "SHELL_JungyoonVFX/" + name
                 : "SHELL_SFX/" + name;
             AudioClip clip = Resources.Load<AudioClip>(resourcePath);
@@ -78,39 +73,53 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             else
                 clips[name] = clip;
         }
-        currentSceneName = SceneManager.GetActiveScene().name;
     }
 
     private void OnEnable() { SceneManager.sceneLoaded += SceneLoaded; }
     private void OnDisable() { SceneManager.sceneLoaded -= SceneLoaded; }
-    private void Start() { ScanScene(true); }
-
-    private void SceneLoaded(Scene scene, LoadSceneMode mode)
+    private void Start()
     {
-        int oldLevel = LevelNumber(currentSceneName);
-        int nextLevel = LevelNumber(scene.name);
-        if (oldLevel > 0 && nextLevel > oldLevel)
-            Play("05_stage_clear", 0.90f);
-
-        currentSceneName = scene.name;
-        boundWeightButtons.Clear();
-        boundPressureButtons.Clear();
-        player = null;
-        soulController = null;
-        playerInitialized = false;
-        failPlayed = false;
-        previousDeaths = 0;
-        nextScanAt = 0f;
+        UpdateStageMusic(SceneManager.GetActiveScene());
         ScanScene(true);
     }
 
-    private static int LevelNumber(string sceneName)
+    private void UpdateStageMusic(Scene scene)
     {
-        if (sceneName == "Stage01" || sceneName.StartsWith("Stage01_", System.StringComparison.Ordinal)) return 1;
-        if (sceneName == "Stage02") return 2;
-        if (sceneName == "Stage03") return 3;
-        if (sceneName == "Ending") return 4;
-        return 0;
+        if (scene.name != "Stage01")
+        {
+            if (stageMusic != null)
+                stageMusic.Stop();
+            return;
+        }
+
+        if (stageMusic == null)
+        {
+            AudioClip clip = Resources.Load<AudioClip>("SHELL_SFX/stage01_forest_light_step");
+            if (clip == null)
+                return;
+
+            stageMusic = gameObject.AddComponent<AudioSource>();
+            stageMusic.clip = clip;
+            stageMusic.playOnAwake = false;
+            stageMusic.spatialBlend = 0f;
+            stageMusic.loop = true;
+            stageMusic.volume = 0.29f;
+        }
+
+        if (!stageMusic.isPlaying)
+            stageMusic.Play();
+    }
+
+    private void SceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (mode == LoadSceneMode.Single)
+            UpdateStageMusic(scene);
+        boundWeightButtons.Clear();
+        boundPressureButtons.Clear();
+        player = null;
+        playerInitialized = false;
+        nextScanAt = 0f;
+        ScanScene(true);
     }
 
     private void ScanScene(bool force)
@@ -128,16 +137,6 @@ public sealed class SHELLSoundAuto : MonoBehaviour
                 playerAnimator = player.GetComponentInChildren<Animator>();
                 playerPoison = player.GetComponent<PoisonSwim>();
                 playerInitialized = false;
-            }
-        }
-
-        if (soulController == null)
-        {
-            soulController = FindFirstObjectByType<SoulWorldController>();
-            if (soulController != null)
-            {
-                previousDeaths = soulController.DeathCount;
-                failPlayed = previousDeaths >= DeathLimitCue;
             }
         }
 
@@ -166,7 +165,6 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         ScanScene(false);
         if (Time.timeScale <= 0f) return;
         UpdatePlayerSounds();
-        UpdateFailureCue();
     }
 
     private void UpdatePlayerSounds()
@@ -182,46 +180,14 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         if (!playerInitialized)
         {
             previousGrounded = grounded;
-            previousPoison = inPoison;
             playerInitialized = true;
             return;
         }
 
-        if (!previousPoison && inPoison)
-            Play("10_poison_enter", 0.64f);
         if (previousGrounded && !grounded && playerBody.linearVelocity.y > 0.65f && !player.IsDead && !inPoison)
-            Play("02_jump", 0.76f);
-
-        if (!player.IsDead && grounded && !player.IsStandingOnShell && !inPoison &&
-            Mathf.Abs(playerBody.linearVelocity.x) > 0.7f &&
-            Time.unscaledTime >= nextFootstepAt)
-        {
-            bool firstStep = stepVariant++ % 2 == 0;
-            string stepClip = currentSceneName == "Stage02"
-                ? (firstStep ? "11_footstep_stone_01" : "11_footstep_stone_02")
-                : (firstStep ? "01_footstep_grass_01" : "01_footstep_grass_02");
-            Play(stepClip, 0.43f);
-            nextFootstepAt = Time.unscaledTime + 0.34f;
-        }
+            Play("02_jump", 0.38f);
 
         previousGrounded = grounded;
-        previousPoison = inPoison;
-    }
-
-    private void UpdateFailureCue()
-    {
-        if (soulController == null) return;
-        int deaths = soulController.DeathCount;
-        if (deaths >= DeathLimitCue && previousDeaths < DeathLimitCue && !failPlayed)
-        {
-            // The supplied project has a counter but no definitive game-over event.
-            // Cue at 5 deaths as a preview, not a guaranteed "failed stage" rule.
-            Play("06_stage_fail", 0.88f);
-            failPlayed = true;
-        }
-        if (deaths == 0 && previousDeaths != 0)
-            failPlayed = false;
-        previousDeaths = deaths;
     }
 
     private void Play(string key, float strength)
@@ -236,6 +202,12 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             instance.Play(MenuConfirmClip, 0.9f);
     }
 
+    public static void PlayDialogueCharacter()
+    {
+        if (instance != null)
+            instance.Play("dialogue_pop_round", 0.65f);
+    }
+
     public static void PlayDialogueAdvance()
     {
         if (instance != null)
@@ -248,15 +220,16 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             instance.Play("corpse_spawn", 0.68f);
     }
 
-    public static void PlayCorpseStep()
+    internal static AudioClip GetStage02Clip(string key) =>
+        instance != null && instance.clips.TryGetValue(key, out AudioClip clip) ? clip : null;
+
+    internal static void PlayStage02Cue(string key, float volume)
     {
-        if (instance != null)
-        {
-            instance.Play("corpse_step", 0.55f);
-            instance.nextFootstepAt = Time.unscaledTime + 0.34f;
-        }
+        if (instance != null) instance.Play(key, volume);
     }
 
+    public static void PlayIcicleHit() { if (instance != null) instance.Play(IcicleHitClip, 0.5f); }
+    public static void PlayLaserSelection() { if (instance != null) instance.Play(LaserSelectClip, 0.48f); }
     public static void PlayDeath() { if (instance != null) instance.Play("03_death", 0.80f); }
     public static void PlaySoulTransition() { if (instance != null) instance.Play("04_soul_transition", 0.65f); }
     public static void PlayWallVanish()
@@ -274,6 +247,5 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             : 0f;
 
     // Explicit cues for later, if the team implements dedicated win/lose events.
-    public static void PlayClear() { if (instance != null) instance.Play("05_stage_clear", 0.90f); }
     public static void PlayFail() { if (instance != null) instance.Play("06_stage_fail", 0.88f); }
 }

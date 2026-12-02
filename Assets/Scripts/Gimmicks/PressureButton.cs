@@ -47,7 +47,7 @@ public class PressureButton : MonoBehaviour
 
             Debug.Log("버튼 눌림!");
             SHELLGimmickVFX.PlayButtonPress(targetRenderer, transform);
-            SHELLGimmickVFX.InvokeWithPlatformReveal(onPressed);
+            SHELLGimmickVFX.InvokeWithPlatformReveal(onPressed, this, targetRenderer);
         }
     }
 
@@ -63,7 +63,7 @@ public class PressureButton : MonoBehaviour
                 targetRenderer.sprite = defaultSprite;
 
             Debug.Log("버튼 복구!");
-            SHELLGimmickVFX.InvokeWithPlatformReveal(onReleased);
+            SHELLGimmickVFX.InvokeWithPlatformReveal(onReleased, this, targetRenderer);
         }
     }
 }

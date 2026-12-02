@@ -7,18 +7,8 @@ using UnityEngine.SceneManagement;
 public sealed class SHELLGearSpinAuto : MonoBehaviour
 {
     const string ClipPath = "SHELL_GearSpin/13_saw_spin_LOOP";
-    static SHELLGearSpinAuto manager;
     static AudioClip clip;
     float nextScan;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    static void Install()
-    {
-        if (manager != null) return;
-        var host = new GameObject("__SHELL_GearSpin_Runtime");
-        DontDestroyOnLoad(host);
-        manager = host.AddComponent<SHELLGearSpinAuto>();
-    }
 
     void OnEnable()
     {

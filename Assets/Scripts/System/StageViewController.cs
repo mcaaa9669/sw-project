@@ -14,8 +14,12 @@ public sealed class StageViewController : MonoBehaviour
         public string hudLabel;
         public bool hideStageBadge;
         public bool hideDeathCount;
+        [Min(0)] public int deathLimit;
         public ViewMode cameraMode;
         public Vector2 cameraCenter;
+        public bool shiftCameraAtPlayerX;
+        public float cameraShiftThresholdX;
+        public float cameraShiftOffsetX;
         public bool followBelowHeight;
         public bool followAtOrAboveHeight;
         public float followHeight;
@@ -49,6 +53,7 @@ public sealed class StageViewController : MonoBehaviour
     [SerializeField] private View[] views;
 
     private int currentView = -1;
+    private StageViewCenter stageCenter;
     private Camera viewCamera;
     private float startingSize;
     private float startingFrameSize;
@@ -60,6 +65,7 @@ public sealed class StageViewController : MonoBehaviour
     private Vector2 backgroundStart;
     private float elapsed;
     private bool followingHeightOverride;
+    private bool cameraShifted;
 
     public string CurrentSaveSection =>
         currentView >= 0 && views[currentView].saveEntry != null ? views[currentView].name : null;
@@ -148,16 +154,23 @@ public sealed class StageViewController : MonoBehaviour
 
         currentView = index;
         View view = views[index];
+        stageCenter = FindStageCenter(view.name);
         if (view.spiritBackground != null)
             view.spiritBackground.SetActive(true);
         UpdateHud(view, deferStageBadge);
+        if (!firstView && !deferStageBadge && gameObject.scene.name != "Stage01")
+            SHELLSFX8.PlayCheckpoint();
         followingHeightOverride = ShouldFollowAtHeight(view);
+        cameraShifted = ShouldShiftCamera(view);
         BeginTransition();
         ActivateLeftExitBarrier(view);
         if (view.disableOnEntry != null)
             view.disableOnEntry.SetActive(false);
         if (soulWorldController != null)
+        {
             soulWorldController.SetStageTimeOverride(view.soulWorldTimeOverride);
+            soulWorldController.SetSectionDeathLimit(view.name, view.deathLimit);
+        }
         if (view.enableSoulWorld && player != null && player.TryGetComponent(out PlayerController controller))
             controller.SetSoulWorldEnabled(true);
         if (soulVignette != null)
@@ -176,7 +189,10 @@ public sealed class StageViewController : MonoBehaviour
     public void RevealStageBadge(int index)
     {
         if (currentView == index)
+        {
             UpdateHud(views[index], false);
+            SHELLSFX8.PlayCheckpoint();
+        }
     }
 
     private void UpdateHud(View view, bool deferStageBadge)
@@ -208,6 +224,27 @@ public sealed class StageViewController : MonoBehaviour
         elapsed = 0f;
     }
 
+    private bool ShouldShiftCamera(View view) =>
+        view.shiftCameraAtPlayerX && player != null && player.position.x >= view.cameraShiftThresholdX;
+
+    private StageViewCenter FindStageCenter(string viewName)
+    {
+        foreach (var marker in FindObjectsByType<StageViewCenter>(FindObjectsSortMode.None))
+        {
+            if (marker.isActiveAndEnabled && marker.gameObject.scene == gameObject.scene &&
+                marker.StageName == viewName)
+                return marker;
+        }
+        return null;
+    }
+
+    private Vector2 GetStageCenter(View view)
+    {
+        return stageCenter != null && stageCenter.isActiveAndEnabled
+            ? (Vector2)stageCenter.transform.position
+            : view.cameraCenter;
+    }
+
     private void ActivateLeftExitBarrier(View view, bool tightenOnly = false)
     {
         BoxCollider2D barrier = view.leftExitBarrier;
@@ -215,7 +252,8 @@ public sealed class StageViewController : MonoBehaviour
             return;
 
         float size = view.orthographicSize > 0f ? view.orthographicSize : sceneSize;
-        float leftEdge = view.cameraCenter.x - size * viewCamera.aspect;
+        Vector2 center = GetStageCenter(view);
+        float leftEdge = center.x - size * viewCamera.aspect;
         if (player != null && player.TryGetComponent(out Collider2D playerCollider))
             leftEdge = Mathf.Min(leftEdge, playerCollider.bounds.min.x - 0.01f);
 
@@ -223,7 +261,7 @@ public sealed class StageViewController : MonoBehaviour
         if (tightenOnly && barrierX <= barrier.transform.position.x)
             return;
 
-        SetCenter(barrier.transform, new Vector2(barrierX, view.cameraCenter.y));
+        SetCenter(barrier.transform, new Vector2(barrierX, center.y));
         barrier.enabled = true;
     }
 
@@ -237,9 +275,11 @@ public sealed class StageViewController : MonoBehaviour
             ActivateLeftExitBarrier(view, tightenOnly: true);
 
         bool follow = ShouldFollowAtHeight(view);
-        if (followingHeightOverride != follow)
+        bool shift = ShouldShiftCamera(view);
+        if (followingHeightOverride != follow || cameraShifted != shift)
         {
             followingHeightOverride = follow;
+            cameraShifted = shift;
             BeginTransition();
         }
 
@@ -252,11 +292,13 @@ public sealed class StageViewController : MonoBehaviour
     private void UpdateView(float t)
     {
         View view = views[currentView];
-        Vector2 cameraGoal = view.cameraCenter;
+        Vector2 cameraGoal = GetStageCenter(view);
         if (followingHeightOverride)
             cameraGoal = view.useHeightCameraCenter ? view.heightCameraCenter : (Vector2)player.position;
         else if (view.cameraMode == ViewMode.FollowPlayer && player != null)
             cameraGoal += (Vector2)player.position;
+        if (cameraShifted)
+            cameraGoal.x += view.cameraShiftOffsetX;
         SetCenter(transform, Vector2.Lerp(cameraStart, cameraGoal, t));
         float size = view.orthographicSize > 0f ? view.orthographicSize : sceneSize;
         float cameraSize = followingHeightOverride ? view.followOrthographicSize : size;

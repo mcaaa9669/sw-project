@@ -11,9 +11,29 @@ public class LaserSensor : MonoBehaviour
     [SerializeField] LaserSignal.State laserId = LaserSignal.State.Laser0;   // 1번 레이저는 Laser1로
 
     float lastToggleTime = float.NegativeInfinity;
+    Collider2D beam;
+    internal LaserSignal FeedbackSignal => signal;
+    internal Vector3 LensPosition => TryGetComponent(out SignalToggle toggle) && toggle.Indicator != null
+        ? toggle.Indicator.bounds.center : transform.position;
+
+    internal bool TryGetBeamEnds(out Vector3 first, out Vector3 last)
+    {
+        first = last = transform.position;
+        if (beam is not BoxCollider2D box)
+            return false;
+
+        Vector3 halfWidth = transform.TransformVector(Vector3.right * (box.size.x * 0.5f));
+        Vector3 halfHeight = transform.TransformVector(Vector3.up * (box.size.y * 0.5f));
+        Vector3 extent = halfWidth.sqrMagnitude >= halfHeight.sqrMagnitude ? halfWidth : halfHeight;
+        Vector3 center = transform.TransformPoint(box.offset);
+        first = center - extent;
+        last = center + extent;
+        return true;
+    }
 
     void Awake()
     {
+        beam = GetComponent<Collider2D>();
         if (signal == null)
             signal = FindFirstObjectByType<LaserSignal>();
     }
@@ -24,6 +44,14 @@ public class LaserSensor : MonoBehaviour
         if (other.GetComponentInParent<Shell>() == null) return;
 
         lastToggleTime = Time.time;
+        LaserSignal.State previous = signal.CurrentState;
         signal.Select(laserId);
+        if (signal.CurrentState == previous || signal.CurrentState != laserId)
+            return;
+
+        Vector2 contact = beam.ClosestPoint(other.bounds.center);
+        SHELLJungyoonVFXRuntime.PlayLaserSelection(gameObject.scene,
+            new Vector3(contact.x, contact.y, transform.position.z), laserId);
+        SHELLStage02Signals.PlayBeam(this, contact, laserId);
     }
 }

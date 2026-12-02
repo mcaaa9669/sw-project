@@ -26,12 +26,14 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
     MovingPlatform platform;
     bool pressureControlled;
     bool pressureHeld;
+    internal bool FeedbackPressureHeld => pressureHeld;
     Vector2 pressureRattleCenter;
     Rigidbody2D rb;
     Vector2 checkOffset;
 
     State state = State.Off;
     float rattleTimer;
+    bool rattleCuePlayed;
     bool paused;
 
     void Awake()
@@ -52,6 +54,7 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
         if (state != State.Off) return;
         state = State.Rattling;
         rattleTimer = 0f;
+        rattleCuePlayed = false;
     }
 
     public void BeginPressure()
@@ -101,12 +104,11 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
             pressureRattleCenter = rb.position;
             state = State.Rattling;
             rattleTimer = 0f;
+            rattleCuePlayed = false;
         }
 
         rattleTimer += Time.fixedDeltaTime;
-        Vector2 offset = rattleTimer % rattleInterval < rattleDuration
-            ? Random.insideUnitCircle * shakeAmount
-            : Vector2.zero;
+        Vector2 offset = RattleOffset();
         platform.MoveWhileRattling(pressureRattleCenter + offset);
     }
 
@@ -130,10 +132,17 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
         }
 
         rattleTimer += Time.fixedDeltaTime;
-        Vector2 offset = Vector2.zero;
-        if (rattleTimer % rattleInterval < rattleDuration)
-            offset = Random.insideUnitCircle * shakeAmount;
+        Vector2 offset = RattleOffset();
         rb.MovePosition(platform.StartPosition + offset);
+    }
+
+    Vector2 RattleOffset()
+    {
+        bool shaking = rattleTimer % rattleInterval < rattleDuration;
+        if (shaking && !rattleCuePlayed && shakeAmount > 0f)
+            SHELLStage02Feedback.RockRattle(this);
+        rattleCuePlayed = shaking;
+        return shaking ? Random.insideUnitCircle * shakeAmount : Vector2.zero;
     }
 
     bool RockOnTop()
