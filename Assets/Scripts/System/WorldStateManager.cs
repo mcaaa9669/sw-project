@@ -147,7 +147,7 @@ public class WorldStateManager : MonoBehaviour
             if (!IsRealWorldObject(rb.gameObject)) continue;
             if (!rb.simulated || rb.bodyType == RigidbodyType2D.Static) continue;
             if (rb.bodyType == RigidbodyType2D.Dynamic && rb.TryGetComponent(out Shell shell) &&
-                shell.IsOnRetractedConveyor) continue;
+                shell.IsOnConveyorTread) continue;
 
             frozenBodies.Add(new FrozenBody
             {
