@@ -9,6 +9,14 @@ public class Lever : MonoBehaviour
     static readonly HashSet<Lever> toggleLevers = new HashSet<Lever>();
     static int lastToggleFrame = -1;
 
+    // Reload Domain이 꺼져 있어도 플레이 시작마다 static 값 초기화
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        toggleLevers.Clear();
+        lastToggleFrame = -1;
+    }
+
     [SerializeField] SpriteRenderer targetRenderer;
     [SerializeField] Sprite offSprite;
     [SerializeField] Sprite onSprite;
