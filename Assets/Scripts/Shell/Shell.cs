@@ -26,8 +26,14 @@ public class Shell : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.GetComponent<PoisonTrigger>() != null)
-            poisonContacts.Add(other);
+        if (other.GetComponent<PoisonTrigger>() == null)
+            return;
+
+        poisonContacts.RemoveWhere(c =>
+            c == null || !c.enabled || !c.gameObject.activeInHierarchy);
+        if (poisonContacts.Add(other) && poisonContacts.Count == 1 &&
+            SHELLStage02Feedback.AppliesTo(this))
+            SHELLSoundAuto.PlayPoisonEnter();
     }
 
     void OnTriggerExit2D(Collider2D other)

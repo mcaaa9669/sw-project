@@ -56,7 +56,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         audioSource.volume = 0.65f;
 
         string[] clipNames = {
-            "02_jump", "03_death",
+            "02_jump", "03_death", "stage02_poison_enter",
             "04_soul_transition", "06_stage_fail",
             "07_button_toggle", "08_button_pressure", "09_wall_vanish",
             MenuConfirmClip, "dialogue_pop_round",
@@ -235,6 +235,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
 
     public static void PlayIcicleHit() { if (instance != null) instance.Play(IcicleHitClip, 0.5f); }
     public static void PlayLaserSelection() { if (instance != null) instance.Play(LaserSelectClip, 0.48f); }
+    public static void PlayPoisonEnter() { if (instance != null) instance.Play("stage02_poison_enter", 0.65f); }
     public static void PlayDeath() { if (instance != null) instance.Play("03_death", 0.80f); }
     public static void PlaySoulTransition() { if (instance != null) instance.Play("04_soul_transition", 0.65f); }
     internal static bool MuteTestStage01DeviceSounds(Component device) =>

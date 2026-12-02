@@ -804,7 +804,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
         // shell을 먼저 만들어야, 영혼세계 진입 시 현실세계와 함께 멈춤
         Shell shell = SpawnShellFor(deathType, spikeAnchor, shellSeat);
-        if (shell == null || SHELLSoundAuto.UsesStage01Audio(gameObject.scene))
+        if (shell == null || SHELLSoundAuto.UsesStage01Audio(gameObject.scene) || SHELLStage02Feedback.AppliesTo(this))
             SHELLSoundAuto.PlayDeath();
 
         SoulWorldController deathCounter = soulWorldController != null
@@ -904,7 +904,7 @@ public class PlayerController : MonoBehaviour, IKillable
             shell.transform.localScale = Vector3.Scale(
                 shell.transform.localScale, new Vector3(scale.x, scale.y, 1f));
             SHELLJungyoonVFXRuntime.PlayCorpseSpawn(shell.transform.position,
-                playSound: !SHELLSoundAuto.UsesStage01Audio(gameObject.scene));
+                playSound: !SHELLSoundAuto.UsesStage01Audio(gameObject.scene) && !SHELLStage02Feedback.AppliesTo(this));
         }
         return shell;
     }
