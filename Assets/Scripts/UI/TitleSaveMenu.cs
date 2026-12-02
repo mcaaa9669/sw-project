@@ -104,7 +104,7 @@ public class TitleSaveMenu : MonoBehaviour
         var music = AddVolumeSlider(card.transform, template, "배경음",
             70f, ShellAudioSettings.Music, ShellAudioSettings.SetMusic);
         var effects = AddVolumeSlider(card.transform, template, "효과음",
-            -45f, ShellAudioSettings.Effects, ShellAudioSettings.SetEffects);
+            -45f, ShellAudioSettings.EffectsVolume, ShellAudioSettings.SetEffects);
         var closeImage = AddImage("Close Settings", card.transform,
             buttonSprite != null ? Color.white : CheckRecess);
         closeImage.sprite = buttonSprite;
