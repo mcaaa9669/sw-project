@@ -209,10 +209,8 @@ public class Shell : MonoBehaviour
 
         // Keep sensor overlap active through the turn, but remove the rotating contact surface.
         bool turning = Mathf.Abs(Vector3.Dot(conveyorSeat.up, conveyor.transform.up)) < 0.9999f;
-        if (turning == IsTurningOnConveyor) return;
-
         IsTurningOnConveyor = turning;
-        if (bodyCollider != null)
+        if (bodyCollider != null && bodyCollider.isTrigger != turning)
             bodyCollider.isTrigger = turning;
     }
 
