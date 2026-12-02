@@ -1225,6 +1225,7 @@ Transform:
   - {fileID: 1615326835}
   - {fileID: 1825858221}
   - {fileID: 1472906281}
+  - {fileID: 585048791}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &230030594
@@ -1301,7 +1302,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 0
   startPoint: {fileID: 0}
-  attachedPathFrame: {fileID: 0}
   points:
   - {fileID: 1001091794}
   speed: 3
@@ -2299,8 +2299,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 585048788}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.48, y: -8.74, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2308,7 +2308,7 @@ Transform:
   - {fileID: 915689268}
   - {fileID: 534856046}
   - {fileID: 647141057}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 214955465}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &647141056
 GameObject:
@@ -3829,7 +3829,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 1
   startPoint: {fileID: 0}
-  attachedPathFrame: {fileID: 0}
   points:
   - {fileID: 902630497}
   - {fileID: 2012411174}
@@ -6289,6 +6288,8 @@ MonoBehaviour:
   isActive: 1
   deathType: 1
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}
 --- !u!212 &1472906280
 SpriteRenderer:
   serializedVersion: 2
@@ -7115,7 +7116,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 1
   startPoint: {fileID: 0}
-  attachedPathFrame: {fileID: 0}
   points:
   - {fileID: 207760246}
   - {fileID: 773074114}
@@ -7719,7 +7719,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 783453413}
-  - {fileID: 585048791}
   - {fileID: 2146014780}
   - {fileID: 1987654331}
   - {fileID: 1334969469}
