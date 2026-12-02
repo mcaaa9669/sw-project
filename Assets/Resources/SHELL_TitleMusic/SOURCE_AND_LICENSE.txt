@@ -1,0 +1,6 @@
+SHELL — Between Worlds (original title music)
+Purpose: Title scene only; 60-second looping original soundtrack (96 BPM).
+Composer/source: Original programmatic composition made for the SHELL project (December 2026).
+No third-party musical recording is sampled.
+Game runtime resource path retained for compatibility: SHELL_TitleMusic/MagicPuzzle_InGame1.
+Stage01 and Stage02 gameplay BGM and the protected team-leader sounds are not included in this change.
