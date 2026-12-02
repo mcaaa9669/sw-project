@@ -54,7 +54,13 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             "04_soul_transition", "06_stage_fail",
             "07_button_toggle", "08_button_pressure", "09_wall_vanish",
             MenuConfirmClip, "dialogue_pop_round",
-            "corpse_spawn"
+            "corpse_spawn",
+            // Stage02 cues used by SHELLStage02Feedback and SHELLJungyoonVFXRuntime.
+            "stage02_icicle_hit", "stage02_laser_select",
+            "stage02_platform_start", "stage02_platform_stop",
+            "stage02_rock_start", "stage02_rock_drive", "stage02_rock_rattle",
+            "stage02_drain_loop", "stage02_drain_finish",
+            "stage02_wall_open", "stage02_wall_close"
         };
         foreach (string name in clipNames)
         {
