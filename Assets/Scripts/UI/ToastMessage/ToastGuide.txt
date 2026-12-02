@@ -1,0 +1,220 @@
+==============================================================
+ 토스트 메시지 사용 가이드
+ (조작 가이드 / 힌트 / NPC 한마디)
+==============================================================
+
+게임 진행 중에 화면 하단이나 오브젝트 머리 위에 잠깐 뜨는 안내 UI.
+대사창과 달리 게임을 멈추지 않는다.
+
+  - 조작 가이드 : "A, D로 좌우로 움직이자" + 키보드 아이콘
+  - 힌트        : 레버/퍼즐 위에 뜨는 힌트 아이콘
+  - NPC 한마디  : 지나가다 듣는 NPC 말풍선 (사소한 연출)
+
+
+--------------------------------------------------------------
+ 1. 구성
+--------------------------------------------------------------
+
+  [화면 쪽]  ToastCanvas 프리팹  (Prefabs/UI)
+             → 씬마다 딱 하나만 배치
+     ├ GuidePanel  (Channel: Guide)  화면 하단 조작 안내
+     ├ HintPanel   (Channel: Hint)   힌트
+     └ TalkPanel   (Channel: Talk)   NPC 말풍선
+
+  [맵 쪽]    ToastObject 프리팹  (Prefabs/UI)
+             → 안내를 띄우고 싶은 곳마다 배치 후 인스펙터에서 설정
+
+  스크립트
+     ToastMessage.cs  : 패널 표시 담당 (페이드, 아이콘 애니메이션, 위치)
+     ToastTrigger.cs  : 언제 띄우고 언제 지울지 판단 (ToastObject에 붙어 있음)
+
+  ※ 상황별로 프리팹을 새로 만들지 않는다.
+    ToastObject를 씬에 놓고 이름과 설정만 바꿔서 쓴다.
+
+
+--------------------------------------------------------------
+ 2. 빠른 사용법 (3단계)
+--------------------------------------------------------------
+
+  ① 씬에 ToastCanvas가 있는지 확인 (없으면 Prefabs/UI에서 드래그)
+
+  ② Prefabs/UI/ToastObject 를 씬으로 드래그
+     → 씬 안에서 이름 변경 (예: Toast_Move, Toast_Hint_Lever, Toast_NPC_Guard)
+
+  ③ ToastTrigger 컴포넌트 오른쪽 위 ⋮ → 프리셋 → 용도 선택
+     → Message, Icon Frames, (필요하면) Dismiss Keys / Follow Target 입력
+     → 초록 박스(Collider) 크기를 플레이어가 지나갈 영역에 맞게 조절
+
+
+--------------------------------------------------------------
+ 3. 프리셋
+--------------------------------------------------------------
+
+  ⋮ → 프리셋 에서 선택. 문구/아이콘/키는 바꾸지 않음. Ctrl+Z로 되돌리기 가능.
+  적용 후 값은 자유롭게 수정해도 된다.
+
+  [조작 가이드]  Guide / 화면 고정
+                 키 입력 또는 6초 후 사라짐, 한 번만
+                 → Dismiss Keys 꼭 넣기 (예: A, D)
+
+  [힌트]         Hint / 오브젝트 위 (offset y 1)
+                 영역 안에 1.5초 머물면 뜸, 벗어나면 사라짐, 들어올 때마다
+                 → Follow Target에 레버 등 대상 연결
+
+  [NPC 한마디]   Talk / 머리 위 (offset y 1.5)
+                 3초 후 또는 영역을 벗어나면 사라짐, 한 번만
+                 → Follow Target에 NPC 연결
+
+
+--------------------------------------------------------------
+ 4. 인스펙터 항목 설명 (ToastTrigger)
+--------------------------------------------------------------
+
+ [내용]
+  Channel            Guide / Hint / Talk 중 어느 패널에 띄울지
+  Message            표시할 문구
+  Icon Frames        아이콘 이미지
+                       0장 : 아이콘 없이 글자만
+                       1장 : 정지 이미지
+                       2장 이상 : 순서대로 반복 (애니메이션)
+  Frames Per Second  아이콘 애니메이션 속도 (초당 장수)
+
+ [위치]
+  Anchor             Screen : 패널이 배치된 화면 위치에 고정
+                     World  : Follow Target 머리 위를 따라다님
+  Follow Target      World일 때 따라갈 대상 (비우면 ToastObject 자신)
+  World Offset       대상 위치에서 얼마나 띄울지 (보통 y만 조절)
+
+ [표시 조건]
+  Show On Enter      플레이어가 영역에 들어오면 표시
+                     (끄면 Show()를 이벤트로 호출해야만 뜸)
+  Show Once          한 번만 표시 (끄면 들어올 때마다)
+  Show Delay         영역 안에서 몇 초 머물러야 뜰지 (그 전에 나가면 취소)
+
+ [사라지는 조건]  여러 개 동시 선택 가능, 먼저 만족하는 쪽으로 사라짐
+  Dismiss When       Timer    : Duration 초 후
+                     ExitArea : 플레이어가 영역을 벗어나면 (죽어도 해당)
+                     KeyPress : Dismiss Keys 중 하나를 누르면
+                     Nothing  : 자동으로 안 사라짐 → Hide() 직접 호출 필요
+  Duration           Timer 시간 (초)
+  Dismiss Keys       KeyPress에 쓸 키 목록
+  Min Visible Time   최소 표시 시간. 뜨자마자 꺼지는 것 방지 (기본 0.5초)
+
+ ※ 시간 기준
+    - Show Delay, Duration은 게임 시간 → 일시정지 / 대사창 중에는 멈춤
+    - 페이드와 아이콘 애니메이션은 실제 시간 → 일시정지 중에도 움직임
+
+
+--------------------------------------------------------------
+ 5. 상황별 예시
+--------------------------------------------------------------
+
+ [이동 안내]
+   프리셋 : 조작 가이드
+   Message : A, D로 좌우로 움직이자
+   Icon Frames : Key_A, Key_A_Pressed, Key_D, Key_D_Pressed  (FPS 3)
+   Dismiss Keys : A, D
+
+ [점프 안내]
+   프리셋 : 조작 가이드
+   Message : Space로 점프!
+   Dismiss Keys : Space, W
+
+ [레버 힌트]
+   프리셋 : 힌트
+   Message : 레버를 당겨보자
+   Follow Target : 레버 오브젝트
+
+ [NPC 한마디]
+   프리셋 : NPC 한마디
+   Message : 요즘 이 동굴에 이상한 소리가 들려...
+   Follow Target : NPC 오브젝트
+   Collider : NPC 주변을 덮도록
+
+ [대사가 끝난 뒤 안내 띄우기]  (영역 없이 이벤트로 띄움)
+   1) ToastObject 배치 → Show On Enter 해제
+   2) DialoguePlayer 의 On Finished 에서 + → 이 ToastObject 드래그
+      → ToastTrigger.Show 선택
+   3) Dismiss When 에서 ExitArea 는 빼기 (Timer / KeyPress 사용)
+
+
+--------------------------------------------------------------
+ 6. 코드에서 쓰기
+--------------------------------------------------------------
+
+  // ToastObject를 참조해서 띄우기/지우기 (UnityEvent에서도 호출 가능)
+  [SerializeField] ToastTrigger toast;
+  toast.Show();
+  toast.Hide();
+
+  // ToastObject 없이 직접 띄우기 (화면 고정, 정지 아이콘)
+  //   requester : 띄운 주인. 지울 때 같은 값을 넘겨야 지워짐 (보통 this)
+  ToastMessage.Get(ToastChannel.Guide)?.Show(this, iconSprite, "저장되었습니다");
+  ToastMessage.Get(ToastChannel.Guide)?.Hide(this);
+
+  ※ 코드에서 직접 띄우면 자동으로 사라지지 않는다. Hide를 직접 호출할 것.
+  ※ ToastMessage.Get(...)은 씬에 해당 패널이 없으면 null → 꼭 ?. 사용.
+
+
+--------------------------------------------------------------
+ 7. ToastCanvas 패널 만들 때 체크리스트
+--------------------------------------------------------------
+
+  Canvas
+   - Render Mode : Screen Space - Overlay
+   - Canvas Scaler : Scale With Screen Size, 1920 x 1080
+   - Sort Order : 대사창(DialogueBoxCanvas)보다 낮게
+
+  각 패널 (GuidePanel / HintPanel / TalkPanel)
+   - 컴포넌트 : Canvas Group, Image(배경), Horizontal Layout Group,
+                Content Size Fitter, ToastMessage
+   - ToastMessage : Channel 지정
+                    Canvas Group / Panel  → 패널 자기 자신
+                    Icon Image            → 자식 Icon
+                    Message Text          → 자식 Message
+   - Content Size Fitter : Horizontal / Vertical = Preferred Size
+   - Horizontal Layout Group : Child Control Size 체크, Force Expand 해제
+   - 오브젝트 위에 뜨는 패널(Hint, Talk) : Pivot (0.5, 0)
+   - 패널은 반드시 Canvas의 "자식"이어야 함 (World 모드에서 움직이기 위해)
+
+  자식
+   - Icon    : Image, Preserve Aspect 체크, Layout Element 48 x 48
+   - Message : TextMeshPro, 폰트 = 12롯데마트행복BOLD SDF_tmp (한글)
+   - 둘 다 Raycast Target 해제
+
+  ※ 같은 Channel 패널이 씬에 두 개 있으면 경고가 뜨고 나중 것만 쓰인다.
+
+
+--------------------------------------------------------------
+ 8. 문제 해결
+--------------------------------------------------------------
+
+  토스트가 안 뜬다
+   - ToastObject의 Collider2D에 Is Trigger 체크했는지
+   - 씬에 해당 Channel 패널이 있는지 (Console에 "채널 ToastMessage가 없습니다" 경고)
+   - Show Once인데 이미 한 번 띄운 건 아닌지
+
+  떴는데 글자가 안 바뀐다 / 아이콘이 안 나온다
+   - 패널 ToastMessage의 Message Text / Icon Image 연결 확인
+
+  한글이 □로 나온다
+   - Message 폰트를 한글 폰트(12롯데마트행복BOLD SDF_tmp)로
+
+  안 사라진다
+   - Dismiss When이 Nothing인지 (Console 경고 확인)
+   - KeyPress인데 Dismiss Keys가 비어 있는지
+
+  다른 토스트를 띄웠더니 앞의 것이 사라졌다
+   - 같은 Channel은 한 번에 하나만 뜬다 (정상). 동시에 필요하면 다른 Channel 사용
+
+  머리 위 위치가 어긋난다
+   - World Offset의 y값 조절, 패널 Pivot (0.5, 0) 확인
+
+
+--------------------------------------------------------------
+ 9. 현재 한계
+--------------------------------------------------------------
+
+  - 채널마다 패널 하나 → 같은 채널 토스트는 동시에 하나만
+  - NPC 한마디는 한 줄만 (여러 줄 순서대로 말하기는 아직 없음)
+  - 화면 밖 대상 위치 보정 없음 (대상이 화면 밖이면 말풍선도 화면 밖)
