@@ -146,6 +146,8 @@ public class WorldStateManager : MonoBehaviour
         {
             if (!IsRealWorldObject(rb.gameObject)) continue;
             if (!rb.simulated || rb.bodyType == RigidbodyType2D.Static) continue;
+            if (rb.bodyType == RigidbodyType2D.Dynamic && rb.TryGetComponent(out Shell shell) &&
+                shell.IsOnRetractedConveyor) continue;
 
             frozenBodies.Add(new FrozenBody
             {
@@ -183,9 +185,14 @@ public class WorldStateManager : MonoBehaviour
     {
         // The lever releases this shell immediately, including in the spirit world.
         // Discard the old snapshot so returning cannot reattach or freeze it.
+        ForgetReleasedShellSnapshot(body);
+        body.bodyType = RigidbodyType2D.Dynamic;
+    }
+
+    internal void ForgetReleasedShellSnapshot(Rigidbody2D body)
+    {
         if (IsSpirit)
             frozenBodies.RemoveAll(saved => saved.rb == body);
-        body.bodyType = RigidbodyType2D.Dynamic;
     }
 
     void UnfreezeRealWorld()

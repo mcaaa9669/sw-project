@@ -80,12 +80,15 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     internal static bool UsesStage01Audio(Scene scene) =>
         scene.name is "Stage01" or "Stage01_tmp_sh";
 
+    internal static bool UsesPoisonAndRespawnSounds(Scene scene) =>
+        scene.name == "Stage02" || UsesStage01Audio(scene);
+
     private void UpdateStageMusic(Scene scene)
     {
         var (clipName, gain) = scene.name switch
         {
-            "Stage02" => ("stage02_bright_cavern", 0.21f),
-            _ when UsesStage01Audio(scene) => ("stage01_forest_light_step", 0.29f),
+            "Stage02" => ("stage02_bright_cavern", 0.32f),
+            _ when UsesStage01Audio(scene) => ("stage01_forest_light_step", 0.42f),
             _ => (null, 0f)
         };
 
@@ -219,7 +222,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     public static void PlayRespawn(Scene scene = default)
     {
         if (instance != null)
-            instance.Play(scene.name == "Stage02" ? "stage02_respawn_restore" : "respawn_jump_soft", 0.65f);
+            instance.Play(UsesPoisonAndRespawnSounds(scene) ? "stage02_respawn_restore" : "respawn_jump_soft", 0.65f);
     }
     public static void PlayPoisonEnter() { if (instance != null) instance.Play("stage02_poison_enter", 0.65f); }
     public static void PlayDeath() { if (instance != null) instance.Play("03_death", 0.80f); }

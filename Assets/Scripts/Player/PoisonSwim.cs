@@ -68,7 +68,7 @@ public class PoisonSwim : MonoBehaviour
         if (!other.TryGetComponent<PoisonTrigger>(out _))
             return;
 
-        if (SHELLStage02Feedback.AppliesTo(this))
+        if (SHELLSoundAuto.UsesPoisonAndRespawnSounds(gameObject.scene))
         {
             poisonAudioContacts.RemoveWhere(area => area == null || !area.enabled || !area.gameObject.activeInHierarchy);
             if (poisonAudioContacts.Add(other) && poisonAudioContacts.Count == 1)
