@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -53,6 +54,9 @@ public class PlayerController : MonoBehaviour, IKillable
     bool[] originalEnabled;
 
     float inputX;
+    readonly HashSet<MonoBehaviour> movementInputLocks = new();
+    int movementBlockedThroughFrame = -1;
+    bool waitForJumpRelease;
     float grassStepDistance;
     float swimCycle;
     bool jumpRequested;
@@ -147,19 +151,47 @@ public class PlayerController : MonoBehaviour, IKillable
             soulWorldController.OnReturnRequested -= HandleReturn;
     }
 
+    internal void SetMovementInputBlocked(MonoBehaviour source, bool blocked)
+    {
+        if (blocked)
+            movementInputLocks.Add(source);
+        else
+        {
+            if (!movementInputLocks.Remove(source))
+                return;
+
+            // A UI confirmation and a gameplay update can run in either order.
+            movementBlockedThroughFrame = Time.frameCount;
+            var keyboard = Keyboard.current;
+            waitForJumpRelease = keyboard != null &&
+                (keyboard.spaceKey.isPressed || keyboard.wKey.isPressed);
+        }
+
+        inputX = 0f;
+        jumpRequested = false;
+        jumpBufferTimer = 0f;
+        if (poisonSwim != null)
+            poisonSwim.SetJumpHeld(false);
+    }
+
     void Update()
     {
         if (!CanControl) return;
-        if (Time.timeScale == 0f) return;
+        if (Time.timeScale == 0f || movementInputLocks.Count != 0 ||
+            movementBlockedThroughFrame == Time.frameCount)
+            return;
         var kb = Keyboard.current;
         if (kb == null) return;
 
+        bool jumpHeld = kb.spaceKey.isPressed || kb.wKey.isPressed;
+        if (!jumpHeld)
+            waitForJumpRelease = false;
         if (poisonSwim != null)
-            poisonSwim.SetJumpHeld(kb.spaceKey.isPressed || kb.wKey.isPressed);
+            poisonSwim.SetJumpHeld(jumpHeld && !waitForJumpRelease);
 
         inputX = (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0);
 
-        if (kb.spaceKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame)
+        if (!waitForJumpRelease && (kb.spaceKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame))
         {
             jumpRequested = true;
 
