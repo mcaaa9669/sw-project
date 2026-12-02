@@ -10,7 +10,8 @@ public class Shell : MonoBehaviour
     Rigidbody2D rb;
     Transform conveyorSeat;
     SpikedConveyorBelt conveyor;
-    BoxCollider2D conveyorBody;
+    SpikedConveyorBelt releasedFromConveyor;
+    BoxCollider2D bodyCollider;
     bool attachedToSpikeSeat;
     bool frozeRotationBeforeAttachment;
     Vector3 scaleBeforeConveyor;
@@ -32,7 +33,7 @@ public class Shell : MonoBehaviour
         poisonContacts.RemoveWhere(c =>
             c == null || !c.enabled || !c.gameObject.activeInHierarchy);
         if (poisonContacts.Add(other) && poisonContacts.Count == 1 &&
-            SHELLStage02Feedback.AppliesTo(this))
+            SHELLSoundAuto.UsesPoisonAndRespawnSounds(gameObject.scene))
             SHELLSoundAuto.PlayPoisonEnter();
     }
 
@@ -68,12 +69,17 @@ public class Shell : MonoBehaviour
                 Destroy(gameObject);
             return;
         }
+        if (rb.bodyType != RigidbodyType2D.Dynamic)
+            return;
+
+        if (releasedFromConveyor != null)
+            releasedFromConveyor.CarryReleasedShell(bodyCollider, rb);
+
         // 비활성화되거나 삭제된 독 영역은 제외
         poisonContacts.RemoveWhere(c =>
             c == null || !c.enabled || !c.gameObject.activeInHierarchy);
 
         if (poisonContacts.Count == 0) return;
-        if (rb.bodyType != RigidbodyType2D.Dynamic) return;
 
         Vector2 velocity = rb.linearVelocity;
 
@@ -90,11 +96,21 @@ public class Shell : MonoBehaviour
         ConveyorVelocity = Vector2.zero;
     }
 
-    void Awake() => rb = GetComponent<Rigidbody2D>();
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        bodyCollider = GetComponent<BoxCollider2D>();
+    }
+
+    internal bool CanReattachTo(SpikedConveyorBelt belt) =>
+        !attachedToSpikeSeat && releasedFromConveyor == belt;
+
+    internal bool IsOnRetractedConveyor =>
+        releasedFromConveyor != null && releasedFromConveyor.IsOnTread(bodyCollider);
 
     void Start()
     {
-        if (!SHELLStage02Feedback.AppliesTo(this)) return;
+        if (!SHELLSoundAuto.UsesPoisonAndRespawnSounds(gameObject.scene)) return;
 
         // Spawn setup has now assigned the final position and scale. Seed existing
         // poison overlaps silently so only a later outside-to-inside entry plays.
@@ -143,16 +159,29 @@ public class Shell : MonoBehaviour
 
         conveyorSeat = shellSeat;
         attachedToSpikeSeat = true;
-        TryGetComponent(out conveyorBody);
         UpdateConveyorSupport();
         if (!TryFollowConveyorSeat())
+        {
             ReleaseFromConveyor();
+            return;
+        }
+
+        if (releasedFromConveyor != null)
+        {
+            releasedFromConveyor = null;
+            if (WorldStateManager.Instance != null)
+                WorldStateManager.Instance.ForgetReleasedShellSnapshot(rb);
+        }
     }
 
     void ReleaseFromConveyor()
     {
         if (conveyor != null && conveyor.HasSolidBody)
+        {
             rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            if (conveyor.AreSpikesRetracting)
+                releasedFromConveyor = conveyor;
+        }
 
         attachedToSpikeSeat = false;
         conveyor = null;
@@ -162,9 +191,8 @@ public class Shell : MonoBehaviour
 
         transform.localScale = scaleBeforeConveyor;
 
-        if (conveyorBody != null)
-            conveyorBody.isTrigger = false;
-        conveyorBody = null;
+        if (bodyCollider != null)
+            bodyCollider.isTrigger = false;
 
         rb.freezeRotation = frozeRotationBeforeAttachment;
         rb.linearVelocity = Vector2.zero;
@@ -181,25 +209,23 @@ public class Shell : MonoBehaviour
 
         // Keep sensor overlap active through the turn, but remove the rotating contact surface.
         bool turning = Mathf.Abs(Vector3.Dot(conveyorSeat.up, conveyor.transform.up)) < 0.9999f;
-        if (turning == IsTurningOnConveyor) return;
-
         IsTurningOnConveyor = turning;
-        if (conveyorBody != null)
-            conveyorBody.isTrigger = turning;
+        if (bodyCollider != null && bodyCollider.isTrigger != turning)
+            bodyCollider.isTrigger = turning;
     }
 
     bool TryFollowConveyorSeat()
     {
         Quaternion rotation = conveyorSeat.rotation;
         Vector3 offset = Vector3.zero;
-        if (conveyorBody != null)
+        if (bodyCollider != null)
         {
-            Vector2 underside = conveyorBody.offset - Vector2.up * (conveyorBody.size.y * 0.5f);
+            Vector2 underside = bodyCollider.offset - Vector2.up * (bodyCollider.size.y * 0.5f);
             offset = rotation * Vector3.Scale(underside, transform.lossyScale);
         }
 
         Vector3 position = conveyorSeat.position - offset;
-        if (conveyor != null && conveyor.HasSolidBody && conveyorBody != null &&
+        if (conveyor != null && conveyor.HasSolidBody && bodyCollider != null &&
             IsConveyorPoseBlocked(position, rotation))
             return false;
 
@@ -212,9 +238,9 @@ public class Shell : MonoBehaviour
         // The attached shell is kinematic. Test its route before moving it into a wall.
         var filter = new ContactFilter2D { useTriggers = false };
         filter.SetLayerMask(LayerMask.GetMask("Ground", "Wall"));
-        Vector2 size = Vector2.Scale(conveyorBody.size, transform.lossyScale);
+        Vector2 size = Vector2.Scale(bodyCollider.size, transform.lossyScale);
         size = Vector2.Max(size - Vector2.one * 0.02f, Vector2.one * 0.01f);
-        Vector3 localCenter = Vector3.Scale(conveyorBody.offset, transform.lossyScale);
+        Vector3 localCenter = Vector3.Scale(bodyCollider.offset, transform.lossyScale);
         Vector2 from = transform.position + transform.rotation * localCenter;
         Vector2 to = position + rotation * localCenter;
         Vector2 travel = to - from;

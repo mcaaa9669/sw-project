@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 [ExecuteAlways]
 [DisallowMultipleComponent]
@@ -10,11 +11,15 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     const float ToothPitch = 9.5f / 32f;
     const int TreadOrder = 1;
     const int RetractedToothOrder = TreadOrder - 1;
+    const float TreadContactTolerance = 0.02f;
+    const float TreadReattachmentGap = 0.1f;
 
     [SerializeField, Tooltip("Distance between roller centers at Scale X = 1. Changing Scale X also adjusts only the length.")]
     [Range(0.75f, 24f)] float straightLength = 7.75f;
     [SerializeField] float speed = 1.2f;
     [SerializeField] bool solidBody;
+    [SerializeField, Tooltip("Tilemap below the belt where released shells can reattach when spikes extend.")]
+    TilemapCollider2D releasedShellFloor;
     [SerializeField, Range(1f, 1.5f), Tooltip("Local height of shells caught on this belt. On its side, this becomes extra width.")]
     float attachedShellHeightScale = 1f;
 
@@ -29,6 +34,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     Transform[] links;
     SpriteRenderer[] teeth;
     Collider2D[] toothTriggers;
+    BoxCollider2D treadCollider;
     SurfaceEffector2D treadEffector;
     readonly List<Collider2D> emergingSpikeContacts = new();
     bool retractSpikes;
@@ -119,6 +125,34 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         SetSpikeTriggers(!value);
     }
 
+    internal bool IsOnTread(BoxCollider2D shell) =>
+        retractSpikes && speed != 0f && IsAboveTread(shell, TreadContactTolerance);
+
+    bool IsAboveTread(BoxCollider2D shell, float allowedGap)
+    {
+        if (treadCollider == null || shell == null)
+            return false;
+
+        Vector2 offset = shell.bounds.center - treadCollider.bounds.center;
+        if (Vector2.Dot(offset, transform.up) <= 0f ||
+            Mathf.Abs(Vector2.Dot(offset, transform.right)) >= builtLength * 0.5f)
+            return false;
+
+        ColliderDistance2D contact = treadCollider.Distance(shell);
+        return contact.isValid && contact.distance <= allowedGap;
+    }
+
+    internal void CarryReleasedShell(BoxCollider2D shell, Rigidbody2D body)
+    {
+        if (!IsOnTread(shell) || Vector2.Dot(body.linearVelocity, transform.up) > 0.1f)
+            return;
+
+        // Keep using gravity and collisions. Only drive motion along the tread.
+        Vector2 tangent = transform.right;
+        Vector2 velocity = body.linearVelocity;
+        body.linearVelocity = velocity + (TrackSpeed - Vector2.Dot(velocity, tangent)) * tangent;
+    }
+
     void CheckEmergingSpikeContacts()
     {
         if (toothTriggers == null)
@@ -134,8 +168,67 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
 
             trigger.Overlap(filter, emergingSpikeContacts);
             foreach (Collider2D contact in emergingSpikeContacts)
+            {
+                // Released shells above this tread rejoin a straight-run tooth after extension.
+                if (releasedShellFloor != null && contact is BoxCollider2D body &&
+                    body.TryGetComponent(out Shell shell) && shell.CanReattachTo(this) &&
+                    IsAboveTread(body, TreadReattachmentGap))
+                    continue;
+
                 hazard.ResolveEmergingSpikeContact(contact);
+            }
         }
+
+        if (retraction == 0f && releasedShellFloor != null)
+            ReattachReleasedShells();
+    }
+
+    void ReattachReleasedShells()
+    {
+        Tilemap tilemap = releasedShellFloor.GetComponent<Tilemap>();
+        foreach (Shell shell in FindObjectsByType<Shell>(FindObjectsSortMode.None))
+        {
+            if (!shell.CanReattachTo(this) || !shell.TryGetComponent(out BoxCollider2D body) ||
+                !body.enabled || !body.attachedRigidbody.simulated)
+                continue;
+
+            Bounds bounds = body.bounds;
+            if (IsAboveTread(body, TreadReattachmentGap))
+                AttachToNearestStraightTooth(shell, bounds.center, transform.up);
+            else if (IsRestingOnPickupFloor(bounds, tilemap))
+                AttachToNearestStraightTooth(shell, bounds.center, -transform.up);
+        }
+    }
+
+    bool IsRestingOnPickupFloor(Bounds bounds, Tilemap tilemap)
+    {
+        // The named tilemap can share a composite collider with adjacent terrain.
+        Vector2 bottom = new(bounds.center.x, bounds.min.y + 0.02f);
+        RaycastHit2D hit = Physics2D.Raycast(bottom, Vector2.down, 0.12f, 1 << releasedShellFloor.gameObject.layer);
+        return hit && hit.normal.y >= 0.5f &&
+            (hit.collider == releasedShellFloor || hit.collider == releasedShellFloor.composite) &&
+            tilemap.HasTile(tilemap.WorldToCell(hit.point - Vector2.up * 0.04f));
+    }
+
+    void AttachToNearestStraightTooth(Shell shell, Vector2 center, Vector2 side)
+    {
+        Transform closestTooth = null;
+        float closestDistance = float.PositiveInfinity;
+        foreach (Transform tooth in links)
+        {
+            if (Vector2.Dot(tooth.up, side) < 0.9999f)
+                continue;
+
+            float distanceToShell = Mathf.Abs(Vector2.Dot(tooth.position - (Vector3)center, transform.right));
+            if (distanceToShell < closestDistance)
+            {
+                closestTooth = tooth;
+                closestDistance = distanceToShell;
+            }
+        }
+
+        if (closestTooth != null)
+            shell.OnSpikeDeath(closestTooth, closestTooth.GetChild(0));
     }
 
     void SetSpikeTriggers(bool enabled)
@@ -225,7 +318,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         if (!builtForPlay)
             body.hideFlags = HideFlags.DontSave;
 
-        var treadCollider = body.AddComponent<BoxCollider2D>();
+        treadCollider = body.AddComponent<BoxCollider2D>();
         treadCollider.size = treadSize;
         treadCollider.usedByEffector = true;
 
