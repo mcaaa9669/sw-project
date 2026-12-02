@@ -25,6 +25,10 @@ public class TitleSaveMenu : MonoBehaviour
     const float DeleteActionWidth = 280f;
     const float RowSpacing = 8f;
     static readonly CultureInfo KoreanCulture = CultureInfo.GetCultureInfo("ko-KR");
+    static readonly Color32 CheckFrame = new Color32(185, 171, 135, 255);
+    static readonly Color32 CheckRecess = new Color32(24, 43, 42, 255);
+    static readonly Color32 CheckSelected = new Color32(153, 202, 245, 255);
+    static readonly Color32 CheckHighlight = new Color32(219, 237, 255, 255);
     GameSave[] saves = Array.Empty<GameSave>();
     RectTransform panel;
     TMP_Text status;
@@ -34,6 +38,8 @@ public class TitleSaveMenu : MonoBehaviour
     ScrollRect saveScroll;
     Button reviewDeleteButton;
     GameObject deleteDialog;
+    Button settingsButton;
+    GameObject settingsDialog;
 
     void Awake()
     {
@@ -50,6 +56,136 @@ public class TitleSaveMenu : MonoBehaviour
         rect.anchorMin = new Vector2(0.1f, 0.04f);
         rect.anchorMax = new Vector2(0.9f, 0.12f);
         rect.offsetMin = rect.offsetMax = Vector2.zero;
+        CreateSettingsButton();
+    }
+
+    void CreateSettingsButton()
+    {
+        var frame = AddImage("Settings Button", transform, Color.white);
+        frame.sprite = dialogPanel;
+        var rect = frame.rectTransform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
+        Place(rect, -28f, -24f, 76f, 76f);
+        settingsButton = frame.gameObject.AddComponent<Button>();
+        settingsButton.targetGraphic = frame;
+        ShellButtonTheme.Apply(settingsButton);
+        settingsButton.onClick.AddListener(OpenSettings);
+
+        var icon = AddImage("Gear", rect, ShellButtonTheme.Ivory);
+        icon.sprite = Resources.Load<Sprite>("ShellSettingsGear");
+        icon.enabled = icon.sprite != null;
+        icon.preserveAspect = true;
+        icon.raycastTarget = false;
+        Place(icon.rectTransform, 0f, 0f, 48f, 48f);
+    }
+
+    void OpenSettings()
+    {
+        if (busy || panel != null || settingsDialog != null)
+            return;
+
+        SetTitleControls(false);
+        settingsDialog = CreateAudioSettingsDialog(transform, dialogPanel,
+            (continueButton.targetGraphic as Image)?.sprite, status, CloseSettings);
+    }
+
+    internal static GameObject CreateAudioSettingsDialog(Transform parent, Sprite panelSprite,
+        Sprite buttonSprite, TMP_Text template, Action closeAction)
+    {
+        var shade = AddImage("Settings Overlay", parent, new Color(0f, 0f, 0f, 0.72f));
+        Stretch(shade.rectTransform);
+        var card = AddImage("Settings Panel", shade.transform,
+            panelSprite != null ? Color.white : CheckRecess);
+        card.sprite = panelSprite;
+        ShellButtonTheme.ApplyFrame(card);
+        Place(card.rectTransform, 0f, 0f, 1040f, 560f);
+        Place(CreateLabel("환경설정", card.transform, template, 62f).rectTransform, 0f, 187f, 740f, 80f);
+
+        var music = AddVolumeSlider(card.transform, template, "배경음",
+            70f, ShellAudioSettings.Music, ShellAudioSettings.SetMusic);
+        var effects = AddVolumeSlider(card.transform, template, "효과음",
+            -45f, ShellAudioSettings.Effects, ShellAudioSettings.SetEffects);
+        var closeImage = AddImage("Close Settings", card.transform,
+            buttonSprite != null ? Color.white : CheckRecess);
+        closeImage.sprite = buttonSprite;
+        Place(closeImage.rectTransform, 0f, -187f, 350f, 78f);
+        var close = closeImage.gameObject.AddComponent<Button>();
+        close.targetGraphic = closeImage;
+        ShellButtonTheme.Apply(close);
+        close.onClick.AddListener(() => closeAction());
+        Stretch(CreateLabel("닫기", closeImage.transform, template, 38f).rectTransform);
+        music.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnDown = effects };
+        effects.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = music, selectOnDown = close };
+        close.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = effects };
+
+        EventSystem.current?.SetSelectedGameObject(music.gameObject);
+        return shade.gameObject;
+    }
+
+    static Slider AddVolumeSlider(Transform parent, TMP_Text template, string label, float y,
+        float volume, Action<float> apply)
+    {
+        Place(CreateLabel(label, parent, template, 40f).rectTransform, -370f, y, 170f, 56f);
+        TMP_Text percentage = CreateLabel("", parent, template, 34f);
+        Place(percentage.rectTransform, 370f, y, 116f, 56f);
+
+        var track = AddImage(label + " Slider", parent, CheckFrame);
+        Place(track.rectTransform, 0f, y, 490f, 44f);
+        var slider = track.gameObject.AddComponent<Slider>();
+        AddScrollbarInset("Track Recess", track.rectTransform, new Color32(13, 33, 34, 255), 3f, 3f);
+        var fillArea = AddImage("Fill Area", track.transform, Color.clear);
+        Stretch(fillArea.rectTransform);
+        fillArea.rectTransform.offsetMin = new Vector2(4f, 4f);
+        fillArea.rectTransform.offsetMax = new Vector2(-4f, -4f);
+        fillArea.raycastTarget = false;
+        var fill = AddImage("Fill", fillArea.transform, new Color32(88, 143, 131, 255));
+        Stretch(fill.rectTransform);
+        fill.raycastTarget = false;
+        slider.fillRect = fill.rectTransform;
+        var highlight = AddImage("Fill Highlight", fill.transform, new Color32(150, 186, 158, 255));
+        highlight.rectTransform.anchorMin = new Vector2(0f, 1f);
+        highlight.rectTransform.anchorMax = Vector2.one;
+        highlight.rectTransform.pivot = new Vector2(0.5f, 1f);
+        highlight.rectTransform.anchoredPosition = Vector2.zero;
+        highlight.rectTransform.sizeDelta = new Vector2(0f, 5f);
+        highlight.raycastTarget = false;
+        var shadow = AddImage("Fill Shadow", fill.transform, new Color32(53, 97, 93, 255));
+        shadow.rectTransform.anchorMin = Vector2.zero;
+        shadow.rectTransform.anchorMax = Vector2.right;
+        shadow.rectTransform.pivot = new Vector2(0.5f, 0f);
+        shadow.rectTransform.anchoredPosition = Vector2.zero;
+        shadow.rectTransform.sizeDelta = new Vector2(0f, 7f);
+        shadow.raycastTarget = false;
+
+        slider.targetGraphic = track;
+        slider.maxValue = 100f;
+        slider.wholeNumbers = true;
+        slider.SetValueWithoutNotify(Mathf.RoundToInt(volume * 100f));
+        percentage.text = $"{slider.value:0}%";
+        slider.onValueChanged.AddListener(value =>
+        {
+            apply(value / 100f);
+            percentage.text = $"{value:0}%";
+        });
+        return slider;
+    }
+
+    void SetTitleControls(bool value)
+    {
+        newGameButton.interactable = value;
+        continueButton.interactable = value;
+        quitButton.interactable = value;
+        settingsButton.interactable = value;
+    }
+
+    void CloseSettings()
+    {
+        settingsDialog.SetActive(false);
+        Destroy(settingsDialog);
+        settingsDialog = null;
+        PlayerPrefs.Save();
+        SetTitleControls(true);
+        EventSystem.current?.SetSelectedGameObject(settingsButton.gameObject);
     }
 
     void StartNewGame()
@@ -89,6 +225,7 @@ public class TitleSaveMenu : MonoBehaviour
         newGameButton.gameObject.SetActive(false);
         continueButton.gameObject.SetActive(false);
         quitButton.gameObject.SetActive(false);
+        settingsButton.gameObject.SetActive(false);
         RenderList();
     }
 
@@ -276,12 +413,12 @@ public class TitleSaveMenu : MonoBehaviour
 
     Toggle AddCheckbox(Transform row, string id)
     {
-        var box = AddImage("Checkbox", row, new Color32(185, 171, 135, 255));
+        var box = AddImage("Checkbox", row, CheckFrame);
         var rect = box.rectTransform;
         rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
         rect.anchoredPosition = new Vector2(62f, 0f);
         rect.sizeDelta = new Vector2(36f, 36f);
-        AddScrollbarInset("Checkbox Recess", rect, new Color32(24, 43, 42, 255), 3f, 3f);
+        AddScrollbarInset("Checkbox Recess", rect, CheckRecess, 3f, 3f);
         var mark = new GameObject("Pixel Checkmark", typeof(RectTransform));
         mark.transform.SetParent(rect, false);
         // Stair-step segments stay sharp with the pixel-art frame.
@@ -291,7 +428,7 @@ public class TitleSaveMenu : MonoBehaviour
         };
         foreach (var pixel in pixels)
         {
-            var point = AddImage("Check Pixel", mark.transform, new Color32(219, 237, 255, 255));
+            var point = AddImage("Check Pixel", mark.transform, CheckHighlight);
             point.raycastTarget = false;
             Place(point.rectTransform, pixel.x * 3f - 3f, pixel.y * 3f, 5f, 5f);
         }
@@ -300,7 +437,7 @@ public class TitleSaveMenu : MonoBehaviour
         void ShowSelection(bool value)
         {
             mark.SetActive(value);
-            box.color = value ? new Color32(153, 202, 245, 255) : new Color32(185, 171, 135, 255);
+            box.color = value ? CheckSelected : CheckFrame;
         }
         toggle.SetIsOnWithoutNotify(selected.Contains(id));
         ShowSelection(toggle.isOn);
@@ -524,6 +661,7 @@ public class TitleSaveMenu : MonoBehaviour
         newGameButton.gameObject.SetActive(true);
         continueButton.gameObject.SetActive(true);
         quitButton.gameObject.SetActive(true);
+        settingsButton.gameObject.SetActive(true);
         SetBusy(false, "");
     }
 
@@ -533,6 +671,7 @@ public class TitleSaveMenu : MonoBehaviour
         newGameButton.interactable = !value;
         continueButton.interactable = !value;
         quitButton.interactable = !value;
+        settingsButton.interactable = !value;
         status.text = message;
     }
 

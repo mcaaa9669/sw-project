@@ -74,7 +74,8 @@ public class SinkingWall : MonoBehaviour, IWorldPausable
         if (openingSoundPending && !next.Equals(current))
         {
             openingSoundPending = false;
-            SHELLSoundAuto.PlayWallVanish();
+            if (!SHELLSoundAuto.MuteTestStage01DeviceSounds(this))
+                SHELLSoundAuto.PlayWallVanish();
             if (!activationVfxPlayed)
             {
                 activationVfxPlayed = true;

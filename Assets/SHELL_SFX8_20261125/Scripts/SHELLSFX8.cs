@@ -51,7 +51,7 @@ public static class SHELLSFX8
             oneShotSource.spatialBlend = 0f;
             oneShotSource.volume = 1f;
         }
-        oneShotSource.PlayOneShot(clip, Mathf.Clamp01(volume));
+        oneShotSource.PlayOneShot(clip, Mathf.Clamp01(volume) * ShellAudioSettings.Effects);
     }
 
     public static void PlayLeverOn() => Play(LeverOn, 0.65f);

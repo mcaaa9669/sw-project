@@ -46,7 +46,9 @@ public static class SHELLStage02Feedback
         if (!AppliesTo(lever)) return;
         Vector3 center = plate != null ? plate.bounds.center : lever.transform.position;
         Burst(lever, on ? "LeverOn" : "LeverOff", center, 0.55f);
-        Cue(on ? "stage02_lever_on" : "stage02_lever_off", center, 0.42f);
+        // The common lever watcher skips Stage02; play the shared clips here once.
+        if (on) SHELLSFX8.PlayLeverOn();
+        else SHELLSFX8.PlayLeverOff();
     }
 
     public static void WallMotion(SinkingWall wall, bool closing, bool movingUp)
@@ -105,7 +107,7 @@ public static class SHELLStage02Feedback
 
     public static void UpdateDrainLoop(PoisonLower drain, ref AudioSource source, Vector3 position, bool running)
     {
-        float volume = running ? CameraGain(position) * 0.19f : 0f;
+        float volume = running ? CameraGain(position) * 0.19f * ShellAudioSettings.Effects : 0f;
         if (volume <= 0f)
         {
             if (source != null && source.isPlaying)

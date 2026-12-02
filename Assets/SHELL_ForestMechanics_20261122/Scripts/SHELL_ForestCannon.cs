@@ -160,7 +160,7 @@ public class SHELL_ForestCannon : MonoBehaviour
             rb.WakeUp();
         }
         if (audioSource != null && launchSound != null)
-            audioSource.PlayOneShot(launchSound);
+            audioSource.PlayOneShot(launchSound, ShellAudioSettings.Effects);
         Debug.Log("SHELL Cannon V3 full arc: " + rb.name +
                   " | flight " + duration.ToString("F2") + " s | range " +
                   (Mathf.Abs(velocity.x) * duration).ToString("F2") + " units", this);
