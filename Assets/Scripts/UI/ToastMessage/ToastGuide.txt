@@ -42,7 +42,7 @@
      → 씬 안에서 이름 변경 (예: Toast_Move, Toast_Hint_Lever, Toast_NPC_Guard)
 
   ③ ToastTrigger 컴포넌트 오른쪽 위 ⋮ → 프리셋 → 용도 선택
-     → Message, Icon Frames, (필요하면) Dismiss Keys / Follow Target 입력
+     → Message, Icons, (필요하면) Dismiss Keys / Follow Target 입력
      → 초록 박스(Collider) 크기를 플레이어가 지나갈 영역에 맞게 조절
 
 
@@ -73,11 +73,13 @@
  [내용]
   Channel            Guide / Hint / Talk 중 어느 패널에 띄울지
   Message            표시할 문구
-  Icon Frames        아이콘 이미지
-                       0장 : 아이콘 없이 글자만
+  Icons              아이콘 목록. 여러 개면 패널 안에 왼쪽부터 나란히 표시
+                       (예: [A키] [D키] A, D로 좌우로 움직이자)
+                       0개 : 아이콘 없이 글자만
+                     각 아이콘의 Frames
                        1장 : 정지 이미지
                        2장 이상 : 순서대로 반복 (애니메이션)
-  Frames Per Second  아이콘 애니메이션 속도 (초당 장수)
+  Frames Per Second  아이콘 애니메이션 속도 (초당 장수, 모든 아이콘 공통 박자)
 
  [위치]
   Anchor             Screen : 패널이 배치된 화면 위치에 고정
@@ -112,7 +114,9 @@
  [이동 안내]
    프리셋 : 조작 가이드
    Message : A, D로 좌우로 움직이자
-   Icon Frames : Key_A, Key_A_Pressed, Key_D, Key_D_Pressed  (FPS 3)
+   Icons : [0] Frames = Button A, Button A Pressed
+           [1] Frames = Button D Pressed, Button D   (FPS 2)
+           → A와 D가 번갈아 눌리는 모양. 같이 눌리게 하려면 [1]도 D, D Pressed 순서로
    Dismiss Keys : A, D
 
  [점프 안내]
@@ -135,7 +139,10 @@
    1) ToastObject 배치 → Show On Enter 해제
    2) DialoguePlayer 의 On Finished 에서 + → 이 ToastObject 드래그
       → ToastTrigger.Show 선택
-   3) Dismiss When 에서 ExitArea 는 빼기 (Timer / KeyPress 사용)
+   3) Dismiss When 은 Timer / KeyPress, 또는 ExitArea
+      ExitArea를 쓸 때는 Collider로 영역을 잡아 두면 플레이어가 그 영역을 벗어날 때 사라짐
+      (띄우는 순간 이미 영역 밖이면 바로 사라짐)
+   예) Stage01_g 의 Toast_Move : 오프닝 나레이션이 끝나면 표시, 시작 지점을 벗어나면 사라짐
 
 
 --------------------------------------------------------------

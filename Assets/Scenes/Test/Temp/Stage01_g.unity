@@ -218,7 +218,7 @@ PrefabInstance:
     - target: {fileID: 4593611037498499687, guid: 7f171a66d52b1ef4398b1422c8313795, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 1533018896}
+      objectReference: {fileID: 729082184}
     - target: {fileID: 4593611037498499704, guid: 7f171a66d52b1ef4398b1422c8313795, type: 3}
       propertyPath: size.x
       value: 2.0786514
@@ -7669,6 +7669,72 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 91aebb278b095f843a6d4213d7df47fd, type: 3}
+--- !u!21 &729082184
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cainos/Interactive Pixel Water/Pixel Water
+  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientWaveMul: 1
+    - _BlurAmountDeep: 14
+    - _BlurAmountShallow: 8
+    - _DistortionScale: 0.6
+    - _DistortionSpeed: 1
+    - _DistortionStrength: 0.5
+    - _LightShaftDepth: 2
+    - _LightShaftPower: 2
+    - _LightShaftScale: 1.4
+    - _LightShaftSpeed: 0.7
+    - _LightShaftTilt: -0.2
+    - _StencilReference: 123
+    - _SurfaceDistortionMul: 5
+    - _SurfaceThicknessLower: 1
+    - _SurfaceThicknessUpper: 1
+    m_Colors:
+    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
+    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
+    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
+    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
+    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
+    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
+    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
+    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
+    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
+    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1 &740356382
 GameObject:
   m_ObjectHideFlags: 0
@@ -17549,7 +17615,19 @@ MonoBehaviour:
   playOnce: 1
   onFinished:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7741000003}
+        m_TargetAssemblyTypeName: ToastTrigger, Assembly-CSharp
+        m_MethodName: Show
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   dialogueMusic: {fileID: 0}
   dialogueMusicVolume: 0.2
 --- !u!1001 &1245730730
@@ -19070,72 +19148,6 @@ Transform:
   - {fileID: 87835662}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!21 &1533018896
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Cainos/Interactive Pixel Water/Pixel Water
-  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AmbientWaveMul: 1
-    - _BlurAmountDeep: 14
-    - _BlurAmountShallow: 8
-    - _DistortionScale: 0.6
-    - _DistortionSpeed: 1
-    - _DistortionStrength: 0.5
-    - _LightShaftDepth: 2
-    - _LightShaftPower: 2
-    - _LightShaftScale: 1.4
-    - _LightShaftSpeed: 0.7
-    - _LightShaftTilt: -0.2
-    - _StencilReference: 123
-    - _SurfaceDistortionMul: 5
-    - _SurfaceThicknessLower: 1
-    - _SurfaceThicknessUpper: 1
-    m_Colors:
-    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
-    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
-    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
-    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
-    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
-    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
-    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
-    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
-    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
-    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1001 &1554319454
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21154,72 +21166,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4815235850804891603, guid: e3ef72d9f2a941b479a3bda87147db32, type: 3}
   m_PrefabInstance: {fileID: 821768645}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &1766179638
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Cainos/Interactive Pixel Water/Pixel Water
-  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AmbientWaveMul: 1
-    - _BlurAmountDeep: 14
-    - _BlurAmountShallow: 8
-    - _DistortionScale: 0.6
-    - _DistortionSpeed: 1
-    - _DistortionStrength: 0.5
-    - _LightShaftDepth: 2
-    - _LightShaftPower: 2
-    - _LightShaftScale: 1.4
-    - _LightShaftSpeed: 0.7
-    - _LightShaftTilt: -0.2
-    - _StencilReference: 123
-    - _SurfaceDistortionMul: 5
-    - _SurfaceThicknessLower: 1
-    - _SurfaceThicknessUpper: 1
-    m_Colors:
-    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
-    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
-    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
-    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
-    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
-    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
-    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
-    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
-    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
-    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!4 &1773697879 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1224392861243821742, guid: e25962a23b0ae06459d988ce85f4476e, type: 3}
@@ -48356,6 +48302,175 @@ MonoBehaviour:
       m_Calls: []
   dialogueMusic: {fileID: 0}
   dialogueMusicVolume: 0.2
+--- !u!1001 &7741000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 308947017, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 205
+      objectReference: {fileID: 0}
+    - target: {fileID: 334506394, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 334506394, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 334506394, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 334506394, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 334506395, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: fad64110f1d9ca84583c07a6dc535164, type: 2}
+    - target: {fileID: 334506395, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -1415985436730200935, guid: fad64110f1d9ca84583c07a6dc535164, type: 2}
+    - target: {fileID: 334506395, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 436080741, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 436080741, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 436080741, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 436080741, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1450462419, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+      propertyPath: m_Name
+      value: ToastCanvas
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
+--- !u!1001 &7741000002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4718203956120384511, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: m_Name
+      value: Toast_Move
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384512, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -12.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384512, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 14.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384513, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: m_Size.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384513, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: m_Size.y
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384513, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: m_Offset.y
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: message
+      value: "A, D\uB85C \uC88C\uC6B0\uB85C \uC6C0\uC9C1\uC774\uC790"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: showOnce
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: dismissWhen
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: showOnEnter
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: framesPerSecond
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: icons.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: icons.Array.data[0].frames.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: icons.Array.data[1].frames.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: 'icons.Array.data[0].frames.Array.data[0]'
+      value: 
+      objectReference: {fileID: -562323730394415614, guid: 54cae0d5109e84d4e9e720b5e5f4f675, type: 3}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: 'icons.Array.data[0].frames.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2276388067145708550, guid: 85f64aa38cfe3234d9e7144c593e161e, type: 3}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: 'icons.Array.data[1].frames.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2213034261976712073, guid: a99d474b302c92d4388c33a45247c423, type: 3}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: 'icons.Array.data[1].frames.Array.data[1]'
+      value: 
+      objectReference: {fileID: -1957736892795976128, guid: dc7ab9653d1bec24693eb8b34e8befd3, type: 3}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: anchor
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+      propertyPath: worldOffset.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+--- !u!114 &7741000003 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
+  m_PrefabInstance: {fileID: 7741000002}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53700a75ef3b01e41a5cad1e54daa3d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToastTrigger
 --- !u!1001 &3330275270602952312
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48413,100 +48528,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5c9d448c740241c4899058b59fdf5d28, type: 3}
---- !u!1001 &7741000001
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1450462419, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
-      propertyPath: m_Name
-      value: ToastCanvas
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1e239b9c9ab74633b6af5beaa6765df3, type: 3}
---- !u!1001 &7741000002
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4718203956120384511, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: m_Name
-      value: Toast_Move
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384512, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -12.84
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384512, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 14.53
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384513, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: m_Size.x
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384513, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: m_Size.y
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: message
-      value: A, D로 좌우로 움직이자
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: iconFrames.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: iconFrames.Array.data[0]
-      value: 
-      objectReference: {fileID: -562323730394415614, guid: 54cae0d5109e84d4e9e720b5e5f4f675, type: 3}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: iconFrames.Array.data[1]
-      value: 
-      objectReference: {fileID: 2276388067145708550, guid: 85f64aa38cfe3234d9e7144c593e161e, type: 3}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: iconFrames.Array.data[2]
-      value: 
-      objectReference: {fileID: -1957736892795976128, guid: dc7ab9653d1bec24693eb8b34e8befd3, type: 3}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: iconFrames.Array.data[3]
-      value: 
-      objectReference: {fileID: 2213034261976712073, guid: a99d474b302c92d4388c33a45247c423, type: 3}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: dismissWhen
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: duration
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: dismissKeys.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: dismissKeys.Array.data[0]
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
-      propertyPath: dismissKeys.Array.data[1]
-      value: 18
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -21,7 +21,7 @@ public class ToastTrigger : MonoBehaviour
     [Header("내용")]
     [SerializeField] ToastChannel channel = ToastChannel.Guide;
     [SerializeField, TextArea(1, 3)] string message;
-    [SerializeField] Sprite[] iconFrames;                       // 1장이면 정지 이미지, 여러 장이면 순서대로 반복
+    [SerializeField] ToastIcon[] icons;                         // 아이콘마다 Frames: 1장이면 정지, 여러 장이면 반복. 여러 개면 나란히 표시
     [SerializeField, Min(0)] float framesPerSecond = 3f;
 
     [Header("위치")]
@@ -45,6 +45,12 @@ public class ToastTrigger : MonoBehaviour
     float elapsed;          // 표시된 뒤 흐른 시간 (일시정지/대사 중 timeScale 0이면 멈춤)
     float showTimer = -1f;  // 딜레이 카운트 (-1이면 대기 중 아님)
     int playerColliders;    // 영역 안에 들어와 있는 플레이어 콜라이더 수 (콜라이더가 여러 개여도 안전)
+    bool hasArea;           // 영역 판정용 Collider2D가 있는지
+
+    void Awake()
+    {
+        hasArea = TryGetComponent(out Collider2D _);
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -90,6 +96,7 @@ public class ToastTrigger : MonoBehaviour
 
         if (Has(ToastDismiss.Timer) && elapsed >= duration) Hide();
         else if (Has(ToastDismiss.KeyPress) && AnyKeyHeld()) Hide();
+        else if (Has(ToastDismiss.ExitArea) && hasArea && playerColliders == 0) Hide();   // 이벤트로 띄웠는데 플레이어가 이미 영역 밖인 경우
     }
 
     void OnDisable()
@@ -112,7 +119,7 @@ public class ToastTrigger : MonoBehaviour
         Transform target = anchor == ToastAnchor.World
             ? (followTarget != null ? followTarget : transform)
             : null;                            // null이면 화면 고정
-        toast.Show(this, iconFrames, framesPerSecond, message, target, worldOffset);
+        toast.Show(this, icons, framesPerSecond, message, target, worldOffset);
 
         shown = true;
         visible = true;

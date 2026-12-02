@@ -93,7 +93,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToastTrigger
   channel: 0
   message:
-  iconFrames: []
+  icons: []
   framesPerSecond: 3
   anchor: 0
   followTarget: {fileID: 0}

@@ -1,0 +1,48 @@
+GIMP Palette
+Name: SHELL Intro
+Columns: 8
+#
+# 타이틀 배경 / 로고 / Stage01 배경 / 주인공 스프라이트에서 추출한 색.
+# Aseprite: Palette 메뉴 > Load Palette 로 불러온 뒤
+#           Sprite > Color Mode > Indexed 로 AI 이미지를 이 색들로 정리한다.
+#
+# ── 공통 ──
+  0   0   0	Void Black (컷 바깥 화면)
+ 12   4   0	Outline Darkest
+ 60  42  25	Outline Brown
+ 70  70  70	Stone Dark
+ 84  84  80	Stone
+# ── 빛의 세계 (생명 / 낮) ──
+253 226 164	Warm Cream
+243 220 118	Sun Gold
+216 211 132	Leaf Highlight
+181 183  92	Leaf Light
+149 152  91	Leaf Mid
+111 109  47	Leaf Shadow
+ 63  63  39	Leaf Deep
+ 87  70  45	Soil Light
+ 75  54  33	Soil
+ 56  34  15	Soil Dark
+148 200 201	Sky Pale
+ 69 154 187	Sky Blue
+# ── 영혼의 세계 (밤 / 어둠) ──
+171 209 201	Soul Mist
+ 41 158 157	Soul Glow
+ 17 146 153	Soul Cyan
+ 14  93 109	Soul Teal
+  5  64  78	Soul Deep
+ 36 119 188	Night Blue
+ 17  82 128	Night Mid
+  7  38  69	Night Deep
+  4  32  44	Abyss
+# ── 주인공 / 포인트 ──
+240 238 233	Fur White
+232 229 219	Fur Shade
+204 169 129	Calico Orange
+120 116 112	Calico Gray (스프라이트에서 직접 추출 못함, 근사값)
+187 130 106	Cape Light
+162  85  66	Cape
+124  44  23	Cape Shadow
+128  67  25	Flag Red Light
+ 89  28   9	Flag Red
+226 201 105	Bell Gold

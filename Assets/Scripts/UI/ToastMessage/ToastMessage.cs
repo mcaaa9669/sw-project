@@ -10,6 +10,12 @@ public enum ToastChannel
     Talk,   // NPC 한마디 (머리 위 말풍선)
 }
 
+[System.Serializable]
+public class ToastIcon
+{   // 아이콘 하나. 여러 개면 패널 안에 왼쪽부터 나란히 표시 (예: A키, D키)
+    public Sprite[] frames;     // 1장이면 정지 이미지, 여러 장이면 순서대로 반복
+}
+
 public class ToastMessage : MonoBehaviour
 {   // 토스트 UI 표시만 담당 (언제 띄우고 지울지는 ToastTrigger가 판단). 채널마다 하나씩 씬에 배치
     static readonly Dictionary<ToastChannel, ToastMessage> channels = new Dictionary<ToastChannel, ToastMessage>();
@@ -23,7 +29,7 @@ public class ToastMessage : MonoBehaviour
     [Header("References")]
     [SerializeField] CanvasGroup canvasGroup;   // 페이드 대상
     [SerializeField] RectTransform panel;       // 오브젝트 위 모드에서 움직일 패널 (비우면 canvasGroup의 RectTransform)
-    [SerializeField] Image iconImage;           // 아이콘 (없으면 글자만 표시)
+    [SerializeField] Image iconImage;           // 아이콘 (없으면 글자만 표시). 아이콘이 여러 개면 이걸 복제해서 옆에 붙임
     [SerializeField] TMP_Text messageText;
 
     [Header("Timing")]
@@ -38,7 +44,8 @@ public class ToastMessage : MonoBehaviour
     Vector2 screenAnchoredPos;  // 화면 고정 모드일 때의 원래 위치
     Transform followTarget;     // 오브젝트 위 모드일 때 따라갈 대상 (null이면 화면 고정)
     Vector3 worldOffset;
-    Sprite[] iconFrames;        // 아이콘 애니메이션 프레임 (1장이면 정지 이미지)
+    ToastIcon[] icons;          // 지금 표시 중인 아이콘들
+    readonly List<Image> iconImages = new List<Image>();   // [0]은 iconImage, 나머지는 필요할 때 복제
     float framesPerSecond;
     float frameTime;            // 프레임 애니메이션 경과 시간
 
@@ -52,6 +59,7 @@ public class ToastMessage : MonoBehaviour
             return;
         }
         if (panel == null) panel = canvasGroup.transform as RectTransform;
+        if (iconImage != null) iconImages.Add(iconImage);
 
         canvas = GetComponentInParent<Canvas>();
         if (canvas != null) canvas = canvas.rootCanvas;
@@ -74,11 +82,12 @@ public class ToastMessage : MonoBehaviour
     // 화면 고정 위치에 정지 아이콘으로 표시
     public void Show(object requester, Sprite icon, string message)
     {
-        Show(requester, icon != null ? new[] { icon } : null, 0f, message, null, Vector3.zero);
+        ToastIcon[] single = icon != null ? new[] { new ToastIcon { frames = new[] { icon } } } : null;
+        Show(requester, single, 0f, message, null, Vector3.zero);
     }
 
-    // frames를 fps 속도로 반복 재생. target이 있으면 그 오브젝트 위(target 위치 + offset)를 따라다니며 표시
-    public void Show(object requester, Sprite[] frames, float fps, string message, Transform target, Vector3 offset)
+    // 각 아이콘의 frames를 fps 속도로 반복 재생. target이 있으면 그 오브젝트 위(target 위치 + offset)를 따라다니며 표시
+    public void Show(object requester, ToastIcon[] newIcons, float fps, string message, Transform target, Vector3 offset)
     {
         if (!enabled) return;
 
@@ -86,15 +95,10 @@ public class ToastMessage : MonoBehaviour
         followTarget = target;
         worldOffset = offset;
 
-        iconFrames = frames;
+        icons = newIcons;
         framesPerSecond = fps;
         frameTime = 0f;
-        if (iconImage != null)
-        {
-            bool hasIcon = frames != null && frames.Length > 0 && frames[0] != null;
-            iconImage.gameObject.SetActive(hasIcon);
-            if (hasIcon) iconImage.sprite = frames[0];
-        }
+        SetupIcons();
         if (messageText != null) messageText.text = message;
 
         if (followTarget != null && !(panel.parent is RectTransform))
@@ -123,15 +127,46 @@ public class ToastMessage : MonoBehaviour
         AnimateIcon();
     }
 
+    // 아이콘 개수만큼 Image를 준비 (모자라면 iconImage를 복제해서 바로 옆에 붙임), 남는 건 숨김
+    void SetupIcons()
+    {
+        if (iconImage == null) return;
+        int count = icons != null ? icons.Length : 0;
+
+        while (iconImages.Count < count)
+        {
+            Image last = iconImages[iconImages.Count - 1];
+            Image clone = Instantiate(iconImage, iconImage.transform.parent);
+            clone.name = $"{iconImage.name} ({iconImages.Count})";
+            clone.transform.SetSiblingIndex(last.transform.GetSiblingIndex() + 1);  // 메시지보다 앞에 오도록
+            iconImages.Add(clone);
+        }
+
+        for (int i = 0; i < iconImages.Count; i++)
+        {
+            Sprite first = i < count ? FirstFrame(icons[i]) : null;
+            iconImages[i].gameObject.SetActive(first != null);
+            if (first != null) iconImages[i].sprite = first;
+        }
+    }
+
+    static Sprite FirstFrame(ToastIcon icon) =>
+        icon != null && icon.frames != null && icon.frames.Length > 0 ? icon.frames[0] : null;
+
     void AnimateIcon()
     {
-        if (iconImage == null || iconFrames == null || iconFrames.Length < 2 || framesPerSecond <= 0f) return;
-        if (canvasGroup.alpha <= 0f) return;
+        if (icons == null || framesPerSecond <= 0f || canvasGroup.alpha <= 0f) return;
 
-        // 페이드와 같이 unscaled 시간 사용 (일시정지 중에도 움직임)
+        // 페이드와 같이 unscaled 시간 사용 (일시정지 중에도 움직임). 모든 아이콘이 같은 박자로 넘어감
         frameTime += Time.unscaledDeltaTime;
-        int index = (int)(frameTime * framesPerSecond) % iconFrames.Length;
-        if (iconFrames[index] != null) iconImage.sprite = iconFrames[index];
+        int step = (int)(frameTime * framesPerSecond);
+        for (int i = 0; i < icons.Length && i < iconImages.Count; i++)
+        {
+            Sprite[] frames = icons[i]?.frames;
+            if (frames == null || frames.Length < 2) continue;
+            Sprite sprite = frames[step % frames.Length];
+            if (sprite != null) iconImages[i].sprite = sprite;
+        }
     }
 
     void FollowTarget()
