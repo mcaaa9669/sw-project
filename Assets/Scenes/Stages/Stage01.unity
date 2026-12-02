@@ -41810,7 +41810,7 @@ PrefabInstance:
     - target: {fileID: 6097852369628744267, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b8ec7ed527994be88f05c90344b171da, type: 3}
+      objectReference: {fileID: 21300000, guid: 2bba9f981dbc46cfa86b5ba618d19ef5, type: 3}
     - target: {fileID: 6097852369628744267, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: m_SortingOrder
       value: 0
@@ -41834,11 +41834,11 @@ PrefabInstance:
     - target: {fileID: 7555864303228534759, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: defaultSprite
       value: 
-      objectReference: {fileID: 21300000, guid: b8ec7ed527994be88f05c90344b171da, type: 3}
+      objectReference: {fileID: 21300000, guid: 2bba9f981dbc46cfa86b5ba618d19ef5, type: 3}
     - target: {fileID: 7555864303228534759, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: pressedSprite
       value: 
-      objectReference: {fileID: 21300000, guid: 3990c4f6d1fa465caa3a5f7c723240ed, type: 3}
+      objectReference: {fileID: 21300000, guid: 1130982b0f454c4ca2e1b786353c250b, type: 3}
     - target: {fileID: 8285457277559710277, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.05
@@ -41850,11 +41850,11 @@ PrefabInstance:
     - target: {fileID: 8974679552353834412, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: defaultSprite
       value: 
-      objectReference: {fileID: 21300000, guid: b8ec7ed527994be88f05c90344b171da, type: 3}
+      objectReference: {fileID: 21300000, guid: 2bba9f981dbc46cfa86b5ba618d19ef5, type: 3}
     - target: {fileID: 8974679552353834412, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: pressedSprite
       value: 
-      objectReference: {fileID: 21300000, guid: 3990c4f6d1fa465caa3a5f7c723240ed, type: 3}
+      objectReference: {fileID: 21300000, guid: 1130982b0f454c4ca2e1b786353c250b, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41889,8 +41889,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PressureButton
   targetRenderer: {fileID: 0}
-  defaultSprite: {fileID: 21300000, guid: b8ec7ed527994be88f05c90344b171da, type: 3}
-  pressedSprite: {fileID: 21300000, guid: 3990c4f6d1fa465caa3a5f7c723240ed, type: 3}
+  defaultSprite: {fileID: 21300000, guid: 2bba9f981dbc46cfa86b5ba618d19ef5, type: 3}
+  pressedSprite: {fileID: 21300000, guid: 1130982b0f454c4ca2e1b786353c250b, type: 3}
   onPressed:
     m_PersistentCalls:
       m_Calls:
@@ -42425,7 +42425,7 @@ PrefabInstance:
     - target: {fileID: 6097852369628744267, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b8ec7ed527994be88f05c90344b171da, type: 3}
+      objectReference: {fileID: 21300000, guid: 2bba9f981dbc46cfa86b5ba618d19ef5, type: 3}
     - target: {fileID: 6097852369628744267, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: m_SortingOrder
       value: 0
@@ -42453,11 +42453,11 @@ PrefabInstance:
     - target: {fileID: 7555864303228534759, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: defaultSprite
       value: 
-      objectReference: {fileID: 21300000, guid: b8ec7ed527994be88f05c90344b171da, type: 3}
+      objectReference: {fileID: 21300000, guid: 2bba9f981dbc46cfa86b5ba618d19ef5, type: 3}
     - target: {fileID: 7555864303228534759, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: pressedSprite
       value: 
-      objectReference: {fileID: 21300000, guid: 3990c4f6d1fa465caa3a5f7c723240ed, type: 3}
+      objectReference: {fileID: 21300000, guid: 1130982b0f454c4ca2e1b786353c250b, type: 3}
     - target: {fileID: 8974679552353834412, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -42465,11 +42465,11 @@ PrefabInstance:
     - target: {fileID: 8974679552353834412, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: defaultSprite
       value: 
-      objectReference: {fileID: 21300000, guid: b8ec7ed527994be88f05c90344b171da, type: 3}
+      objectReference: {fileID: 21300000, guid: 2bba9f981dbc46cfa86b5ba618d19ef5, type: 3}
     - target: {fileID: 8974679552353834412, guid: af91ca0183cef4395929f836cb6b1789, type: 3}
       propertyPath: pressedSprite
       value: 
-      objectReference: {fileID: 21300000, guid: 3990c4f6d1fa465caa3a5f7c723240ed, type: 3}
+      objectReference: {fileID: 21300000, guid: 1130982b0f454c4ca2e1b786353c250b, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -42504,8 +42504,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeightButton
   targetRenderer: {fileID: 0}
-  defaultSprite: {fileID: 21300000, guid: b8ec7ed527994be88f05c90344b171da, type: 3}
-  pressedSprite: {fileID: 21300000, guid: 3990c4f6d1fa465caa3a5f7c723240ed, type: 3}
+  defaultSprite: {fileID: 21300000, guid: 2bba9f981dbc46cfa86b5ba618d19ef5, type: 3}
+  pressedSprite: {fileID: 21300000, guid: 1130982b0f454c4ca2e1b786353c250b, type: 3}
   releaseDelay: 0.1
   holdShellOnPlate: 0
   soulOnly: 0
