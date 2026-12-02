@@ -13,6 +13,7 @@ public class SinkingWall : MonoBehaviour, IWorldPausable
     internal Vector3 ClosedPosition => upPosition;     // 원래 위치
     Vector3 target;
     internal Vector3 FeedbackTarget => target;
+    internal bool SuppressFeedback => gameObject.scene.name is "Stage01" or "Stage02";
     bool paused;
     bool openingSoundPending;
     bool activationVfxPlayed;
@@ -62,6 +63,8 @@ public class SinkingWall : MonoBehaviour, IWorldPausable
         Vector3 current = transform.position;
         Vector3 next = Vector3.MoveTowards(current, target, speed * Time.deltaTime);
         transform.position = next;
+        // Keep wall motion and collision behavior; omit cosmetic feedback in the two stages.
+        if (SuppressFeedback) return;
         if (stage02Feedback)
         {
             bool moving = !next.Equals(current);

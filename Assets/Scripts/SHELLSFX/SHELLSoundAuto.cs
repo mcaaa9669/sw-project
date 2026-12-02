@@ -87,8 +87,8 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     {
         var (clipName, gain) = scene.name switch
         {
-            "Stage02" => ("stage02_bright_cavern", 0.32f),
-            _ when UsesStage01Audio(scene) => ("stage01_forest_light_step", 0.42f),
+            "Stage02" => ("stage02_bright_cavern", 0.52f),
+            _ when UsesStage01Audio(scene) => ("stage01_forest_light_step", 0.80f),
             _ => (null, 0f)
         };
 
@@ -173,10 +173,10 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         ScanScene(false);
     }
 
-    public static void PlayJump()
+    public static void PlayJump(bool spiritJump = false)
     {
         if (instance != null)
-            instance.Play("02_jump", 0.38f);
+            instance.Play("02_jump", spiritJump ? 0.55f : 0.38f);
     }
 
     private void Play(string key, float strength)

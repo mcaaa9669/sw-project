@@ -317,7 +317,7 @@ public class PlayerController : MonoBehaviour, IKillable
             rideGraceTimer = 0f;
 
             velocity.y = jumpForce * g;
-            SHELLSoundAuto.PlayJump();
+            SHELLSoundAuto.PlayJump(spiritJump: isSoul && (gameObject.scene.name is "Stage01" or "Stage02"));
             jumpBufferTimer = 0f;
             coyoteTimer = 0f;   // 한 번 쓰면 바로 소모
 

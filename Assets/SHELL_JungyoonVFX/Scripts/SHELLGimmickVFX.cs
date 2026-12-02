@@ -75,6 +75,11 @@ public static class SHELLGimmickVFX
             !TryGetPlatformBounds(platform, out Bounds bounds, out Renderer surface))
             return;
 
+        SinkingWall wall = platform.GetComponentInParent<SinkingWall>()
+            ?? platform.GetComponentInChildren<SinkingWall>();
+        if (wall != null && wall.SuppressFeedback)
+            return;
+
         if (platformPrefab == null)
             platformPrefab = Resources.Load<GameObject>(PlatformPath);
         if (platformPrefab == null || !platformPrefab.activeSelf ||

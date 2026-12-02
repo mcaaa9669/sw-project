@@ -44,7 +44,8 @@ internal static class SHELLStage02Signals
 
     private static bool IsDeviceCommand(Component target, string method) => target switch
     {
-        SinkingWall => method is nameof(SinkingWall.Sink) or nameof(SinkingWall.Rise) or nameof(SinkingWall.RetractUp),
+        SinkingWall wall => !wall.SuppressFeedback &&
+            (method is nameof(SinkingWall.Sink) or nameof(SinkingWall.Rise) or nameof(SinkingWall.RetractUp)),
         PoisonLower => method == nameof(PoisonLower.Lower),
         RockPlatform => method is nameof(RockPlatform.BeginPressure) or nameof(RockPlatform.EndPressure),
         MovingPlatform => method is nameof(MovingPlatform.StartMoving) or nameof(MovingPlatform.StopMoving),
