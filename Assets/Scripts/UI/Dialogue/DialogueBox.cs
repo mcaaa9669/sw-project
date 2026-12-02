@@ -20,7 +20,9 @@ public class DialogueBox : MonoBehaviour
 
     [Header("Pause")]
     [SerializeField] bool pauseGame = true;
+    [SerializeField] bool blockPlayerMovement;
 
+    PlayerController blockedPlayer;
     float prevTimeScale = 1f;
     public bool IsOpen { get; private set; }
 
@@ -76,6 +78,18 @@ public class DialogueBox : MonoBehaviour
     {
         IsOpen = true;
         SetBlocking(true);
+        if (blockPlayerMovement)
+        {
+            foreach (var player in FindObjectsByType<PlayerController>(FindObjectsSortMode.None))
+            {
+                if (player.gameObject.scene != gameObject.scene)
+                    continue;
+
+                blockedPlayer = player;
+                blockedPlayer.SetMovementInputBlocked(this, true);
+                break;
+            }
+        }
         if (pauseGame) Pause(true);
         yield return UIFade.Fade(canvasGroup, 0f, 1f, fadeDuration);
     }
@@ -86,6 +100,14 @@ public class DialogueBox : MonoBehaviour
         yield return UIFade.Fade(canvasGroup, 1f, 0f, fadeDuration);
         if (pauseGame) Pause(false);
         IsOpen = false;
+        ReleasePlayerInput();
+    }
+
+    void ReleasePlayerInput()
+    {
+        if (blockedPlayer != null)
+            blockedPlayer.SetMovementInputBlocked(this, false);
+        blockedPlayer = null;
     }
 
     void SetSpeaker(string speaker)
@@ -158,5 +180,6 @@ public class DialogueBox : MonoBehaviour
     void OnDisable()
     {
         if (IsOpen && pauseGame) Pause(false);
+        ReleasePlayerInput();
     }
 }
