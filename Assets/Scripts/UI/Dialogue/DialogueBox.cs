@@ -41,7 +41,9 @@ public class DialogueBox : MonoBehaviour
         nextClicked = true;
     }
 
-    public IEnumerator Play(DialogueLine[] lines, float lastLineAutoAdvanceDelay = -1f)
+    // onLineStart: 각 대사가 화면에 나오기 직전에 호출 (인트로 컷 전환 등에 사용)
+    public IEnumerator Play(DialogueLine[] lines, float lastLineAutoAdvanceDelay = -1f,
+                            System.Action<DialogueLine> onLineStart = null)
     {
         if (lines.Length == 0) yield break;
 
@@ -51,6 +53,7 @@ public class DialogueBox : MonoBehaviour
         for (int i = 0; i < lines.Length; i++)
         {
             float delay = i == lines.Length - 1 ? lastLineAutoAdvanceDelay : -1f;
+            onLineStart?.Invoke(lines[i]);
             yield return ShowLine(lines[i], delay);
         }
         yield return Close();

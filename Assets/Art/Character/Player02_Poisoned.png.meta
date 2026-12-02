@@ -156,6 +156,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -515,8 +528,8 @@ TextureImporter:
       name: Player02_Poisoned_16
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 256
+        y: 64
         width: 64
         height: 64
       alignment: 0
@@ -537,8 +550,8 @@ TextureImporter:
       name: Player02_Poisoned_17
       rect:
         serializedVersion: 2
-        x: 64
-        y: 0
+        x: 320
+        y: 64
         width: 64
         height: 64
       alignment: 0
@@ -559,7 +572,7 @@ TextureImporter:
       name: Player02_Poisoned_18
       rect:
         serializedVersion: 2
-        x: 128
+        x: 0
         y: 0
         width: 64
         height: 64
@@ -581,7 +594,7 @@ TextureImporter:
       name: Player02_Poisoned_19
       rect:
         serializedVersion: 2
-        x: 192
+        x: 64
         y: 0
         width: 64
         height: 64
@@ -603,7 +616,7 @@ TextureImporter:
       name: Player02_Poisoned_20
       rect:
         serializedVersion: 2
-        x: 256
+        x: 128
         y: 0
         width: 64
         height: 64
@@ -625,7 +638,7 @@ TextureImporter:
       name: Player02_Poisoned_21
       rect:
         serializedVersion: 2
-        x: 320
+        x: 192
         y: 0
         width: 64
         height: 64
@@ -639,6 +652,50 @@ TextureImporter:
       bones: []
       spriteID: 0d50fb3da0ed9fb44baed39dea1be646
       internalID: 1660401280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player02_Poisoned_22
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36a55c44afdc63a418d2148687a92a45
+      internalID: 619018240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player02_Poisoned_23
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61b3b6a5f06745b4fae6e4822c28f5f9
+      internalID: 1438213256
       vertices: []
       indices: 
       edges: []
@@ -657,7 +714,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":4.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Player02_Poisoned_0: 1305864160795637500
       Player02_Poisoned_1: -1852028977355525730
@@ -674,6 +731,8 @@ TextureImporter:
       Player02_Poisoned_2: 2305326880914045543
       Player02_Poisoned_20: -880176263980541114
       Player02_Poisoned_21: 1660401280
+      Player02_Poisoned_22: 619018240
+      Player02_Poisoned_23: 1438213256
       Player02_Poisoned_3: 3706450255909705699
       Player02_Poisoned_4: -324182692014899991
       Player02_Poisoned_5: -4735403844241892951

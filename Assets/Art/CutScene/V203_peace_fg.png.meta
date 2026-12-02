@@ -1,0 +1,5096 @@
+fileFormatVersion: 2
+guid: b706b0c00e35a2947b35238c81bf7a42
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1579473148955179503
+    second: V203_war_fg_0
+  - first:
+      213: 6051995134734383253
+    second: V203_war_fg_1
+  - first:
+      213: 7456421669926198036
+    second: V203_war_fg_2
+  - first:
+      213: 4609507284645237174
+    second: V203_war_fg_3
+  - first:
+      213: 8530676415206000012
+    second: V203_war_fg_4
+  - first:
+      213: 6917967199411679644
+    second: V203_war_fg_5
+  - first:
+      213: 710088429455793885
+    second: V203_war_fg_6
+  - first:
+      213: -4112239400538499790
+    second: V203_war_fg_7
+  - first:
+      213: -1844984322533879480
+    second: V203_war_fg_8
+  - first:
+      213: -343600009099453156
+    second: V203_war_fg_9
+  - first:
+      213: 671340275468450534
+    second: V203_war_fg_10
+  - first:
+      213: 5407026129928482489
+    second: V203_war_fg_11
+  - first:
+      213: 799877333766260050
+    second: V203_war_fg_12
+  - first:
+      213: 6113471993961914468
+    second: V203_war_fg_13
+  - first:
+      213: 174818733674556927
+    second: V203_war_fg_14
+  - first:
+      213: 2469776546309870634
+    second: V203_war_fg_15
+  - first:
+      213: -2312736506789574063
+    second: V203_war_fg_16
+  - first:
+      213: 6643736491153461149
+    second: V203_war_fg_17
+  - first:
+      213: 6166262699719790426
+    second: V203_war_fg_18
+  - first:
+      213: -6972153822651872729
+    second: V203_war_fg_19
+  - first:
+      213: 5834932111819738666
+    second: V203_war_fg_20
+  - first:
+      213: 8422556567687141945
+    second: V203_war_fg_21
+  - first:
+      213: 74972568377895598
+    second: V203_war_fg_22
+  - first:
+      213: -21836274906986585
+    second: V203_war_fg_23
+  - first:
+      213: -5644434191577248095
+    second: V203_war_fg_24
+  - first:
+      213: 1828724906790225554
+    second: V203_war_fg_25
+  - first:
+      213: 4217378144170097725
+    second: V203_war_fg_26
+  - first:
+      213: -6557007267344304273
+    second: V203_war_fg_27
+  - first:
+      213: -1338243363718538347
+    second: V203_war_fg_28
+  - first:
+      213: 8241390689651700121
+    second: V203_war_fg_29
+  - first:
+      213: -3412861822675008103
+    second: V203_war_fg_30
+  - first:
+      213: 2723931380587198199
+    second: V203_war_fg_31
+  - first:
+      213: -4625435633619495582
+    second: V203_war_fg_32
+  - first:
+      213: -9185667307991862691
+    second: V203_war_fg_33
+  - first:
+      213: -5228539473738467580
+    second: V203_war_fg_34
+  - first:
+      213: -4153010403776687760
+    second: V203_war_fg_35
+  - first:
+      213: 561234386406215455
+    second: V203_war_fg_36
+  - first:
+      213: 7900035309458602991
+    second: V203_war_fg_37
+  - first:
+      213: -7001372863891713643
+    second: V203_war_fg_38
+  - first:
+      213: -2418944716911683221
+    second: V203_war_fg_39
+  - first:
+      213: -8954076255971736416
+    second: V203_war_fg_40
+  - first:
+      213: 7964228473128086747
+    second: V203_war_fg_41
+  - first:
+      213: -8486513445128259095
+    second: V203_war_fg_42
+  - first:
+      213: 8649837229793838444
+    second: V203_war_fg_43
+  - first:
+      213: 7681393006934517379
+    second: V203_war_fg_44
+  - first:
+      213: 5808383840593544616
+    second: V203_war_fg_45
+  - first:
+      213: -1502989125503601595
+    second: V203_war_fg_46
+  - first:
+      213: -79400853204657788
+    second: V203_war_fg_47
+  - first:
+      213: 3641907190100523977
+    second: V203_war_fg_48
+  - first:
+      213: -606626123668925613
+    second: V203_war_fg_49
+  - first:
+      213: 7464055246080192290
+    second: V203_war_fg_50
+  - first:
+      213: -6457472979005507570
+    second: V203_war_fg_51
+  - first:
+      213: 2978222247000647751
+    second: V203_war_fg_52
+  - first:
+      213: -1747112254140166672
+    second: V203_war_fg_53
+  - first:
+      213: -3121584626782143543
+    second: V203_war_fg_54
+  - first:
+      213: -2621587010099671165
+    second: V203_war_fg_55
+  - first:
+      213: -6144032259316603132
+    second: V203_war_fg_56
+  - first:
+      213: 534875625892949703
+    second: V203_war_fg_57
+  - first:
+      213: -1952911407683411819
+    second: V203_war_fg_58
+  - first:
+      213: 592438554866660154
+    second: V203_war_fg_59
+  - first:
+      213: -7956284177923129874
+    second: V203_war_fg_60
+  - first:
+      213: -7361306982664857864
+    second: V203_war_fg_61
+  - first:
+      213: 3248668477011380232
+    second: V203_war_fg_62
+  - first:
+      213: -6989294542878047732
+    second: V203_war_fg_63
+  - first:
+      213: -498139897266710683
+    second: V203_war_fg_64
+  - first:
+      213: -1591372265643692682
+    second: V203_war_fg_65
+  - first:
+      213: -8965195299043009491
+    second: V203_war_fg_66
+  - first:
+      213: 2107185001483408046
+    second: V203_war_fg_67
+  - first:
+      213: 7302314743019332436
+    second: V203_war_fg_68
+  - first:
+      213: 4868715563051544301
+    second: V203_war_fg_69
+  - first:
+      213: -3155258459609168458
+    second: V203_war_fg_70
+  - first:
+      213: 4584205421437314828
+    second: V203_war_fg_71
+  - first:
+      213: 3150329143824892503
+    second: V203_war_fg_72
+  - first:
+      213: 3911590142981223413
+    second: V203_war_fg_73
+  - first:
+      213: -4503837699972080692
+    second: V203_war_fg_74
+  - first:
+      213: -978241187783450523
+    second: V203_war_fg_75
+  - first:
+      213: -8030402558164226235
+    second: V203_war_fg_76
+  - first:
+      213: -4974910448220376989
+    second: V203_war_fg_77
+  - first:
+      213: -7956400252717612909
+    second: V203_war_fg_78
+  - first:
+      213: -711755319161857336
+    second: V203_war_fg_79
+  - first:
+      213: 3337321968510490698
+    second: V203_war_fg_80
+  - first:
+      213: -6222603070097031076
+    second: V203_war_fg_81
+  - first:
+      213: 9003844890162170111
+    second: V203_war_fg_82
+  - first:
+      213: 5879776832089804877
+    second: V203_war_fg_83
+  - first:
+      213: 6712411955615956457
+    second: V203_war_fg_84
+  - first:
+      213: -187158424157171106
+    second: V203_war_fg_85
+  - first:
+      213: 3660681378910234606
+    second: V203_war_fg_86
+  - first:
+      213: -1395389300388389237
+    second: V203_war_fg_87
+  - first:
+      213: 3221203843970100125
+    second: V203_war_fg_88
+  - first:
+      213: -5446440852337308327
+    second: V203_war_fg_89
+  - first:
+      213: -8607708923575862052
+    second: V203_war_fg_90
+  - first:
+      213: -4463532429159236965
+    second: V203_war_fg_91
+  - first:
+      213: 1457213866967561949
+    second: V203_war_fg_92
+  - first:
+      213: 5062931355094776648
+    second: V203_war_fg_93
+  - first:
+      213: -3229957130336666587
+    second: V203_war_fg_94
+  - first:
+      213: 3513271533682915478
+    second: V203_war_fg_95
+  - first:
+      213: -7309735467101910716
+    second: V203_war_fg_96
+  - first:
+      213: -7441563068345742926
+    second: V203_war_fg_97
+  - first:
+      213: 52835861515002531
+    second: V203_war_fg_98
+  - first:
+      213: 5064945937476881991
+    second: V203_war_fg_99
+  - first:
+      213: 8125016583980301180
+    second: V203_war_fg_100
+  - first:
+      213: -4664147354620624801
+    second: V203_war_fg_101
+  - first:
+      213: 233589363360499573
+    second: V203_war_fg_102
+  - first:
+      213: 6179734643443172045
+    second: V203_war_fg_103
+  - first:
+      213: -6290011495011709546
+    second: V203_war_fg_104
+  - first:
+      213: 1245382769058058848
+    second: V203_war_fg_105
+  - first:
+      213: 6143879575324529110
+    second: V203_war_fg_106
+  - first:
+      213: 651418919579989601
+    second: V203_war_fg_107
+  - first:
+      213: 1292371376449103947
+    second: V203_war_fg_108
+  - first:
+      213: -7076683378307418362
+    second: V203_war_fg_109
+  - first:
+      213: -3347254457168445766
+    second: V203_war_fg_110
+  - first:
+      213: 3789733371359329953
+    second: V203_war_fg_111
+  - first:
+      213: 5046162469177858749
+    second: V203_war_fg_112
+  - first:
+      213: 5540983245452251969
+    second: V203_war_fg_113
+  - first:
+      213: -7897345773630315845
+    second: V203_war_fg_114
+  - first:
+      213: -740964896421513645
+    second: V203_war_fg_115
+  - first:
+      213: -8314179504138392796
+    second: V203_war_fg_116
+  - first:
+      213: -8410830912669336521
+    second: V203_war_fg_117
+  - first:
+      213: 1449667079713328496
+    second: V203_war_fg_118
+  - first:
+      213: 7265477381794699350
+    second: V203_war_fg_119
+  - first:
+      213: -1233481919738319153
+    second: V203_war_fg_120
+  - first:
+      213: 5772503290477826002
+    second: V203_war_fg_121
+  - first:
+      213: -3833586282182322964
+    second: V203_war_fg_122
+  - first:
+      213: -334091920515587362
+    second: V203_war_fg_123
+  - first:
+      213: 2880167819393119718
+    second: V203_war_fg_124
+  - first:
+      213: -2617929071314277005
+    second: V203_war_fg_125
+  - first:
+      213: 3064985011880402909
+    second: V203_war_fg_126
+  - first:
+      213: -2632206177686025598
+    second: V203_war_fg_127
+  - first:
+      213: -7255813757211742743
+    second: V203_war_fg_128
+  - first:
+      213: -7496138766879870571
+    second: V203_war_fg_129
+  - first:
+      213: 5761089173612780182
+    second: V203_war_fg_130
+  - first:
+      213: -3971933716961145198
+    second: V203_war_fg_131
+  - first:
+      213: -3979359448251361699
+    second: V203_war_fg_132
+  - first:
+      213: -1083902406119793426
+    second: V203_war_fg_133
+  - first:
+      213: -6888056888345085009
+    second: V203_war_fg_134
+  - first:
+      213: -8664619023225997740
+    second: V203_war_fg_135
+  - first:
+      213: 3848157247348270725
+    second: V203_war_fg_136
+  - first:
+      213: 7720865367149217950
+    second: V203_war_fg_137
+  - first:
+      213: -1548356482777288431
+    second: V203_war_fg_138
+  - first:
+      213: -5262139600669357337
+    second: V203_war_fg_139
+  - first:
+      213: -5162353411408755259
+    second: V203_war_fg_140
+  - first:
+      213: 9213611008633845618
+    second: V203_war_fg_141
+  - first:
+      213: 3543055649798762289
+    second: V203_war_fg_142
+  - first:
+      213: -4496145690822546652
+    second: V203_war_fg_143
+  - first:
+      213: -547591658575123156
+    second: V203_war_fg_144
+  - first:
+      213: 1126938556026565786
+    second: V203_war_fg_145
+  - first:
+      213: 3152729663982305613
+    second: V203_war_fg_146
+  - first:
+      213: 2583838911186220473
+    second: V203_war_fg_147
+  - first:
+      213: 4219518366607056135
+    second: V203_war_fg_148
+  - first:
+      213: 6147640118810268393
+    second: V203_war_fg_149
+  - first:
+      213: -7056155843669810484
+    second: V203_war_fg_150
+  - first:
+      213: -6470755868284547324
+    second: V203_war_fg_151
+  - first:
+      213: -5813264331901456334
+    second: V203_war_fg_152
+  - first:
+      213: 7142152620831229097
+    second: V203_war_fg_153
+  - first:
+      213: -1929088361799123466
+    second: V203_war_fg_154
+  - first:
+      213: -3169365327541082079
+    second: V203_war_fg_155
+  - first:
+      213: 2508784789452560056
+    second: V203_war_fg_156
+  - first:
+      213: -5458368562896274726
+    second: V203_war_fg_157
+  - first:
+      213: 3264200099987346123
+    second: V203_war_fg_158
+  - first:
+      213: 7811972656010597753
+    second: V203_war_fg_159
+  - first:
+      213: 319114178111866063
+    second: V203_war_fg_160
+  - first:
+      213: 4797428890558617971
+    second: V203_war_fg_161
+  - first:
+      213: 1182098424740526830
+    second: V203_war_fg_162
+  - first:
+      213: 7698018829315337839
+    second: V203_war_fg_163
+  - first:
+      213: 1484279411401380772
+    second: V203_war_fg_164
+  - first:
+      213: -2666237515952884464
+    second: V203_war_fg_165
+  - first:
+      213: 795276458008729442
+    second: V203_war_fg_166
+  - first:
+      213: -7079441299819629727
+    second: V203_war_fg_167
+  - first:
+      213: 3536962108207173488
+    second: V203_war_fg_168
+  - first:
+      213: -4377820608942016
+    second: V203_war_fg_169
+  - first:
+      213: -6960254911692749551
+    second: V203_war_fg_170
+  - first:
+      213: -9086334216485649467
+    second: V203_war_fg_171
+  - first:
+      213: -1961514415947806588
+    second: V203_war_fg_172
+  - first:
+      213: 2853269268669763641
+    second: V203_war_fg_173
+  - first:
+      213: 3992125542749676347
+    second: V203_war_fg_174
+  - first:
+      213: -2749612940838444255
+    second: V203_war_fg_175
+  - first:
+      213: 4532550971394057824
+    second: V203_war_fg_176
+  - first:
+      213: 6208266797171928689
+    second: V203_war_fg_177
+  - first:
+      213: -8812802392078854469
+    second: V203_war_fg_178
+  - first:
+      213: -1805719440058413066
+    second: V203_war_fg_179
+  - first:
+      213: 8241665727287558047
+    second: V203_war_fg_180
+  - first:
+      213: -3005083401402987746
+    second: V203_war_fg_181
+  - first:
+      213: 8617835778982765640
+    second: V203_war_fg_182
+  - first:
+      213: 168209101631420823
+    second: V203_war_fg_183
+  - first:
+      213: 3090377580904505578
+    second: V203_war_fg_184
+  - first:
+      213: 800072202611176775
+    second: V203_war_fg_185
+  - first:
+      213: 6045594294931630937
+    second: V203_war_fg_186
+  - first:
+      213: -1506616312695321399
+    second: V203_war_fg_187
+  - first:
+      213: 148215692841822631
+    second: V203_war_fg_188
+  - first:
+      213: 8139632721189874422
+    second: V203_war_fg_189
+  - first:
+      213: -6942011559526391084
+    second: V203_war_fg_190
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: V203_war_fg_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 954
+        height: 941
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11642481a85941ae0800000000000000
+      internalID: -1579473148955179503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_1
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 891
+        width: 35
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5983c3c92810df350800000000000000
+      internalID: 6051995134734383253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_2
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 921
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41bd973c0088a7760800000000000000
+      internalID: 7456421669926198036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_3
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 928
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1dad2047248ff30800000000000000
+      internalID: 4609507284645237174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_4
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 910
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c85082e800d036670800000000000000
+      internalID: 8530676415206000012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_5
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 901
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91bcb0d38e810060800000000000000
+      internalID: 6917967199411679644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_6
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 899
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dded3d41aadbad900800000000000000
+      internalID: 710088429455793885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_7
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 909
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23599838d046ee6c0800000000000000
+      internalID: -4112239400538499790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_8
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 898
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8411437a88c4566e0800000000000000
+      internalID: -1844984322533879480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_9
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 828
+        width: 71
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d5ec8bc994b3bf0800000000000000
+      internalID: -343600009099453156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_10
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 810
+        width: 105
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eab5b27c64115900800000000000000
+      internalID: 671340275468450534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_11
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 826
+        width: 86
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be64a51e9d990b40800000000000000
+      internalID: 5407026129928482489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_12
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 881
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2554607723cb91b00800000000000000
+      internalID: 799877333766260050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_13
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 705
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4602660536a67d450800000000000000
+      internalID: 6113471993961914468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_14
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 699
+        width: 156
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd61c846b41d6200800000000000000
+      internalID: 174818733674556927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_15
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 826
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a241465fea8664220800000000000000
+      internalID: 2469776546309870634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_16
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 686
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15acab5866287efd0800000000000000
+      internalID: -2312736506789574063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_17
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 569
+        width: 91
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f8080832b433c50800000000000000
+      internalID: 6643736491153461149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_18
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 721
+        width: 43
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f0a805147f29550800000000000000
+      internalID: 6166262699719790426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_19
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 670
+        width: 39
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a0471d90fed3f90800000000000000
+      internalID: -6972153822651872729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_20
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 867
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e098547d7d9f050800000000000000
+      internalID: 5834932111819738666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_21
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 666
+        width: 38
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a10add29ee2e470800000000000000
+      internalID: 8422556567687141945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_22
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 849
+        width: 30
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa201a572b5a0100800000000000000
+      internalID: 74972568377895598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_23
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 664
+        width: 220
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a783fe060c62bff0800000000000000
+      internalID: -21836274906986585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_24
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 686
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae08fc1201faa1b0800000000000000
+      internalID: -5644434191577248095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_25
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 756
+        width: 45
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 296042d1d9fe06910800000000000000
+      internalID: 1828724906790225554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_26
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 704
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c31c6d313278a30800000000000000
+      internalID: 4217378144170097725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_27
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 765
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67b94081a4d005a0800000000000000
+      internalID: -6557007267344304273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_28
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 719
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b588240ca9d6de0800000000000000
+      internalID: -1338243363718538347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_29
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 753
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991b6efda2d4f5270800000000000000
+      internalID: 8241390689651700121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_30
+      rect:
+        serializedVersion: 2
+        x: 1356
+        y: 753
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 995c6ff114413a0d0800000000000000
+      internalID: -3412861822675008103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_31
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 494
+        width: 145
+        height: 216
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f6707c98295dc520800000000000000
+      internalID: 2723931380587198199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_32
+      rect:
+        serializedVersion: 2
+        x: 1447
+        y: 761
+        width: 61
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2651dae3cc62fcfb0800000000000000
+      internalID: -4625435633619495582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_33
+      rect:
+        serializedVersion: 2
+        x: 1531
+        y: 682
+        width: 54
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d52f93a4044f58080800000000000000
+      internalID: -9185667307991862691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_34
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 743
+        width: 48
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407f5b5fc0f7077b0800000000000000
+      internalID: -5228539473738467580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_35
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 845
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07193669a0b8d56c0800000000000000
+      internalID: -4153010403776687760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_36
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 847
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f0a7d63b7e9c700800000000000000
+      internalID: 561234386406215455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_37
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 859
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: febb25df14092ad60800000000000000
+      internalID: 7900035309458602991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_38
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 826
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591dca3a97026de90800000000000000
+      internalID: -7001372863891713643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_39
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 850
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b69db29989e2e6ed0800000000000000
+      internalID: -2418944716911683221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_40
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 828
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a48b0ff51bbcb380800000000000000
+      internalID: -8954076255971736416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_41
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 668
+        width: 59
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdce9da999f968e60800000000000000
+      internalID: 7964228473128086747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_42
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 800
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9bd813cf8d93a80800000000000000
+      internalID: -8486513445128259095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_43
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 833
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c658fc6b1256a0870800000000000000
+      internalID: 8649837229793838444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_44
+      rect:
+        serializedVersion: 2
+        x: 1614
+        y: 851
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3866086fd3ac99a60800000000000000
+      internalID: 7681393006934517379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_45
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 805
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a582b134568b9050800000000000000
+      internalID: 5808383840593544616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_46
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 664
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54435118a5f442be0800000000000000
+      internalID: -1502989125503601595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_47
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 672
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4899fdd3859e5eef0800000000000000
+      internalID: -79400853204657788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_48
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 666
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cbf1e23b47aa8230800000000000000
+      internalID: 3641907190100523977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_49
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 668
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 353dd3b21c4d497f0800000000000000
+      internalID: -606626123668925613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_50
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 640
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f208633b6a59760800000000000000
+      internalID: 7464055246080192290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_51
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 611
+        width: 42
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0871bbe9827266a0800000000000000
+      internalID: -6457472979005507570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_52
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 573
+        width: 92
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 748a3a6ba55c45920800000000000000
+      internalID: 2978222247000647751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_53
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 628
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd4e3559a201c7e0800000000000000
+      internalID: -1747112254140166672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_54
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 656
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb74502257eda4d0800000000000000
+      internalID: -3121584626782143543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_55
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 636
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f0b3b01804e9bd0800000000000000
+      internalID: -2621587010099671165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_56
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 645
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407a4ee66330cbaa0800000000000000
+      internalID: -6144032259316603132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_57
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 642
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce2d504c824c6700800000000000000
+      internalID: 534875625892949703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_58
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 607
+        width: 32
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 590e833fb6dd5e4e0800000000000000
+      internalID: -1952911407683411819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_59
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 631
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33b21e0ab3c83800800000000000000
+      internalID: 592438554866660154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_60
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 632
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eedb4d2c1b9959190800000000000000
+      internalID: -7956284177923129874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_61
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 607
+        width: 34
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f698a71d4267d990800000000000000
+      internalID: -7361306982664857864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_62
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 585
+        width: 19
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808c54584c6951d20800000000000000
+      internalID: 3248668477011380232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_63
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 575
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c028d25e4a9010f90800000000000000
+      internalID: -6989294542878047732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_64
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 436
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567d7f617604619f0800000000000000
+      internalID: -498139897266710683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_65
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 558
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d26e81b5f4ae9e0800000000000000
+      internalID: -1591372265643692682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_66
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 510
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2c1a8a006a359380800000000000000
+      internalID: -8965195299043009491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_67
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 559
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea2137138993e3d10800000000000000
+      internalID: 2107185001483408046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_68
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 575
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 453e3c7c198075560800000000000000
+      internalID: 7302314743019332436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_69
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 443
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee6a105207219340800000000000000
+      internalID: 4868715563051544301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_70
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 571
+        width: 14
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b50374f5254634d0800000000000000
+      internalID: -3155258459609168458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_71
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 502
+        width: 44
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c07e03aea8e5e9f30800000000000000
+      internalID: 4584205421437314828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_72
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 561
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7524e374aa738bb20800000000000000
+      internalID: 3150329143824892503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_73
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 429
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3b053b282c84630800000000000000
+      internalID: 3911590142981223413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_74
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 559
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccbd62769772f71c0800000000000000
+      internalID: -4503837699972080692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_75
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 467
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 560e28992d69c62f0800000000000000
+      internalID: -978241187783450523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_76
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 520
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54fab359b674e8090800000000000000
+      internalID: -8030402558164226235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_77
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 431
+        width: 58
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 360f1783e4195fab0800000000000000
+      internalID: -4974910448220376989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_78
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 537
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39040fdff10359190800000000000000
+      internalID: -7956400252717612909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_79
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 520
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cadc5aee465f16f0800000000000000
+      internalID: -711755319161857336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_80
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 431
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48dc2206ac805e20800000000000000
+      internalID: 3337321968510490698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_81
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 557
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c508c9cf97fd4a9a0800000000000000
+      internalID: -6222603070097031076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_82
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 520
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff805d2293514fc70800000000000000
+      internalID: 9003844890162170111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_83
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 414
+        width: 59
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40d84b50e9299150800000000000000
+      internalID: 5879776832089804877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_84
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 557
+        width: 29
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9edf2981c17472d50800000000000000
+      internalID: 6712411955615956457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_85
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 429
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52d363a764176df0800000000000000
+      internalID: -187158424157171106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_86
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 502
+        width: 106
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7e4d9a15a5dc230800000000000000
+      internalID: 3660681378910234606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_87
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 394
+        width: 49
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e18fa03d492ace0800000000000000
+      internalID: -1395389300388389237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_88
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 518
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9be5f454d304bc20800000000000000
+      internalID: 3221203843970100125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_89
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 405
+        width: 38
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d424ab6ea5a64b0800000000000000
+      internalID: -5446440852337308327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_90
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 405
+        width: 115
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdcfc40f6564b8880800000000000000
+      internalID: -8607708923575862052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_91
+      rect:
+        serializedVersion: 2
+        x: 1437
+        y: 518
+        width: 45
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9af68c87e85e02c0800000000000000
+      internalID: -4463532429159236965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_92
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 501
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6ff569a40193410800000000000000
+      internalID: 1457213866967561949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_93
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 557
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b7c9e2e35234640800000000000000
+      internalID: 5062931355094776648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_94
+      rect:
+        serializedVersion: 2
+        x: 1477
+        y: 563
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52cfa8e5a13ec23d0800000000000000
+      internalID: -3229957130336666587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_95
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 582
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69879a488d5a1c030800000000000000
+      internalID: 3513271533682915478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_96
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 502
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4490151425a9e8a90800000000000000
+      internalID: -7309735467101910716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_97
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 396
+        width: 50
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9069101d14ab890800000000000000
+      internalID: -7441563068345742926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_98
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 502
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2e005afe5bbb000800000000000000
+      internalID: 52835861515002531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_99
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 461
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e0ed1be7d4a4640800000000000000
+      internalID: 5064945937476881991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_100
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 504
+        width: 52
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7bbd42f88bd1c070800000000000000
+      internalID: 8125016583980301180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_101
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 469
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5082c351be954fb0800000000000000
+      internalID: -4664147354620624801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_102
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 469
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5778962d940ed3300800000000000000
+      internalID: 233589363360499573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_103
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 583
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc20b94aae3d2c550800000000000000
+      internalID: 6179734643443172045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_104
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 427
+        width: 47
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d04b60fd365b8a0800000000000000
+      internalID: -6290011495011709546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_105
+      rect:
+        serializedVersion: 2
+        x: 1614
+        y: 485
+        width: 58
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0621917b70d784110800000000000000
+      internalID: 1245382769058058848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_106
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 258
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d11ffd0ce1734550800000000000000
+      internalID: 6143879575324529110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_107
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 234
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 166b8855e0e4a0900800000000000000
+      internalID: 651418919579989601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_108
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 196
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48a12b6bec6fe110800000000000000
+      internalID: 1292371376449103947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_109
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 183
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 607331816f19acd90800000000000000
+      internalID: -7076683378307418362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_110
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 234
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abeb1a34ec92c81d0800000000000000
+      internalID: -3347254457168445766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_111
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 225
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aef0512c66d79430800000000000000
+      internalID: 3789733371359329953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_112
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 342
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dba114ea702970640800000000000000
+      internalID: 5046162469177858749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_113
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 234
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 143929387e685ec40800000000000000
+      internalID: 5540983245452251969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_114
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 202
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2255e5cddf66290800000000000000
+      internalID: -7897345773630315845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_115
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 279
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356f2cd3a5097b5f0800000000000000
+      internalID: -740964896421513645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_116
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 347
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42b6ff89ac91e9c80800000000000000
+      internalID: -8314179504138392796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_117
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 342
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c3870f8d9b64b80800000000000000
+      internalID: -8410830912669336521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_118
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 121
+        width: 72
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d04e047804e1410800000000000000
+      internalID: 1449667079713328496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_119
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 66
+        width: 152
+        height: 356
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65812814f2924d460800000000000000
+      internalID: 7265477381794699350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_120
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 161
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fce6121babac1eee0800000000000000
+      internalID: -1233481919738319153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_121
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 244
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df44bd982d0c1050800000000000000
+      internalID: 5772503290477826002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_122
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 137
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce456ba669d5ccac0800000000000000
+      internalID: -3833586282182322964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_123
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 249
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed2275b1b211d5bf0800000000000000
+      internalID: -334091920515587362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_124
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 242
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e530783f5968f720800000000000000
+      internalID: 2880167819393119718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_125
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 127
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37de429416f3babd0800000000000000
+      internalID: -2617929071314277005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_126
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 315
+        width: 41
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddf170b11a3098a20800000000000000
+      internalID: 3064985011880402909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_127
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 169
+        width: 129
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a8f6b6d66887bd0800000000000000
+      internalID: -2632206177686025598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_128
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 120
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ed600da4db2e4b90800000000000000
+      internalID: -7255813757211742743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_129
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 135
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591371df18d58f790800000000000000
+      internalID: -7496138766879870571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_130
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 63
+        width: 61
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ad980741083ff40800000000000000
+      internalID: 5761089173612780182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_131
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 275
+        width: 76
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e4221245bd0e8c0800000000000000
+      internalID: -3971933716961145198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_132
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 239
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5612655aa976c8c0800000000000000
+      internalID: -3979359448251361699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_133
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 0
+        width: 228
+        height: 276
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eecd900218435f0f0800000000000000
+      internalID: -1083902406119793426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_134
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 374
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab328921c4b860a0800000000000000
+      internalID: -6888056888345085009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_135
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 352
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456b58ec7e611c780800000000000000
+      internalID: -8664619023225997740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_136
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 212
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 586e908c0a6676530800000000000000
+      internalID: 3848157247348270725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_137
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 137
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e988b8ff426062b60800000000000000
+      internalID: 7720865367149217950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_138
+      rect:
+        serializedVersion: 2
+        x: 1356
+        y: 131
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111f2628bf1238ae0800000000000000
+      internalID: -1548356482777288431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_139
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 315
+        width: 54
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea4697c9ef19f6b0800000000000000
+      internalID: -5262139600669357337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_140
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 338
+        width: 31
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c584f37ce2ab58b0800000000000000
+      internalID: -5162353411408755259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_141
+      rect:
+        serializedVersion: 2
+        x: 1447
+        y: 226
+        width: 39
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277bf3485625ddf70800000000000000
+      internalID: 9213611008633845618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_142
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 378
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f22b177567b2130800000000000000
+      internalID: 3543055649798762289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_143
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 175
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42b6e18d05b7a91c0800000000000000
+      internalID: -4496145690822546652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_144
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 261
+        width: 55
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2da9aca9409668f0800000000000000
+      internalID: -547591658575123156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_145
+      rect:
+        serializedVersion: 2
+        x: 1471
+        y: 123
+        width: 27
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94b7ab55a0b3af00800000000000000
+      internalID: 1126938556026565786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_146
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 339
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41808eeceeb0cb20800000000000000
+      internalID: 3152729663982305613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_147
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 161
+        width: 118
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5361accc3abd320800000000000000
+      internalID: 2583838911186220473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_148
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 283
+        width: 106
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d99d4399dbe8a30800000000000000
+      internalID: 4219518366607056135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_149
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 119
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e250a0dd1ec05550800000000000000
+      internalID: 6147640118810268393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_150
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 137
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc2a34235af731e90800000000000000
+      internalID: -7056155843669810484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_151
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 373
+        width: 13
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40f00a242d14336a0800000000000000
+      internalID: -6470755868284547324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_152
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 394
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230b09fd3e2235fa0800000000000000
+      internalID: -5813264331901456334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_153
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 370
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a44548c7f50e1360800000000000000
+      internalID: 7142152620831229097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_154
+      rect:
+        serializedVersion: 2
+        x: 1628
+        y: 259
+        width: 31
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd7f9e0b508a35e0800000000000000
+      internalID: -1929088361799123466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_155
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 214
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1286970d6072404d0800000000000000
+      internalID: -3169365327541082079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_156
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 104
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b61931597ef0d220800000000000000
+      internalID: 2508784789452560056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_157
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 102
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada786336baff34b0800000000000000
+      internalID: -5458368562896274726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_158
+      rect:
+        serializedVersion: 2
+        x: 1614
+        y: 85
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc25a8b42b4cc4d20800000000000000
+      internalID: 3264200099987346123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_159
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 66
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9759394bdb3b96c60800000000000000
+      internalID: 7811972656010597753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_160
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 51
+        width: 37
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc4062d77a8bd6400800000000000000
+      internalID: 319114178111866063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_161
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 23
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37951f87824e39240800000000000000
+      internalID: 4797428890558617971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_162
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 0
+        width: 21
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea35381148a76010800000000000000
+      internalID: 1182098424740526830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_163
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 86
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6eeb93e65bd4da60800000000000000
+      internalID: 7698018829315337839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_164
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 87
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a35108b248399410800000000000000
+      internalID: 1484279411401380772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_165
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 64
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015fec60b1f9ffad0800000000000000
+      internalID: -2666237515952884464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_166
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 64
+        width: 38
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26757d999b3690b00800000000000000
+      internalID: 795276458008729442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_167
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 87
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163750475a5c0cd90800000000000000
+      internalID: -7079441299819629727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_168
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 50
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f84bb3c40d51130800000000000000
+      internalID: 3536962108207173488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_169
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 31
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040b6b5356270fff0800000000000000
+      internalID: -4377820608942016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_170
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 58
+        width: 47
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115c26ae805386f90800000000000000
+      internalID: -6960254911692749551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_171
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 0
+        width: 27
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c345ebeb2bd6e180800000000000000
+      internalID: -9086334216485649467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_172
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 0
+        width: 67
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4888f9ff70d47c4e0800000000000000
+      internalID: -1961514415947806588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_173
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 64
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93099975849d89720800000000000000
+      internalID: 2853269268669763641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_174
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 86
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33ab5aa701e66730800000000000000
+      internalID: 3992125542749676347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_175
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 65
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123e18f299967d9d0800000000000000
+      internalID: -2749612940838444255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_176
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 70
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0666b40181bd6ee30800000000000000
+      internalID: 4532550971394057824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_177
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 64
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ee84c52c1382650800000000000000
+      internalID: 6208266797171928689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_178
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 15
+        width: 45
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb65d68aae2a2b580800000000000000
+      internalID: -8812802392078854469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_179
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 48
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff0d438cbbc0f6e0800000000000000
+      internalID: -1805719440058413066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_180
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 0
+        width: 57
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f7c701057406270800000000000000
+      internalID: 8241665727287558047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_181
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 15
+        width: 35
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1bc3fa619ccb46d0800000000000000
+      internalID: -3005083401402987746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_182
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8446be25bf3b89770800000000000000
+      internalID: 8617835778982765640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_183
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 40
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7997ab66949955200800000000000000
+      internalID: 168209101631420823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_184
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 64
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0e4ab490a33ea20800000000000000
+      internalID: 3090377580904505578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_185
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 39
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745bd47ed6d6a1b00800000000000000
+      internalID: 800072202611176775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_186
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 48
+        width: 43
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b2785faf346e350800000000000000
+      internalID: 6045594294931630937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_187
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 0
+        width: 44
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc8cfc227c671be0800000000000000
+      internalID: -1506616312695321399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_188
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 54
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a9a9f923619e0200800000000000000
+      internalID: 148215692841822631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_189
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 50
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa2ba495d8c5f070800000000000000
+      internalID: 8139632721189874422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: V203_war_fg_190
+      rect:
+        serializedVersion: 2
+        x: 1661
+        y: 19
+        width: 11
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d226c7544509af90800000000000000
+      internalID: -6942011559526391084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      V203_war_fg_0: -1579473148955179503
+      V203_war_fg_1: 6051995134734383253
+      V203_war_fg_10: 671340275468450534
+      V203_war_fg_100: 8125016583980301180
+      V203_war_fg_101: -4664147354620624801
+      V203_war_fg_102: 233589363360499573
+      V203_war_fg_103: 6179734643443172045
+      V203_war_fg_104: -6290011495011709546
+      V203_war_fg_105: 1245382769058058848
+      V203_war_fg_106: 6143879575324529110
+      V203_war_fg_107: 651418919579989601
+      V203_war_fg_108: 1292371376449103947
+      V203_war_fg_109: -7076683378307418362
+      V203_war_fg_11: 5407026129928482489
+      V203_war_fg_110: -3347254457168445766
+      V203_war_fg_111: 3789733371359329953
+      V203_war_fg_112: 5046162469177858749
+      V203_war_fg_113: 5540983245452251969
+      V203_war_fg_114: -7897345773630315845
+      V203_war_fg_115: -740964896421513645
+      V203_war_fg_116: -8314179504138392796
+      V203_war_fg_117: -8410830912669336521
+      V203_war_fg_118: 1449667079713328496
+      V203_war_fg_119: 7265477381794699350
+      V203_war_fg_12: 799877333766260050
+      V203_war_fg_120: -1233481919738319153
+      V203_war_fg_121: 5772503290477826002
+      V203_war_fg_122: -3833586282182322964
+      V203_war_fg_123: -334091920515587362
+      V203_war_fg_124: 2880167819393119718
+      V203_war_fg_125: -2617929071314277005
+      V203_war_fg_126: 3064985011880402909
+      V203_war_fg_127: -2632206177686025598
+      V203_war_fg_128: -7255813757211742743
+      V203_war_fg_129: -7496138766879870571
+      V203_war_fg_13: 6113471993961914468
+      V203_war_fg_130: 5761089173612780182
+      V203_war_fg_131: -3971933716961145198
+      V203_war_fg_132: -3979359448251361699
+      V203_war_fg_133: -1083902406119793426
+      V203_war_fg_134: -6888056888345085009
+      V203_war_fg_135: -8664619023225997740
+      V203_war_fg_136: 3848157247348270725
+      V203_war_fg_137: 7720865367149217950
+      V203_war_fg_138: -1548356482777288431
+      V203_war_fg_139: -5262139600669357337
+      V203_war_fg_14: 174818733674556927
+      V203_war_fg_140: -5162353411408755259
+      V203_war_fg_141: 9213611008633845618
+      V203_war_fg_142: 3543055649798762289
+      V203_war_fg_143: -4496145690822546652
+      V203_war_fg_144: -547591658575123156
+      V203_war_fg_145: 1126938556026565786
+      V203_war_fg_146: 3152729663982305613
+      V203_war_fg_147: 2583838911186220473
+      V203_war_fg_148: 4219518366607056135
+      V203_war_fg_149: 6147640118810268393
+      V203_war_fg_15: 2469776546309870634
+      V203_war_fg_150: -7056155843669810484
+      V203_war_fg_151: -6470755868284547324
+      V203_war_fg_152: -5813264331901456334
+      V203_war_fg_153: 7142152620831229097
+      V203_war_fg_154: -1929088361799123466
+      V203_war_fg_155: -3169365327541082079
+      V203_war_fg_156: 2508784789452560056
+      V203_war_fg_157: -5458368562896274726
+      V203_war_fg_158: 3264200099987346123
+      V203_war_fg_159: 7811972656010597753
+      V203_war_fg_16: -2312736506789574063
+      V203_war_fg_160: 319114178111866063
+      V203_war_fg_161: 4797428890558617971
+      V203_war_fg_162: 1182098424740526830
+      V203_war_fg_163: 7698018829315337839
+      V203_war_fg_164: 1484279411401380772
+      V203_war_fg_165: -2666237515952884464
+      V203_war_fg_166: 795276458008729442
+      V203_war_fg_167: -7079441299819629727
+      V203_war_fg_168: 3536962108207173488
+      V203_war_fg_169: -4377820608942016
+      V203_war_fg_17: 6643736491153461149
+      V203_war_fg_170: -6960254911692749551
+      V203_war_fg_171: -9086334216485649467
+      V203_war_fg_172: -1961514415947806588
+      V203_war_fg_173: 2853269268669763641
+      V203_war_fg_174: 3992125542749676347
+      V203_war_fg_175: -2749612940838444255
+      V203_war_fg_176: 4532550971394057824
+      V203_war_fg_177: 6208266797171928689
+      V203_war_fg_178: -8812802392078854469
+      V203_war_fg_179: -1805719440058413066
+      V203_war_fg_18: 6166262699719790426
+      V203_war_fg_180: 8241665727287558047
+      V203_war_fg_181: -3005083401402987746
+      V203_war_fg_182: 8617835778982765640
+      V203_war_fg_183: 168209101631420823
+      V203_war_fg_184: 3090377580904505578
+      V203_war_fg_185: 800072202611176775
+      V203_war_fg_186: 6045594294931630937
+      V203_war_fg_187: -1506616312695321399
+      V203_war_fg_188: 148215692841822631
+      V203_war_fg_189: 8139632721189874422
+      V203_war_fg_19: -6972153822651872729
+      V203_war_fg_190: -6942011559526391084
+      V203_war_fg_2: 7456421669926198036
+      V203_war_fg_20: 5834932111819738666
+      V203_war_fg_21: 8422556567687141945
+      V203_war_fg_22: 74972568377895598
+      V203_war_fg_23: -21836274906986585
+      V203_war_fg_24: -5644434191577248095
+      V203_war_fg_25: 1828724906790225554
+      V203_war_fg_26: 4217378144170097725
+      V203_war_fg_27: -6557007267344304273
+      V203_war_fg_28: -1338243363718538347
+      V203_war_fg_29: 8241390689651700121
+      V203_war_fg_3: 4609507284645237174
+      V203_war_fg_30: -3412861822675008103
+      V203_war_fg_31: 2723931380587198199
+      V203_war_fg_32: -4625435633619495582
+      V203_war_fg_33: -9185667307991862691
+      V203_war_fg_34: -5228539473738467580
+      V203_war_fg_35: -4153010403776687760
+      V203_war_fg_36: 561234386406215455
+      V203_war_fg_37: 7900035309458602991
+      V203_war_fg_38: -7001372863891713643
+      V203_war_fg_39: -2418944716911683221
+      V203_war_fg_4: 8530676415206000012
+      V203_war_fg_40: -8954076255971736416
+      V203_war_fg_41: 7964228473128086747
+      V203_war_fg_42: -8486513445128259095
+      V203_war_fg_43: 8649837229793838444
+      V203_war_fg_44: 7681393006934517379
+      V203_war_fg_45: 5808383840593544616
+      V203_war_fg_46: -1502989125503601595
+      V203_war_fg_47: -79400853204657788
+      V203_war_fg_48: 3641907190100523977
+      V203_war_fg_49: -606626123668925613
+      V203_war_fg_5: 6917967199411679644
+      V203_war_fg_50: 7464055246080192290
+      V203_war_fg_51: -6457472979005507570
+      V203_war_fg_52: 2978222247000647751
+      V203_war_fg_53: -1747112254140166672
+      V203_war_fg_54: -3121584626782143543
+      V203_war_fg_55: -2621587010099671165
+      V203_war_fg_56: -6144032259316603132
+      V203_war_fg_57: 534875625892949703
+      V203_war_fg_58: -1952911407683411819
+      V203_war_fg_59: 592438554866660154
+      V203_war_fg_6: 710088429455793885
+      V203_war_fg_60: -7956284177923129874
+      V203_war_fg_61: -7361306982664857864
+      V203_war_fg_62: 3248668477011380232
+      V203_war_fg_63: -6989294542878047732
+      V203_war_fg_64: -498139897266710683
+      V203_war_fg_65: -1591372265643692682
+      V203_war_fg_66: -8965195299043009491
+      V203_war_fg_67: 2107185001483408046
+      V203_war_fg_68: 7302314743019332436
+      V203_war_fg_69: 4868715563051544301
+      V203_war_fg_7: -4112239400538499790
+      V203_war_fg_70: -3155258459609168458
+      V203_war_fg_71: 4584205421437314828
+      V203_war_fg_72: 3150329143824892503
+      V203_war_fg_73: 3911590142981223413
+      V203_war_fg_74: -4503837699972080692
+      V203_war_fg_75: -978241187783450523
+      V203_war_fg_76: -8030402558164226235
+      V203_war_fg_77: -4974910448220376989
+      V203_war_fg_78: -7956400252717612909
+      V203_war_fg_79: -711755319161857336
+      V203_war_fg_8: -1844984322533879480
+      V203_war_fg_80: 3337321968510490698
+      V203_war_fg_81: -6222603070097031076
+      V203_war_fg_82: 9003844890162170111
+      V203_war_fg_83: 5879776832089804877
+      V203_war_fg_84: 6712411955615956457
+      V203_war_fg_85: -187158424157171106
+      V203_war_fg_86: 3660681378910234606
+      V203_war_fg_87: -1395389300388389237
+      V203_war_fg_88: 3221203843970100125
+      V203_war_fg_89: -5446440852337308327
+      V203_war_fg_9: -343600009099453156
+      V203_war_fg_90: -8607708923575862052
+      V203_war_fg_91: -4463532429159236965
+      V203_war_fg_92: 1457213866967561949
+      V203_war_fg_93: 5062931355094776648
+      V203_war_fg_94: -3229957130336666587
+      V203_war_fg_95: 3513271533682915478
+      V203_war_fg_96: -7309735467101910716
+      V203_war_fg_97: -7441563068345742926
+      V203_war_fg_98: 52835861515002531
+      V203_war_fg_99: 5064945937476881991
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
