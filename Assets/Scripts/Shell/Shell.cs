@@ -92,6 +92,25 @@ public class Shell : MonoBehaviour
 
     void Awake() => rb = GetComponent<Rigidbody2D>();
 
+    void Start()
+    {
+        if (!SHELLStage02Feedback.AppliesTo(this)) return;
+
+        // Spawn setup has now assigned the final position and scale. Seed existing
+        // poison overlaps silently so only a later outside-to-inside entry plays.
+        Physics2D.SyncTransforms();
+        var filter = new ContactFilter2D { useTriggers = true };
+        var overlaps = new List<Collider2D>();
+        foreach (Collider2D body in GetComponentsInChildren<Collider2D>())
+        {
+            if (!body.enabled || body.attachedRigidbody != rb) continue;
+            body.Overlap(filter, overlaps);
+            foreach (Collider2D other in overlaps)
+                if (other.GetComponent<PoisonTrigger>() != null)
+                    poisonContacts.Add(other);
+        }
+    }
+
     // ����: ���� ��ġ�� ����
     public void OnSpikeDeath(Transform spikeAnchor = null, Transform shellSeat = null)
     {

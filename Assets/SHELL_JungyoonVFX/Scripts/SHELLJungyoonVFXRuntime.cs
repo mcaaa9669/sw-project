@@ -140,10 +140,10 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
         returnEffectPending = false;
         // Stage01 plays its own burst directly from Revive, including non-soul deaths.
         if (player == null || player.gameObject.scene.name != "Stage01")
-            PlaySoulShift();
+            PlaySoulShift(returning: true);
     }
 
-    private void PlaySoulShift()
+    private void PlaySoulShift(bool returning = false)
     {
         if (player == null)
             player = FindFirstObjectByType<PlayerController>();
@@ -152,6 +152,9 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
         {
             if (player.gameObject.scene.name == "Stage01")
                 PlayBurst(RespawnPath, ref respawnPrefab, player.transform.position);
+            else if (returning && player.gameObject.scene.name == "Stage02")
+                PlayBurst(SoulPrefabPath, ref soulPrefab, player.transform.position,
+                    new Color(0.28f, 0.90f, 1f, 0.90f));
             else
                 Spawn(SoulPrefabPath, ref soulPrefab, ref soulPrefabChecked, player.transform.position);
         }
@@ -191,11 +194,27 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
             Spawn(CorpsePrefabPath, ref corpsePrefab, ref corpsePrefabChecked, position);
     }
 
-    public static void PlayLanding(Vector3 position, bool onGrass = false, bool walking = false)
+    public static void PlayLanding(Vector3 position, bool onGrass = false, bool walking = false, bool onStone = false)
     {
         GameObject burst = PlayBurst(LandingPath, ref landingPrefab, position);
-        if (burst == null || !onGrass)
+        if (burst == null) return;
+
+        if (onStone)
+        {
+            // Stone kicks up dust rather than the shared prefab's green grass blades.
+            if (burst.TryGetComponent(out SHELLLandingGrass grass))
+                grass.HideBlades();
+            if (walking)
+                burst.transform.localScale *= 0.48f;
+            foreach (SpriteRenderer renderer in burst.GetComponentsInChildren<SpriteRenderer>())
+            {
+                Color color = renderer.color;
+                // Counter the warm beige source pixels with a cool neutral tint.
+                renderer.color = new Color(0.68f, 0.78f, 0.95f, color.a * (walking ? 0.55f : 0.78f));
+            }
             return;
+        }
+        if (!onGrass) return;
 
         if (walking)
             burst.transform.localScale *= 0.58f;

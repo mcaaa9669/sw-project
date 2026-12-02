@@ -191,6 +191,7 @@ public class PlayerController : MonoBehaviour, IKillable
         bool grounded = IsGrounded(out bool onBelt, out float beltSpeed, out Shell groundedShell, out bool onTerrain);
         float horizontalTravelSpeed = Mathf.Abs(rb.linearVelocity.x - groundVelocity.x);
         bool onGrass = gameObject.scene.name == "Stage01" && onTerrain;
+        bool onStone = gameObject.scene.name == "Stage02" && onTerrain;
         if (!grounded && rb.linearVelocity.y * g < -0.1f)
             wasFalling = true;
 
@@ -200,7 +201,7 @@ public class PlayerController : MonoBehaviour, IKillable
                 (poisonSwim == null || !poisonSwim.IsSwimming))
             {
                 Vector2 feet = FootPoint();
-                SHELLJungyoonVFXRuntime.PlayLanding(new Vector3(feet.x, feet.y, transform.position.z), onGrass);
+                SHELLJungyoonVFXRuntime.PlayLanding(new Vector3(feet.x, feet.y, transform.position.z), onGrass, onStone: onStone);
             }
 
             wasFalling = false;
@@ -316,6 +317,7 @@ public class PlayerController : MonoBehaviour, IKillable
             rideGraceTimer = 0f;
 
             velocity.y = jumpForce * g;
+            SHELLSoundAuto.PlayJump();
             jumpBufferTimer = 0f;
             coyoteTimer = 0f;   // 한 번 쓰면 바로 소모
 
@@ -376,7 +378,7 @@ public class PlayerController : MonoBehaviour, IKillable
         animator.SetFloat(SwimCycleHash, swimCycle);
         animator.SetInteger(SwimPoseHash, swimPose);
 
-        if (onGrass && grounded && groundedShell == null && !onBelt && !inPoison &&
+        if ((onGrass || onStone) && grounded && groundedShell == null && !onBelt && !inPoison &&
             !jumping && !playingInteraction && !wallBlocked && inputX != 0f && horizontalTravelSpeed > 0.2f)
         {
             const float stepSpacing = 0.9f;
@@ -385,7 +387,7 @@ public class PlayerController : MonoBehaviour, IKillable
             {
                 Vector2 feet = FootPoint();
                 SHELLJungyoonVFXRuntime.PlayLanding(new Vector3(feet.x, feet.y, transform.position.z),
-                    onGrass: true, walking: true);
+                    onGrass: onGrass, walking: true, onStone: onStone);
                 grassStepDistance %= stepSpacing;
             }
         }
@@ -935,7 +937,10 @@ public class PlayerController : MonoBehaviour, IKillable
     void HandleReturn()
     {
         if (!isDead || (soulWorldController != null && soulWorldController.IsGameOverPending)) return;
+        bool returningFromSoul = isSoul;
         Revive(GetRespawnPosition());
+        if (returningFromSoul || gameObject.scene.name == "Stage02")
+            SHELLSoundAuto.PlayRespawn(gameObject.scene);
     }
 
     IEnumerator RespawnAfterDelay()
