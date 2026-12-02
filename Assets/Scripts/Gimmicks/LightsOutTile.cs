@@ -1,18 +1,19 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
-// ¶óÀÌÃ÷ ¾Æ¿ô Ä­(·¥ÇÁ) ÇÏ³ª. ºÒÀ» ÄÑ°í ²ô´Â °Ç LightsOutBoard°¡ ÇÔ (ÀÚ±â + ¾ç¿·/»óÇÏ)
-// - Press By Stepping ÄÔ: ÀÌ Ä­À» ¹âÀ¸¸é ´­¸² (Æ®¸®°Å Äİ¶óÀÌ´õ ÇÊ¿ä)
-// - Press By Stepping ²û: ·¥ÇÁ Ç¥½Ã¸¸. µû·Î µĞ ¹öÆ°(PressureButton)ÀÌ LightsOutBoard.Press(¹øÈ£)¸¦ È£Ãâ
+// ë¼ì´ì¸  ì•„ì›ƒ ì¹¸(ë¨í”„) í•˜ë‚˜. ë¶ˆì„ ì¼œê³  ë„ëŠ” ê±´ LightsOutBoardê°€ í•¨ (ìê¸° + ì–‘ì˜†/ìƒí•˜)
+// - Press By Stepping ì¼¬: ì´ ì¹¸ì„ ë°Ÿìœ¼ë©´ ëˆŒë¦¼ (íŠ¸ë¦¬ê±° ì½œë¼ì´ë” í•„ìš”)
+// - Press By Stepping ë”: ë¨í”„ í‘œì‹œë§Œ. ë”°ë¡œ ë‘” ë²„íŠ¼(PressureButton)ì´ LightsOutBoard.Press(ë²ˆí˜¸)ë¥¼ í˜¸ì¶œ
 public class LightsOutTile : MonoBehaviour
 {
     [SerializeField] bool pressByStepping = true;
-    [SerializeField] SpriteRenderer lamp;     // ºÒ Ç¥½Ã¿ë (ºñ¿ì¸é ÀÚ±â SpriteRenderer)
+    [SerializeField] SpriteRenderer lamp;     // ë¶ˆ í‘œì‹œìš© (ë¹„ìš°ë©´ ìê¸° SpriteRenderer)
     [SerializeField] Sprite onSprite;
     [SerializeField] Sprite offSprite;
-    [SerializeField] Color onColor = Color.yellow;   // ½ºÇÁ¶óÀÌÆ®°¡ ¾øÀ» ¶§ »öÀ¸·Î Ç¥½Ã
+    [SerializeField] Animator onAnimation;    // ì¼œì¡Œì„ ë•Œ ì¬ìƒí•  ì• ë‹ˆë©”ì´ì…˜ (ë¹„ìš°ë©´ ìê¸° Animator ìë™ ì‚¬ìš©, ì—†ìœ¼ë©´ onSprite)
+    [SerializeField] Color onColor = Color.yellow;   // ìŠ¤í”„ë¼ì´íŠ¸ê°€ ì—†ì„ ë•Œ ìƒ‰ìœ¼ë¡œ í‘œì‹œ
     [SerializeField] Color offColor = Color.gray;
-    [SerializeField] bool shellCanPress = true;      // shellÀÌ ¶³¾îÁ®µµ ´­¸®°Ô ÇÒÁö
+    [SerializeField] bool shellCanPress = true;      // shellì´ ë–¨ì–´ì ¸ë„ ëˆŒë¦¬ê²Œ í• ì§€
 
     public LightsOutBoard Board { get; set; }
     public int Index { get; set; }
@@ -28,23 +29,44 @@ public class LightsOutTile : MonoBehaviour
     void Awake()
     {
         if (lamp == null) lamp = GetComponent<SpriteRenderer>();
+        if (onAnimation == null) onAnimation = GetComponent<Animator>();
     }
 
     public void SetOn(bool on)
     {
         IsOn = on;
+
+        // ì¼œì§ = ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ, êº¼ì§ = ì• ë‹ˆë©”ì´ì…˜ ë©ˆì¶”ê³  offSprite í‘œì‹œ
+        if (onAnimation != null)
+        {
+            onAnimation.enabled = on;
+            if (on && lamp != null) return;   // ì¼œì§„ ëª¨ìŠµì€ ì• ë‹ˆë©”ì´ì…˜ì´ ê·¸ë¦¼
+        }
+
         if (lamp == null) return;
 
         Sprite s = on ? onSprite : offSprite;
-        if (s != null) lamp.sprite = s;
-        else lamp.color = on ? onColor : offColor;
+        if (s != null)
+        {
+            lamp.sprite = s;
+            lamp.color = Color.white;   // ì´ë¯¸ì§€ë¥¼ ì“¸ ë•ŒëŠ” ì›ë˜ ìƒ‰ ê·¸ëŒ€ë¡œ
+        }
+        else if (onAnimation != null)
+        {
+            // ì• ë‹ˆë©”ì´ì…˜ì€ ìˆëŠ”ë° êº¼ì§„ ì´ë¯¸ì§€ê°€ ì—†ìœ¼ë©´ ë§ˆì§€ë§‰ ë¶ˆê½ƒ í”„ë ˆì„ì´ ê·¸ëŒ€ë¡œ ë‚¨ìŒ
+            Debug.LogWarning($"[LightsOutTile] {name}: Off Spriteê°€ ë¹„ì–´ ìˆì–´ì„œ êº¼ì§„ ì´ë¯¸ì§€ë¡œ ë°”ê¿€ ìˆ˜ ì—†ìŒ", this);
+        }
+        else
+        {
+            lamp.color = on ? onColor : offColor;
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!pressByStepping || !CanPress(other) || !pressing.Add(other)) return;
 
-        // Ã³À½ ¿Ã¶ó¼± ¼ø°£¿¡¸¸ 1¹ø ´©¸§ (°è¼Ó ¼­ ÀÖ¾îµµ ´Ù½Ã ¾È ´­¸²)
+        // ì²˜ìŒ ì˜¬ë¼ì„  ìˆœê°„ì—ë§Œ 1ë²ˆ ëˆ„ë¦„ (ê³„ì† ì„œ ìˆì–´ë„ ë‹¤ì‹œ ì•ˆ ëˆŒë¦¼)
         if (pressing.Count == 1)
             Board?.Press(Index);
     }
@@ -57,7 +79,7 @@ public class LightsOutTile : MonoBehaviour
     bool CanPress(Collider2D other)
     {
         PlayerController player = other.GetComponentInParent<PlayerController>();
-        if (player != null) return !player.IsSoul;   // ¿µÈ¥Àº Çö½Ç Ä­À» ¸ø ´©¸§ (¿øÇÏ¸é Áö¿ì±â)
+        if (player != null) return !player.IsSoul;   // ì˜í˜¼ì€ í˜„ì‹¤ ì¹¸ì„ ëª» ëˆ„ë¦„ (ì›í•˜ë©´ ì§€ìš°ê¸°)
         return shellCanPress && other.GetComponentInParent<Shell>() != null;
     }
 }
