@@ -2155,6 +2155,8 @@ MonoBehaviour:
   isActive: 1
   deathType: 6
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}
 --- !u!114 &143670483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2169,6 +2171,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SawRotate
   rotationSpeed: 120
   clockwise: 0
+  useAngleLimit: 0
+  minAngle: -90
+  maxAngle: 90
 --- !u!4 &143670488 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3940812087299591342, guid: d32dfa8ba84f849c19d61b841c4dc400, type: 3}
@@ -2374,6 +2379,72 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!21 &249650815
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cainos/Interactive Pixel Water/Pixel Water
+  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientWaveMul: 1
+    - _BlurAmountDeep: 14
+    - _BlurAmountShallow: 8
+    - _DistortionScale: 0.6
+    - _DistortionSpeed: 1
+    - _DistortionStrength: 0.5
+    - _LightShaftDepth: 2
+    - _LightShaftPower: 2
+    - _LightShaftScale: 1.4
+    - _LightShaftSpeed: 0.7
+    - _LightShaftTilt: -0.2
+    - _StencilReference: 123
+    - _SurfaceDistortionMul: 5
+    - _SurfaceThicknessLower: 1
+    - _SurfaceThicknessUpper: 1
+    m_Colors:
+    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
+    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
+    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
+    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
+    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
+    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
+    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
+    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
+    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
+    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!21 &256964049
 Material:
   serializedVersion: 8
@@ -6963,72 +7034,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
   m_PrefabInstance: {fileID: 707059365}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &707527292
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Cainos/Interactive Pixel Water/Pixel Water
-  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AmbientWaveMul: 1
-    - _BlurAmountDeep: 14
-    - _BlurAmountShallow: 8
-    - _DistortionScale: 0.6
-    - _DistortionSpeed: 1
-    - _DistortionStrength: 0.5
-    - _LightShaftDepth: 2
-    - _LightShaftPower: 2
-    - _LightShaftScale: 1.4
-    - _LightShaftSpeed: 0.7
-    - _LightShaftTilt: -0.2
-    - _StencilReference: 123
-    - _SurfaceDistortionMul: 5
-    - _SurfaceThicknessLower: 1
-    - _SurfaceThicknessUpper: 1
-    m_Colors:
-    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
-    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
-    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
-    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
-    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
-    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
-    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
-    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
-    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
-    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1 &740356382
 GameObject:
   m_ObjectHideFlags: 0
@@ -11744,6 +11749,8 @@ MonoBehaviour:
   isActive: 1
   deathType: 1
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}
 --- !u!212 &911238662
 SpriteRenderer:
   serializedVersion: 2
@@ -14883,6 +14890,8 @@ MonoBehaviour:
   isActive: 1
   deathType: 1
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}
 --- !u!212 &1059045059
 SpriteRenderer:
   serializedVersion: 2
@@ -16017,6 +16026,8 @@ MonoBehaviour:
   isActive: 1
   deathType: 1
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}
 --- !u!212 &1151142990
 SpriteRenderer:
   serializedVersion: 2
@@ -16189,6 +16200,8 @@ MonoBehaviour:
   onFinished:
     m_PersistentCalls:
       m_Calls: []
+  dialogueMusic: {fileID: 0}
+  dialogueMusicVolume: 0.2
 --- !u!1001 &1245730730
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18671,6 +18684,8 @@ MonoBehaviour:
   isActive: 1
   deathType: 1
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}
 --- !u!212 &1670480898
 SpriteRenderer:
   serializedVersion: 2
@@ -26175,72 +26190,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2978240327234724169, guid: 9e03460e1d23ba94b86affa68196015a, type: 3}
   m_PrefabInstance: {fileID: 1798886446}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &1803591934
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Cainos/Interactive Pixel Water/Pixel Water
-  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AmbientWaveMul: 1
-    - _BlurAmountDeep: 14
-    - _BlurAmountShallow: 8
-    - _DistortionScale: 0.6
-    - _DistortionSpeed: 1
-    - _DistortionStrength: 0.5
-    - _LightShaftDepth: 2
-    - _LightShaftPower: 2
-    - _LightShaftScale: 1.4
-    - _LightShaftSpeed: 0.7
-    - _LightShaftTilt: -0.2
-    - _StencilReference: 123
-    - _SurfaceDistortionMul: 5
-    - _SurfaceThicknessLower: 1
-    - _SurfaceThicknessUpper: 1
-    m_Colors:
-    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
-    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
-    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
-    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
-    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
-    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
-    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
-    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
-    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
-    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1001 &1803761839
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27896,6 +27845,72 @@ Transform:
   - {fileID: 1670480895}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!21 &1860878152
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cainos/Interactive Pixel Water/Pixel Water
+  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientWaveMul: 1
+    - _BlurAmountDeep: 14
+    - _BlurAmountShallow: 8
+    - _DistortionScale: 0.6
+    - _DistortionSpeed: 1
+    - _DistortionStrength: 0.5
+    - _LightShaftDepth: 2
+    - _LightShaftPower: 2
+    - _LightShaftScale: 1.4
+    - _LightShaftSpeed: 0.7
+    - _LightShaftTilt: -0.2
+    - _StencilReference: 123
+    - _SurfaceDistortionMul: 5
+    - _SurfaceThicknessLower: 1
+    - _SurfaceThicknessUpper: 1
+    m_Colors:
+    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
+    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
+    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
+    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
+    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
+    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
+    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
+    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
+    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
+    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1 &1871963723
 GameObject:
   m_ObjectHideFlags: 0
@@ -43173,6 +43188,8 @@ MonoBehaviour:
   isActive: 1
   deathType: 1
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}
 --- !u!212 &1984535850
 SpriteRenderer:
   serializedVersion: 2
@@ -44592,164 +44609,245 @@ MonoBehaviour:
   views:
   - name: Intro
     hudLabel: 1-1
+    hideStageBadge: 0
     hideDeathCount: 1
+    deathLimit: 0
     cameraMode: 1
     cameraCenter: {x: 0, y: 0}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 0
     followHeight: 0
     followOrthographicSize: 5
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 0
+    spiritBackground: {fileID: 0}
     maximizeSoulVignette: 0
     enableSoulWorld: 0
     soulWorldTimeOverride: 0
     startWhenPastCheckpoint: {fileID: 0}
     saveEntry: {fileID: 0}
     leftExitBarrier: {fileID: 0}
+    tightenLeftExitBarrierAfterEntry: 0
+    disableOnEntry: {fileID: 0}
     orthographicSize: 5
     backgroundMode: 1
     backgroundCenter: {x: 0, y: 0}
     transitionDuration: 0
   - name: 1-1
     hudLabel: 
+    hideStageBadge: 0
     hideDeathCount: 1
+    deathLimit: 0
     cameraMode: 0
     cameraCenter: {x: 0, y: 1}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 0
     followHeight: 0
     followOrthographicSize: 5
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 0
+    spiritBackground: {fileID: 0}
     maximizeSoulVignette: 0
     enableSoulWorld: 0
     soulWorldTimeOverride: 0
     startWhenPastCheckpoint: {fileID: 0}
     saveEntry: {fileID: 3141592424}
     leftExitBarrier: {fileID: 0}
+    tightenLeftExitBarrierAfterEntry: 0
+    disableOnEntry: {fileID: 0}
     orthographicSize: 5
     backgroundMode: 2
     backgroundCenter: {x: 0, y: 0}
     transitionDuration: 0.65
   - name: 1-2
     hudLabel: 
+    hideStageBadge: 0
     hideDeathCount: 0
+    deathLimit: 0
     cameraMode: 0
     cameraCenter: {x: 15.64, y: 0.32}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 0
     followHeight: 0
     followOrthographicSize: 5
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 0
+    spiritBackground: {fileID: 0}
     maximizeSoulVignette: 0
     enableSoulWorld: 0
     soulWorldTimeOverride: 0
     startWhenPastCheckpoint: {fileID: 0}
     saveEntry: {fileID: 3141592491}
     leftExitBarrier: {fileID: 0}
+    tightenLeftExitBarrierAfterEntry: 0
+    disableOnEntry: {fileID: 0}
     orthographicSize: 5
     backgroundMode: 2
     backgroundCenter: {x: 0, y: 0}
     transitionDuration: 0.65
   - name: 1-3
     hudLabel: 
+    hideStageBadge: 0
     hideDeathCount: 0
+    deathLimit: 0
     cameraMode: 0
     cameraCenter: {x: 31.32, y: 2.78}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 0
     followHeight: 0
     followOrthographicSize: 5
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 0
+    spiritBackground: {fileID: 0}
     maximizeSoulVignette: 0
     enableSoulWorld: 0
     soulWorldTimeOverride: 0
     startWhenPastCheckpoint: {fileID: 0}
     saveEntry: {fileID: 3141592492}
     leftExitBarrier: {fileID: 3141592453}
+    tightenLeftExitBarrierAfterEntry: 0
+    disableOnEntry: {fileID: 0}
     orthographicSize: 5
     backgroundMode: 2
     backgroundCenter: {x: 0, y: 0}
     transitionDuration: 0.65
   - name: 1-4
     hudLabel: 
+    hideStageBadge: 0
     hideDeathCount: 0
+    deathLimit: 0
     cameraMode: 0
     cameraCenter: {x: 50.06, y: 5.83}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 0
     followHeight: 0
     followOrthographicSize: 5
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 0
+    spiritBackground: {fileID: 0}
     maximizeSoulVignette: 0
     enableSoulWorld: 0
     soulWorldTimeOverride: 0
     startWhenPastCheckpoint: {fileID: 0}
     saveEntry: {fileID: 3141592493}
     leftExitBarrier: {fileID: 3141592456}
+    tightenLeftExitBarrierAfterEntry: 0
+    disableOnEntry: {fileID: 0}
     orthographicSize: 6.5
     backgroundMode: 2
     backgroundCenter: {x: 0, y: 0}
     transitionDuration: 0.65
   - name: 1-5
     hudLabel: 
+    hideStageBadge: 0
     hideDeathCount: 0
+    deathLimit: 0
     cameraMode: 0
     cameraCenter: {x: 68.55, y: 1.54}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 0
     followHeight: 0
     followOrthographicSize: 5
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 0
+    spiritBackground: {fileID: 0}
     maximizeSoulVignette: 0
     enableSoulWorld: 0
     soulWorldTimeOverride: 0
     startWhenPastCheckpoint: {fileID: 0}
     saveEntry: {fileID: 3141592494}
     leftExitBarrier: {fileID: 3141592461}
+    tightenLeftExitBarrierAfterEntry: 0
+    disableOnEntry: {fileID: 0}
     orthographicSize: 7.3
     backgroundMode: 2
     backgroundCenter: {x: 0, y: 0}
     transitionDuration: 0.65
   - name: 1-6
     hudLabel: 
+    hideStageBadge: 0
     hideDeathCount: 0
+    deathLimit: 0
     cameraMode: 0
     cameraCenter: {x: 92.25, y: -2.9}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 1
     followAtOrAboveHeight: 0
     followHeight: -5
     followOrthographicSize: 5
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 1
+    spiritBackground: {fileID: 0}
     maximizeSoulVignette: 0
     enableSoulWorld: 1
     soulWorldTimeOverride: 0
     startWhenPastCheckpoint: {fileID: 3141592471}
     saveEntry: {fileID: 3141592471}
     leftExitBarrier: {fileID: 3141592470}
+    tightenLeftExitBarrierAfterEntry: 0
+    disableOnEntry: {fileID: 0}
     orthographicSize: 6.8
     backgroundMode: 2
     backgroundCenter: {x: 0, y: 0}
     transitionDuration: 0.65
   - name: 1-7
     hudLabel: 
+    hideStageBadge: 0
     hideDeathCount: 0
+    deathLimit: 0
     cameraMode: 0
     cameraCenter: {x: 113.1, y: 3.22}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 1
     followHeight: 0
     followOrthographicSize: 5
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 1
+    spiritBackground: {fileID: 0}
     maximizeSoulVignette: 1
     enableSoulWorld: 1
     soulWorldTimeOverride: 13
     startWhenPastCheckpoint: {fileID: 3141592475}
     saveEntry: {fileID: 3141592475}
     leftExitBarrier: {fileID: 3141592478}
+    tightenLeftExitBarrierAfterEntry: 0
+    disableOnEntry: {fileID: 0}
     orthographicSize: 6
     backgroundMode: 2
     backgroundCenter: {x: 0, y: 0}
     transitionDuration: 0.65
+  openingDialogue: {fileID: 0}
 --- !u!1 &3141592421
 GameObject:
   m_ObjectHideFlags: 0
@@ -44842,9 +44940,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnPoint
   order: 0
+  respawnLocation: {fileID: 0}
   marker: {fileID: 0}
   inactiveColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   activeColor: {r: 1, g: 1, b: 0, a: 1}
+  inactiveSprite: {fileID: 0}
+  activeSprite: {fileID: 0}
 --- !u!1 &3141592425
 GameObject:
   m_ObjectHideFlags: 0
@@ -45442,6 +45543,8 @@ MonoBehaviour:
   isActive: 1
   deathType: 1
   stickShellToSaw: 0
+  stickShellToSpike: 0
+  shellSeat: {fileID: 0}
 --- !u!1 &3141592466 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5651634332098184397, guid: 5a1d60388ee68c245abf4e117ff470f6, type: 3}
@@ -45823,6 +45926,8 @@ MonoBehaviour:
   onFinished:
     m_PersistentCalls:
       m_Calls: []
+  dialogueMusic: {fileID: 0}
+  dialogueMusicVolume: 0.2
 --- !u!1001 &3330275270602952312
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,6 +1,6 @@
 // SHELL sound effects: additive runtime integration.
 // Does not modify shared scenes, prefabs, or existing gameplay scripts.
-// Unity 6.3 LTS (6000.3). Reads existing buttons, player and wall state.
+// Unity 6.3 LTS (6000.3). Wires device events and plays gameplay cues.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,17 +12,11 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     private readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
     private AudioSource audioSource;
     private AudioSource stageMusic;
-
-    private PlayerController player;
-    private Rigidbody2D playerBody;
-    private Animator playerAnimator;
-    private PoisonSwim playerPoison;
+    private float stageMusicGain;
 
     private readonly HashSet<int> boundWeightButtons = new HashSet<int>();
     private readonly HashSet<int> boundPressureButtons = new HashSet<int>();
 
-    private bool playerInitialized;
-    private bool previousGrounded;
     private int lastWallSoundFrame = -1;
     private float nextScanAt;
 
@@ -56,7 +50,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         audioSource.volume = 0.65f;
 
         string[] clipNames = {
-            "02_jump", "03_death",
+            "02_jump", "03_death", "stage02_poison_enter", "respawn_jump_soft", "stage02_respawn_restore",
             "04_soul_transition", "06_stage_fail",
             "07_button_toggle", "08_button_pressure", "09_wall_vanish",
             MenuConfirmClip, "dialogue_pop_round",
@@ -83,29 +77,53 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         ScanScene(true);
     }
 
+    internal static bool UsesStage01Audio(Scene scene) =>
+        scene.name is "Stage01" or "Stage01_tmp_sh";
+
     private void UpdateStageMusic(Scene scene)
     {
-        if (scene.name != "Stage01")
+        var (clipName, gain) = scene.name switch
+        {
+            "Stage02" => ("stage02_bright_cavern", 0.21f),
+            _ when UsesStage01Audio(scene) => ("stage01_forest_light_step", 0.29f),
+            _ => (null, 0f)
+        };
+
+        if (clipName == null)
         {
             if (stageMusic != null)
                 stageMusic.Stop();
             return;
         }
 
-        if (stageMusic == null)
+        if (stageMusic == null || stageMusic.clip == null || stageMusic.clip.name != clipName)
         {
-            AudioClip clip = Resources.Load<AudioClip>("SHELL_SFX/stage01_forest_light_step");
+            AudioClip clip = Resources.Load<AudioClip>("SHELL_SFX/" + clipName);
             if (clip == null)
+            {
+                if (stageMusic != null)
+                    stageMusic.Stop();
+                Debug.LogWarning("[SHELL Music] Missing audio resource: " + clipName);
                 return;
+            }
 
-            stageMusic = gameObject.AddComponent<AudioSource>();
+            if (stageMusic == null)
+            {
+                stageMusic = gameObject.AddComponent<AudioSource>();
+                stageMusic.playOnAwake = false;
+                stageMusic.spatialBlend = 0f;
+                stageMusic.loop = true;
+            }
+            else
+            {
+                stageMusic.Stop();
+            }
+
             stageMusic.clip = clip;
-            stageMusic.playOnAwake = false;
-            stageMusic.spatialBlend = 0f;
-            stageMusic.loop = true;
-            stageMusic.volume = 0.29f;
         }
 
+        stageMusicGain = gain;
+        stageMusic.volume = stageMusicGain * ShellAudioSettings.Music;
         if (!stageMusic.isPlaying)
             stageMusic.Play();
     }
@@ -116,8 +134,6 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             UpdateStageMusic(scene);
         boundWeightButtons.Clear();
         boundPressureButtons.Clear();
-        player = null;
-        playerInitialized = false;
         nextScanAt = 0f;
         ScanScene(true);
     }
@@ -126,19 +142,6 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     {
         if (!force && Time.unscaledTime < nextScanAt) return;
         nextScanAt = Time.unscaledTime + 0.80f;
-
-        if (player == null)
-        {
-            PlayerController found = FindFirstObjectByType<PlayerController>();
-            if (found != null)
-            {
-                player = found;
-                playerBody = player.GetComponent<Rigidbody2D>();
-                playerAnimator = player.GetComponentInChildren<Animator>();
-                playerPoison = player.GetComponent<PoisonSwim>();
-                playerInitialized = false;
-            }
-        }
 
         foreach (WeightButton button in FindObjectsByType<WeightButton>(FindObjectsSortMode.None))
         {
@@ -162,38 +165,21 @@ public sealed class SHELLSoundAuto : MonoBehaviour
 
     private void Update()
     {
+        if (stageMusic != null)
+            stageMusic.volume = stageMusicGain * ShellAudioSettings.Music;
         ScanScene(false);
-        if (Time.timeScale <= 0f) return;
-        UpdatePlayerSounds();
     }
 
-    private void UpdatePlayerSounds()
+    public static void PlayJump()
     {
-        if (player == null || playerBody == null) return;
-        bool inPoison = playerPoison != null && playerPoison.IsSwimming;
-        bool grounded = false;
-        if (playerAnimator != null)
-            grounded = playerAnimator.GetBool("IsGrounded");
-        else
-            grounded = Mathf.Abs(playerBody.linearVelocity.y) < 0.08f;
-
-        if (!playerInitialized)
-        {
-            previousGrounded = grounded;
-            playerInitialized = true;
-            return;
-        }
-
-        if (previousGrounded && !grounded && playerBody.linearVelocity.y > 0.65f && !player.IsDead && !inPoison)
-            Play("02_jump", 0.38f);
-
-        previousGrounded = grounded;
+        if (instance != null)
+            instance.Play("02_jump", 0.38f);
     }
 
     private void Play(string key, float strength)
     {
         if (audioSource != null && clips.TryGetValue(key, out AudioClip clip) && clip != null)
-            audioSource.PlayOneShot(clip, strength);
+            audioSource.PlayOneShot(clip, strength * ShellAudioSettings.Effects);
     }
 
     public static void PlayMenuClick()
@@ -230,8 +216,17 @@ public sealed class SHELLSoundAuto : MonoBehaviour
 
     public static void PlayIcicleHit() { if (instance != null) instance.Play(IcicleHitClip, 0.5f); }
     public static void PlayLaserSelection() { if (instance != null) instance.Play(LaserSelectClip, 0.48f); }
+    public static void PlayRespawn(Scene scene = default)
+    {
+        if (instance != null)
+            instance.Play(scene.name == "Stage02" ? "stage02_respawn_restore" : "respawn_jump_soft", 0.65f);
+    }
+    public static void PlayPoisonEnter() { if (instance != null) instance.Play("stage02_poison_enter", 0.65f); }
     public static void PlayDeath() { if (instance != null) instance.Play("03_death", 0.80f); }
     public static void PlaySoulTransition() { if (instance != null) instance.Play("04_soul_transition", 0.65f); }
+    internal static bool MuteTestStage01DeviceSounds(Component device) =>
+        device.gameObject.scene.name is "Stage01_tmp_sh" or "Stage01_test_sh";
+
     public static void PlayWallVanish()
     {
         if (instance == null || instance.lastWallSoundFrame == Time.frameCount)

@@ -22,6 +22,8 @@ public class PauseMenuController : MonoBehaviour
     TMP_Text confirmationTitle;
     TMP_Text confirmationDetails;
     Button cancelConfirmationButton;
+    Button settingsButton;
+    GameObject settingsDialog;
     Action confirmAction;
     Action cancelAction;
     bool paused;
@@ -50,6 +52,7 @@ public class PauseMenuController : MonoBehaviour
         restartButton.onClick.AddListener(OpenRestartConfirmation);
         mainMenuButton.onClick.AddListener(OpenSaveConfirmation);
         ShellButtonTheme.ApplyFrame(pausePanel);
+        CreateSettingsButton();
         CreateSaveStatus();
         CreateConfirmation();
         ShowMenu(false);
@@ -76,7 +79,9 @@ public class PauseMenuController : MonoBehaviour
         if (!keyboard.escapeKey.wasPressedThisFrame)
             return;
 
-        if (confirmation.activeSelf)
+        if (settingsDialog != null)
+            CloseSettings();
+        else if (confirmation.activeSelf)
             CancelConfirmation();
         else if (paused)
             Resume();
@@ -120,6 +125,8 @@ public class PauseMenuController : MonoBehaviour
     {
         if (!paused) return;
 
+        if (settingsDialog != null)
+            CloseSettings();
         CloseConfirmation();
         paused = false;
         Time.timeScale = previousTimeScale;
@@ -136,6 +143,58 @@ public class PauseMenuController : MonoBehaviour
     {
         OpenConfirmation("해당 스테이지를 다시 시작하시겠습니까?", "",
             Restart, () => EventSystem.current?.SetSelectedGameObject(restartButton.gameObject));
+    }
+
+    void CreateSettingsButton()
+    {
+        var exitRect = (RectTransform)mainMenuButton.transform;
+        var restartRect = (RectTransform)restartButton.transform;
+        float spacing = restartRect.anchoredPosition.y - exitRect.anchoredPosition.y;
+        settingsButton = CreateDialogButton(exitRect.parent,
+            mainMenuButton.GetComponentInChildren<TMP_Text>().font, "환경설정",
+            exitRect.anchoredPosition.x, OpenSettings);
+        var rect = (RectTransform)settingsButton.transform;
+        rect.anchorMin = exitRect.anchorMin;
+        rect.anchorMax = exitRect.anchorMax;
+        rect.pivot = exitRect.pivot;
+        rect.sizeDelta = exitRect.sizeDelta;
+        rect.anchoredPosition = exitRect.anchoredPosition;
+        var label = settingsButton.GetComponentInChildren<TMP_Text>();
+        label.rectTransform.sizeDelta = rect.sizeDelta;
+        label.fontSize = mainMenuButton.GetComponentInChildren<TMP_Text>().fontSize;
+        exitRect.anchoredPosition += Vector2.down * spacing;
+        Vector2 contentLift = Vector2.up * (spacing * 0.5f);
+        ((RectTransform)resumeButton.transform).anchoredPosition += contentLift;
+        restartRect.anchoredPosition += contentLift;
+        rect.anchoredPosition += contentLift;
+        exitRect.anchoredPosition += contentLift;
+        if (exitRect.parent.Find("PauseTitle") is RectTransform heading)
+            heading.anchoredPosition += contentLift;
+        if (pausePanel != null)
+            pausePanel.rectTransform.sizeDelta += Vector2.up * (spacing + 24f);
+    }
+
+    void OpenSettings()
+    {
+        if (!paused || loading || confirmation.activeSelf || settingsDialog != null)
+            return;
+
+        if (pausePanel != null)
+            pausePanel.gameObject.SetActive(false);
+        settingsDialog = TitleSaveMenu.CreateAudioSettingsDialog(transform, dialogPanel,
+            (mainMenuButton.targetGraphic as Image)?.sprite,
+            mainMenuButton.GetComponentInChildren<TMP_Text>(true), CloseSettings);
+    }
+
+    void CloseSettings()
+    {
+        settingsDialog.SetActive(false);
+        Destroy(settingsDialog);
+        settingsDialog = null;
+        PlayerPrefs.Save();
+        if (pausePanel != null)
+            pausePanel.gameObject.SetActive(true);
+        EventSystem.current?.SetSelectedGameObject(settingsButton.gameObject);
     }
 
     void Restart()

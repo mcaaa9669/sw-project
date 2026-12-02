@@ -50,7 +50,7 @@ public sealed class SHELLGearSpinEmitter : MonoBehaviour
                         Time.timeScale > 0f && (rotated || animated);
 
         if (spinning && !loop.isPlaying) loop.Play();
-        float volume = spinning ? 0.22f : 0f;
+        float volume = spinning ? 0.22f * ShellAudioSettings.Effects : 0f;
         loop.volume = Mathf.MoveTowards(loop.volume, volume, Time.unscaledDeltaTime * 1.2f);
         if (!spinning && loop.isPlaying && loop.volume <= 0.001f) loop.Stop();
     }

@@ -191,6 +191,7 @@ public class PlayerController : MonoBehaviour, IKillable
         bool grounded = IsGrounded(out bool onBelt, out float beltSpeed, out Shell groundedShell, out bool onTerrain);
         float horizontalTravelSpeed = Mathf.Abs(rb.linearVelocity.x - groundVelocity.x);
         bool onGrass = gameObject.scene.name == "Stage01" && onTerrain;
+        bool onStone = gameObject.scene.name == "Stage02" && onTerrain;
         if (!grounded && rb.linearVelocity.y * g < -0.1f)
             wasFalling = true;
 
@@ -200,7 +201,7 @@ public class PlayerController : MonoBehaviour, IKillable
                 (poisonSwim == null || !poisonSwim.IsSwimming))
             {
                 Vector2 feet = FootPoint();
-                SHELLJungyoonVFXRuntime.PlayLanding(new Vector3(feet.x, feet.y, transform.position.z), onGrass);
+                SHELLJungyoonVFXRuntime.PlayLanding(new Vector3(feet.x, feet.y, transform.position.z), onGrass, onStone: onStone);
             }
 
             wasFalling = false;
@@ -316,6 +317,7 @@ public class PlayerController : MonoBehaviour, IKillable
             rideGraceTimer = 0f;
 
             velocity.y = jumpForce * g;
+            SHELLSoundAuto.PlayJump();
             jumpBufferTimer = 0f;
             coyoteTimer = 0f;   // 한 번 쓰면 바로 소모
 
@@ -376,7 +378,7 @@ public class PlayerController : MonoBehaviour, IKillable
         animator.SetFloat(SwimCycleHash, swimCycle);
         animator.SetInteger(SwimPoseHash, swimPose);
 
-        if (onGrass && grounded && groundedShell == null && !onBelt && !inPoison &&
+        if ((onGrass || onStone) && grounded && groundedShell == null && !onBelt && !inPoison &&
             !jumping && !playingInteraction && !wallBlocked && inputX != 0f && horizontalTravelSpeed > 0.2f)
         {
             const float stepSpacing = 0.9f;
@@ -385,7 +387,7 @@ public class PlayerController : MonoBehaviour, IKillable
             {
                 Vector2 feet = FootPoint();
                 SHELLJungyoonVFXRuntime.PlayLanding(new Vector3(feet.x, feet.y, transform.position.z),
-                    onGrass: true, walking: true);
+                    onGrass: onGrass, walking: true, onStone: onStone);
                 grassStepDistance %= stepSpacing;
             }
         }
@@ -748,6 +750,7 @@ public class PlayerController : MonoBehaviour, IKillable
             case DeathType.saw:
             case DeathType.Icicle:
             case DeathType.Fall:
+            case DeathType.Fire:        // 화염: 낙사처럼 shell 없이 영혼세계로
                 Die(deathType, spikeAnchor, shellSeat);
                 break;
 
@@ -804,7 +807,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
         // shell을 먼저 만들어야, 영혼세계 진입 시 현실세계와 함께 멈춤
         Shell shell = SpawnShellFor(deathType, spikeAnchor, shellSeat);
-        if (shell == null || gameObject.scene.name == "Stage01")
+        if (shell == null || SHELLSoundAuto.UsesStage01Audio(gameObject.scene) || SHELLStage02Feedback.AppliesTo(this))
             SHELLSoundAuto.PlayDeath();
 
         SoulWorldController deathCounter = soulWorldController != null
@@ -825,7 +828,7 @@ public class PlayerController : MonoBehaviour, IKillable
         {
             BecomeSoul(shell);
         }
-        else if (canUseSoulWorld && soulWorldOnFall && deathType == DeathType.Fall)
+        else if (canUseSoulWorld && soulWorldOnFall && IsNoShellDeath(deathType))
         {
             // 낭떠러지: shell 없이 리스폰 포인트에서 영혼으로 시작
             transform.position = GetRespawnPosition();
@@ -834,7 +837,7 @@ public class PlayerController : MonoBehaviour, IKillable
         }
         else
         {
-            if (deathCounter != null && (deathType == DeathType.Fall || deathCounter.HasSectionDeathLimit))
+            if (deathCounter != null && (IsNoShellDeath(deathType) || deathCounter.HasSectionDeathLimit))
                 deathCounter.RegisterDeath();
 
             // 몸을 숨기고 잠시 뒤 체크포인트에서 부활
@@ -844,6 +847,10 @@ public class PlayerController : MonoBehaviour, IKillable
             StartCoroutine(RespawnAfterDelay());
         }
     }
+
+    // 시체(shell) 없이 리스폰 포인트에서 영혼으로 시작하는 사망 (낭떠러지, 화염)
+    static bool IsNoShellDeath(DeathType deathType) =>
+        deathType == DeathType.Fall || deathType == DeathType.Fire;
 
     // 사망 종류별 shell 생성 (shell이 없는 사망은 null)
     Shell SpawnShellFor(DeathType deathType, Transform spikeAnchor, Transform shellSeat)
@@ -903,7 +910,8 @@ public class PlayerController : MonoBehaviour, IKillable
             Vector2 scale = GetShellScaleAtSpawn();
             shell.transform.localScale = Vector3.Scale(
                 shell.transform.localScale, new Vector3(scale.x, scale.y, 1f));
-            SHELLJungyoonVFXRuntime.PlayCorpseSpawn(shell.transform.position, playSound: gameObject.scene.name != "Stage01");
+            SHELLJungyoonVFXRuntime.PlayCorpseSpawn(shell.transform.position,
+                playSound: !SHELLSoundAuto.UsesStage01Audio(gameObject.scene) && !SHELLStage02Feedback.AppliesTo(this));
         }
         return shell;
     }
@@ -934,7 +942,10 @@ public class PlayerController : MonoBehaviour, IKillable
     void HandleReturn()
     {
         if (!isDead || (soulWorldController != null && soulWorldController.IsGameOverPending)) return;
+        bool returningFromSoul = isSoul;
         Revive(GetRespawnPosition());
+        if (returningFromSoul || gameObject.scene.name == "Stage02")
+            SHELLSoundAuto.PlayRespawn(gameObject.scene);
     }
 
     IEnumerator RespawnAfterDelay()
