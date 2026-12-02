@@ -10,6 +10,13 @@ public sealed class SHELLLandingGrass : MonoBehaviour
     private Vector3[] origins;
     private Color[] colors;
 
+    public void HideBlades()
+    {
+        foreach (SpriteRenderer blade in blades)
+            if (blade != null) blade.enabled = false;
+        enabled = false;
+    }
+
     private void Start()
     {
         animationPlayer = GetComponent<SHELLVFXFramePlayer>();

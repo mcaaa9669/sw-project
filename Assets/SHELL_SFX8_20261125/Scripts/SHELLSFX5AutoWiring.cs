@@ -68,6 +68,7 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             if (pulled == previous) continue;
             leverStates[lever] = pulled;
             if (SHELLStage02Feedback.AppliesTo(lever)) continue;
+            if (SHELLSoundAuto.MuteTestStage01DeviceSounds(lever)) continue;
             if (pulled) SHELLSFX8.PlayLeverOn();
             else SHELLSFX8.PlayLeverOff();
         }
@@ -88,6 +89,7 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
                 targetVolume = (source.clip.name == SHELLStage02Feedback.RockDrive ? 0.22f : 0.27f) *
                     SHELLStage02Feedback.CameraGain(platform.FeedbackCenter);
 
+            targetVolume *= ShellAudioSettings.Effects;
             if (targetVolume > 0f && !source.isPlaying) source.Play();
             source.volume = Mathf.MoveTowards(source.volume, targetVolume, Time.unscaledDeltaTime * 1.8f);
             if (targetVolume <= 0f && source.volume < 0.001f && source.isPlaying) source.Stop();

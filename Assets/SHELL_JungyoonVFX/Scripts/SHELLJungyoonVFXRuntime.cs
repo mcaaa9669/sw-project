@@ -22,6 +22,8 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
     private static bool soulPrefabChecked;
     private const string RespawnPath = "SHELL_JungyoonVFX/FX_RespawnForest";
     private static GameObject respawnPrefab;
+    private const string Stage02RespawnPath = "SHELL_JungyoonVFX/FX_Stage02RespawnBlue";
+    private static GameObject stage02RespawnPrefab;
     private static GameObject forestCorpsePrefab;
     private static GameObject landingPrefab;
     private static GameObject checkpointPrefab;
@@ -138,9 +140,12 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
 
         // Let the world-return listeners move the player to the checkpoint first.
         returnEffectPending = false;
-        // Stage01 plays its own burst directly from Revive, including non-soul deaths.
-        if (player == null || player.gameObject.scene.name != "Stage01")
-            PlaySoulShift();
+        if (player == null)
+            player = FindFirstObjectByType<PlayerController>();
+        // Stage01 and Stage02 play their burst directly from Revive, including non-soul deaths.
+        if (player != null && player.gameObject.scene.name is "Stage01" or "Stage02")
+            return;
+        PlaySoulShift();
     }
 
     private void PlaySoulShift()
@@ -148,18 +153,19 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
         if (player == null)
             player = FindFirstObjectByType<PlayerController>();
 
-        if (player != null)
-        {
-            if (player.gameObject.scene.name == "Stage01")
-                PlayBurst(RespawnPath, ref respawnPrefab, player.transform.position);
-            else
-                Spawn(SoulPrefabPath, ref soulPrefab, ref soulPrefabChecked, player.transform.position);
-        }
+        if (player == null || player.gameObject.scene.name == "Stage02")
+            return;
+
+        if (player.gameObject.scene.name == "Stage01")
+            PlayBurst(RespawnPath, ref respawnPrefab, player.transform.position);
+        else
+            Spawn(SoulPrefabPath, ref soulPrefab, ref soulPrefabChecked, player.transform.position);
     }
 
     public static void PlayRespawn(PlayerController revivedPlayer)
     {
-        if (revivedPlayer == null || revivedPlayer.gameObject.scene.name != "Stage01")
+        if (revivedPlayer == null ||
+            (revivedPlayer.gameObject.scene.name != "Stage01" && revivedPlayer.gameObject.scene.name != "Stage02"))
             return;
 
         Vector3 center = revivedPlayer.transform.position;
@@ -167,7 +173,9 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
         if (body != null)
             center = body.bounds.center;
 
-        GameObject burst = PlayBurst(RespawnPath, ref respawnPrefab, center);
+        GameObject burst = revivedPlayer.gameObject.scene.name == "Stage02"
+            ? PlayBurst(Stage02RespawnPath, ref stage02RespawnPrefab, center)
+            : PlayBurst(RespawnPath, ref respawnPrefab, center);
         if (burst == null)
             return;
 
@@ -191,11 +199,27 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
             Spawn(CorpsePrefabPath, ref corpsePrefab, ref corpsePrefabChecked, position);
     }
 
-    public static void PlayLanding(Vector3 position, bool onGrass = false, bool walking = false)
+    public static void PlayLanding(Vector3 position, bool onGrass = false, bool walking = false, bool onStone = false)
     {
         GameObject burst = PlayBurst(LandingPath, ref landingPrefab, position);
-        if (burst == null || !onGrass)
+        if (burst == null) return;
+
+        if (onStone)
+        {
+            // Stone kicks up dust rather than the shared prefab's green grass blades.
+            if (burst.TryGetComponent(out SHELLLandingGrass grass))
+                grass.HideBlades();
+            if (walking)
+                burst.transform.localScale *= 0.48f;
+            foreach (SpriteRenderer renderer in burst.GetComponentsInChildren<SpriteRenderer>())
+            {
+                Color color = renderer.color;
+                // Counter the warm beige source pixels with a cool neutral tint.
+                renderer.color = new Color(0.68f, 0.78f, 0.95f, color.a * (walking ? 0.55f : 0.78f));
+            }
             return;
+        }
+        if (!onGrass) return;
 
         if (walking)
             burst.transform.localScale *= 0.58f;

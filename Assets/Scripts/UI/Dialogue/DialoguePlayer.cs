@@ -71,7 +71,7 @@ public class DialoguePlayer : MonoBehaviour
         }
 
         musicSource.clip = dialogueMusic;
-        musicSource.volume = dialogueMusicVolume;
+        musicSource.volume = dialogueMusicVolume * ShellAudioSettings.Music;
         musicSource.Play();
     }
 

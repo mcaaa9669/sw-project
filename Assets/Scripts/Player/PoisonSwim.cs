@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -12,6 +13,8 @@ public class PoisonSwim : MonoBehaviour
     float originalGravityScale;
     bool isInPoison;
     bool jumpHeld;
+    // Audio tracking only; overlapping poison areas must not replay the entry cue.
+    readonly HashSet<Collider2D> poisonAudioContacts = new();
 
     // [중력 반전 대응] 플레이어 중력 방향 (+1 평소, -1 반전)
     // 세로 방향 계산에 g를 곱해 "플레이어 기준 위쪽"으로 처리함.
@@ -65,6 +68,13 @@ public class PoisonSwim : MonoBehaviour
         if (!other.TryGetComponent<PoisonTrigger>(out _))
             return;
 
+        if (SHELLStage02Feedback.AppliesTo(this))
+        {
+            poisonAudioContacts.RemoveWhere(area => area == null || !area.enabled || !area.gameObject.activeInHierarchy);
+            if (poisonAudioContacts.Add(other) && poisonAudioContacts.Count == 1)
+                SHELLSoundAuto.PlayPoisonEnter();
+        }
+
         IsSurfaceJumping = false;
         isInPoison = true;
         rb.gravityScale = sinkGravityScale * GravitySign;   // [중력 반전 대응] 부호 유지
@@ -75,6 +85,8 @@ public class PoisonSwim : MonoBehaviour
     {
         if (!other.TryGetComponent<PoisonTrigger>(out _))
             return;
+
+        poisonAudioContacts.Remove(other);
 
         // [중력 반전 대응] 반전 상태면 독의 아랫면을 수면으로 보고, 아래로 빠져나갈 때 수면 탈출
         float g = GravitySign;
@@ -105,6 +117,7 @@ public class PoisonSwim : MonoBehaviour
 
     public void ResetPoisonState()
     {
+        poisonAudioContacts.Clear();
         isInPoison = false;
         jumpHeld = false;
         IsSurfaceJumping = false;
