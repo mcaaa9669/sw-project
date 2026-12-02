@@ -22,6 +22,8 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
     private static bool soulPrefabChecked;
     private const string RespawnPath = "SHELL_JungyoonVFX/FX_RespawnForest";
     private static GameObject respawnPrefab;
+    private const string Stage02RespawnPath = "SHELL_JungyoonVFX/FX_Stage02RespawnBlue";
+    private static GameObject stage02RespawnPrefab;
     private static GameObject forestCorpsePrefab;
     private static GameObject landingPrefab;
     private static GameObject checkpointPrefab;
@@ -138,31 +140,32 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
 
         // Let the world-return listeners move the player to the checkpoint first.
         returnEffectPending = false;
-        // Stage01 plays its own burst directly from Revive, including non-soul deaths.
-        if (player == null || player.gameObject.scene.name != "Stage01")
-            PlaySoulShift(returning: true);
+        if (player == null)
+            player = FindFirstObjectByType<PlayerController>();
+        // Stage01 and Stage02 play their burst directly from Revive, including non-soul deaths.
+        if (player != null && player.gameObject.scene.name is "Stage01" or "Stage02")
+            return;
+        PlaySoulShift();
     }
 
-    private void PlaySoulShift(bool returning = false)
+    private void PlaySoulShift()
     {
         if (player == null)
             player = FindFirstObjectByType<PlayerController>();
 
-        if (player != null)
-        {
-            if (player.gameObject.scene.name == "Stage01")
-                PlayBurst(RespawnPath, ref respawnPrefab, player.transform.position);
-            else if (returning && player.gameObject.scene.name == "Stage02")
-                PlayBurst(SoulPrefabPath, ref soulPrefab, player.transform.position,
-                    new Color(0.28f, 0.90f, 1f, 0.90f));
-            else
-                Spawn(SoulPrefabPath, ref soulPrefab, ref soulPrefabChecked, player.transform.position);
-        }
+        if (player == null || player.gameObject.scene.name == "Stage02")
+            return;
+
+        if (player.gameObject.scene.name == "Stage01")
+            PlayBurst(RespawnPath, ref respawnPrefab, player.transform.position);
+        else
+            Spawn(SoulPrefabPath, ref soulPrefab, ref soulPrefabChecked, player.transform.position);
     }
 
     public static void PlayRespawn(PlayerController revivedPlayer)
     {
-        if (revivedPlayer == null || revivedPlayer.gameObject.scene.name != "Stage01")
+        if (revivedPlayer == null ||
+            (revivedPlayer.gameObject.scene.name != "Stage01" && revivedPlayer.gameObject.scene.name != "Stage02"))
             return;
 
         Vector3 center = revivedPlayer.transform.position;
@@ -170,7 +173,9 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
         if (body != null)
             center = body.bounds.center;
 
-        GameObject burst = PlayBurst(RespawnPath, ref respawnPrefab, center);
+        GameObject burst = revivedPlayer.gameObject.scene.name == "Stage02"
+            ? PlayBurst(Stage02RespawnPath, ref stage02RespawnPrefab, center)
+            : PlayBurst(RespawnPath, ref respawnPrefab, center);
         if (burst == null)
             return;
 
