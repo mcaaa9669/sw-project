@@ -5,7 +5,7 @@
 # 스타일·프롬프트: Docs/IntroArt/v1-mural-style.md, Docs/IntroArt/cuts/v1_cuts.md
 #@music intro_v1
 
-@cut V101_origin zoom=1.06
+@cut V101_origin
 태초에 이 땅에 빛과 어둠이 있었다.
 빛은 생명의 세계를,\n어둠은 영혼의 세계를 만들었다.
 
@@ -16,7 +16,7 @@
 @cut V103_kingdom
 생명들은 번영하여 나라를 세웠고,\n이 왕국엔 평화만이 가득할 줄 알았다...
 
-@cut V104_darkness zoom=1.06
+@cut V104_darkness
 번영하는 빛의 세계와 고요한 어둠의 세계.
 이 모습에 생명들이 번영한 세계를 질투한 어둠도,\n생명을 만들어 보려 했다.
 그렇게 불완전한 생명체인 마물이 태어났다.

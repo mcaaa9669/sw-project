@@ -284,13 +284,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainIntro
   dialogueBox: {fileID: 710000003}
-  story: {fileID: 4900000, guid: e072f48fd0d5900449b85d6f61912c43, type: 3}
+  story: {fileID: 4900000, guid: 211a8c350088ebb499d3aa298537a924, type: 3}
   cutImages:
   - {fileID: 2800000, guid: eb0cfe65caf39514eaa7ad36cb7a734f, type: 3}
   - {fileID: 2800000, guid: 1e0b25051c7111c41b48c5053dff18bb, type: 3}
   - {fileID: 2800000, guid: 54387fe38284e794e886193f94dc7329, type: 3}
   - {fileID: 2800000, guid: b706b0c00e35a2947b35238c81bf7a42, type: 3}
   - {fileID: 2800000, guid: 808bd602503214f459934d1dcbec5c24, type: 3}
+  - {fileID: 2800000, guid: 8a7df4961a5726248993598622da374c, type: 3}
+  - {fileID: 2800000, guid: b142706cf4a303742ba8d2d405bfdbbf, type: 3}
+  - {fileID: 2800000, guid: 5f3b6d77aec4999498eebc80984fbdc7, type: 3}
+  - {fileID: 2800000, guid: 41f678cc520571745b1b72f3b072e1d6, type: 3}
+  - {fileID: 2800000, guid: 31e05cd63f4c6b04a8a5b7e42f316156, type: 3}
+  - {fileID: 2800000, guid: 71b97ed7c303df84eb72f8aa9eb04abc, type: 3}
+  - {fileID: 2800000, guid: 0feaf948c1435274ead9927129548b2d, type: 3}
   musicClips: []
   cutSettings:
     layout: 0

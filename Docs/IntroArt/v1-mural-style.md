@@ -146,10 +146,10 @@ FORMAT: landscape 16:9, no text, no letters, no hieroglyphs.
 
 | 컷 | 파일 (`Assets/Art/CutScene/`) | 크기 | 대본 |
 |---|---|---|---|
-| 1-1 | `V101_origin.png` | 16:9 | `@cut V101_origin zoom=1.06` |
+| 1-1 | `V101_origin.png` | 16:9 | `@cut V101_origin` |
 | 1-2 | `V102_worlds.png` | **32:9 파노라마** (두 장 이어 붙임) | `@cut V102_worlds pan=12` |
 | 1-3 | `V103_kingdom.png` | 16:9 | `@cut V103_kingdom` |
-| 1-4 | `V104_darkness.png` | 16:9 | `@cut V104_darkness zoom=1.06` |
+| 1-4 | `V104_darkness.png` | 16:9 | `@cut V104_darkness` |
 | 1-5 | `V105_invasion.png` | 16:9 | `@cut V105_invasion` |
 | 1-6 | `V106_hero.png` | 16:9 | `@cut V106_hero` |
 | 1-7 | `V107_funeral.png` | 16:9 | `@cut V107_funeral` |
