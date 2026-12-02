@@ -6524,9 +6524,6 @@ MonoBehaviour:
   width: 0.06
   dashed: 1
   dashLength: 0.2
-  offset: {x: -0.5, y: 0}
-  visualStart: {fileID: 0}
-  visualEnd: {fileID: 0}
   showPoints: 1
   pointSize: 0.18
   overrideSorting: 1
@@ -6585,7 +6582,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 2
   startPoint: {fileID: 0}
-  attachedPathFrame: {fileID: 0}
   points:
   - {fileID: 498919014}
   speed: 2
@@ -8479,69 +8475,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 979391507595206448, guid: d8d53524b86640e980783935433a0161, type: 3}
   m_PrefabInstance: {fileID: 434164088}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &448222588
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 149947590}
-    m_Modifications:
-    - target: {fileID: 3670025212052693945, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_Name
-      value: Test Spikes (33)
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 14.334831
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -4.1465797
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
---- !u!4 &448222589 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
-  m_PrefabInstance: {fileID: 448222588}
-  m_PrefabAsset: {fileID: 0}
---- !u!21 &456304437
+--- !u!21 &436355404
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -8607,6 +8541,68 @@ Material:
     - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!1001 &448222588
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 149947590}
+    m_Modifications:
+    - target: {fileID: 3670025212052693945, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_Name
+      value: Test Spikes (33)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 14.334831
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.1465797
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+--- !u!4 &448222589 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
+  m_PrefabInstance: {fileID: 448222588}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &470027957
 GameObject:
   m_ObjectHideFlags: 0
@@ -11293,12 +11289,18 @@ MonoBehaviour:
     hudLabel: 
     hideStageBadge: 0
     hideDeathCount: 0
+    deathLimit: 0
     cameraMode: 1
     cameraCenter: {x: 0, y: 0}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 0
     followHeight: 0
     followOrthographicSize: 5
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 1
     spiritBackground: {fileID: 2200202101}
     maximizeSoulVignette: 0
@@ -11307,6 +11309,7 @@ MonoBehaviour:
     startWhenPastCheckpoint: {fileID: 0}
     saveEntry: {fileID: 0}
     leftExitBarrier: {fileID: 0}
+    tightenLeftExitBarrierAfterEntry: 0
     disableOnEntry: {fileID: 0}
     orthographicSize: 5
     backgroundMode: 0
@@ -11316,12 +11319,18 @@ MonoBehaviour:
     hudLabel: 
     hideStageBadge: 0
     hideDeathCount: 0
+    deathLimit: 0
     cameraMode: 0
     cameraCenter: {x: 23.55, y: -9.98}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 0
     followHeight: 0
     followOrthographicSize: 6
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 1
     spiritBackground: {fileID: 0}
     maximizeSoulVignette: 0
@@ -11330,6 +11339,7 @@ MonoBehaviour:
     startWhenPastCheckpoint: {fileID: 720002205}
     saveEntry: {fileID: 720002205}
     leftExitBarrier: {fileID: 720002203}
+    tightenLeftExitBarrierAfterEntry: 0
     disableOnEntry: {fileID: 0}
     orthographicSize: 6
     backgroundMode: 0
@@ -11339,12 +11349,18 @@ MonoBehaviour:
     hudLabel: 
     hideStageBadge: 0
     hideDeathCount: 0
+    deathLimit: 0
     cameraMode: 0
     cameraCenter: {x: 45.61, y: -10.92}
+    shiftCameraAtPlayerX: 0
+    cameraShiftThresholdX: 0
+    cameraShiftOffsetX: 0
     followBelowHeight: 0
     followAtOrAboveHeight: 0
     followHeight: 0
     followOrthographicSize: 7.2
+    useHeightCameraCenter: 0
+    heightCameraCenter: {x: 0, y: 0}
     enableSoulVignette: 1
     spiritBackground: {fileID: 2200202101}
     maximizeSoulVignette: 0
@@ -11353,6 +11369,7 @@ MonoBehaviour:
     startWhenPastCheckpoint: {fileID: 2200802305}
     saveEntry: {fileID: 2200802305}
     leftExitBarrier: {fileID: 2200802303}
+    tightenLeftExitBarrierAfterEntry: 0
     disableOnEntry: {fileID: 0}
     orthographicSize: 7.2
     backgroundMode: 0
@@ -12403,7 +12420,7 @@ Transform:
   m_GameObject: {fileID: 783453410}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 45.61, y: -10.92, z: -10}
+  m_LocalPosition: {x: 5.51, y: -8.24, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16784,6 +16801,72 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
   m_PrefabInstance: {fileID: 926382135}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &929592788
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cainos/Interactive Pixel Water/Pixel Water
+  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientWaveMul: 1
+    - _BlurAmountDeep: 14
+    - _BlurAmountShallow: 8
+    - _DistortionScale: 0.6
+    - _DistortionSpeed: 1
+    - _DistortionStrength: 0.5
+    - _LightShaftDepth: 2
+    - _LightShaftPower: 2
+    - _LightShaftScale: 1.4
+    - _LightShaftSpeed: 0.7
+    - _LightShaftTilt: -0.2
+    - _StencilReference: 123
+    - _SurfaceDistortionMul: 5
+    - _SurfaceThicknessLower: 1
+    - _SurfaceThicknessUpper: 1
+    m_Colors:
+    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
+    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
+    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
+    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
+    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
+    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
+    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
+    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
+    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
+    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1 &974541584
 GameObject:
   m_ObjectHideFlags: 0
@@ -46912,9 +46995,6 @@ MonoBehaviour:
   width: 0.06
   dashed: 1
   dashLength: 0.2
-  offset: {x: -0.5, y: 0}
-  visualStart: {fileID: 0}
-  visualEnd: {fileID: 0}
   showPoints: 1
   pointSize: 0.18
   overrideSorting: 1
@@ -46993,7 +47073,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 0
   startPoint: {fileID: 2200602204}
-  attachedPathFrame: {fileID: 2200602202}
   points:
   - {fileID: 96864370}
   speed: 3
@@ -52691,72 +52770,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
   m_PrefabInstance: {fileID: 1522624358}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &1533008505
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Cainos/Interactive Pixel Water/Pixel Water
-  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AmbientWaveMul: 1
-    - _BlurAmountDeep: 14
-    - _BlurAmountShallow: 8
-    - _DistortionScale: 0.6
-    - _DistortionSpeed: 1
-    - _DistortionStrength: 0.5
-    - _LightShaftDepth: 2
-    - _LightShaftPower: 2
-    - _LightShaftScale: 1.4
-    - _LightShaftSpeed: 0.7
-    - _LightShaftTilt: -0.2
-    - _StencilReference: 123
-    - _SurfaceDistortionMul: 5
-    - _SurfaceThicknessLower: 1
-    - _SurfaceThicknessUpper: 1
-    m_Colors:
-    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
-    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
-    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
-    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
-    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
-    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
-    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
-    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
-    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
-    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1 &1550829388
 GameObject:
   m_ObjectHideFlags: 0
@@ -84879,9 +84892,6 @@ MonoBehaviour:
   width: 0.06
   dashed: 1
   dashLength: 0.2
-  offset: {x: -0.5, y: 0}
-  visualStart: {fileID: 0}
-  visualEnd: {fileID: 0}
   showPoints: 1
   pointSize: 0.18
   overrideSorting: 1
@@ -84960,7 +84970,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 0
   startPoint: {fileID: 2200402202}
-  attachedPathFrame: {fileID: 2200402204}
   points:
   - {fileID: 411316583}
   speed: 3
@@ -85206,9 +85215,6 @@ MonoBehaviour:
   width: 0.06
   dashed: 1
   dashLength: 0.2
-  offset: {x: 0, y: 0}
-  visualStart: {fileID: 0}
-  visualEnd: {fileID: 0}
   showPoints: 1
   pointSize: 0.18
   overrideSorting: 0
@@ -85274,7 +85280,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 1
   startPoint: {fileID: 0}
-  attachedPathFrame: {fileID: 0}
   points:
   - {fileID: 875888195}
   - {fileID: 1786737181}
@@ -86872,7 +86877,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 1
   startPoint: {fileID: 850884583}
-  attachedPathFrame: {fileID: 2200502202}
   points:
   - {fileID: 860617986}
   - {fileID: 825624960}
@@ -87091,9 +87095,6 @@ MonoBehaviour:
   width: 0.06
   dashed: 1
   dashLength: 0.2
-  offset: {x: 0, y: 0}
-  visualStart: {fileID: 0}
-  visualEnd: {fileID: 0}
   showPoints: 1
   pointSize: 0.18
   overrideSorting: 1
@@ -90533,7 +90534,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 1
   startPoint: {fileID: 825624960}
-  attachedPathFrame: {fileID: 2200502204}
   points:
   - {fileID: 608412463}
   - {fileID: 850884583}
@@ -90752,9 +90752,6 @@ MonoBehaviour:
   width: 0.06
   dashed: 1
   dashLength: 0.2
-  offset: {x: 0, y: 0}
-  visualStart: {fileID: 0}
-  visualEnd: {fileID: 0}
   showPoints: 1
   pointSize: 0.22
   overrideSorting: 1
@@ -91058,9 +91055,6 @@ MonoBehaviour:
   width: 0.06
   dashed: 1
   dashLength: 0.2
-  offset: {x: 0.5, y: 0}
-  visualStart: {fileID: 0}
-  visualEnd: {fileID: 0}
   showPoints: 1
   pointSize: 0.18
   overrideSorting: 0
@@ -91081,7 +91075,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 1
   startPoint: {fileID: 0}
-  attachedPathFrame: {fileID: 0}
   points:
   - {fileID: 974541585}
   - {fileID: 634033483}
@@ -92397,6 +92390,72 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3682096750027709387, guid: bea201c47fde33945b5f0ab21a4aa14a, type: 3}
   m_PrefabInstance: {fileID: 1957681257}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &1965679853
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cainos/Interactive Pixel Water/Pixel Water
+  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientWaveMul: 1
+    - _BlurAmountDeep: 14
+    - _BlurAmountShallow: 8
+    - _DistortionScale: 0.6
+    - _DistortionSpeed: 1
+    - _DistortionStrength: 0.5
+    - _LightShaftDepth: 2
+    - _LightShaftPower: 2
+    - _LightShaftScale: 1.4
+    - _LightShaftSpeed: 0.7
+    - _LightShaftTilt: -0.2
+    - _StencilReference: 123
+    - _SurfaceDistortionMul: 5
+    - _SurfaceThicknessLower: 1
+    - _SurfaceThicknessUpper: 1
+    m_Colors:
+    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
+    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
+    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
+    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
+    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
+    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
+    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
+    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
+    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
+    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!21 &1980441368
 Material:
   serializedVersion: 8
@@ -94183,72 +94242,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!21 &2067681153
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Cainos/Interactive Pixel Water/Pixel Water
-  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AmbientWaveMul: 1
-    - _BlurAmountDeep: 14
-    - _BlurAmountShallow: 8
-    - _DistortionScale: 0.6
-    - _DistortionSpeed: 1
-    - _DistortionStrength: 0.5
-    - _LightShaftDepth: 2
-    - _LightShaftPower: 2
-    - _LightShaftScale: 1.4
-    - _LightShaftSpeed: 0.7
-    - _LightShaftTilt: -0.2
-    - _StencilReference: 123
-    - _SurfaceDistortionMul: 5
-    - _SurfaceThicknessLower: 1
-    - _SurfaceThicknessUpper: 1
-    m_Colors:
-    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
-    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
-    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
-    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
-    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
-    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
-    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
-    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
-    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
-    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1001 &2068261370
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94580,7 +94573,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   mode: 0
   startPoint: {fileID: 2200902305}
-  attachedPathFrame: {fileID: 2200902303}
   points:
   - {fileID: 1669005106}
   speed: 2
@@ -94929,11 +94921,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3753033503579246626, guid: 5196764e5caa193488592cbe3ba988a7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 33.76
+      value: 7.56
       objectReference: {fileID: 0}
     - target: {fileID: 3753033503579246626, guid: 5196764e5caa193488592cbe3ba988a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.62
+      value: -6.14
       objectReference: {fileID: 0}
     - target: {fileID: 3753033503579246626, guid: 5196764e5caa193488592cbe3ba988a7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -95638,9 +95630,6 @@ MonoBehaviour:
   width: 0.06
   dashed: 1
   dashLength: 0.2
-  offset: {x: 0, y: 0}
-  visualStart: {fileID: 2200902309}
-  visualEnd: {fileID: 2200902311}
   showPoints: 1
   pointSize: 0.18
   overrideSorting: 1
