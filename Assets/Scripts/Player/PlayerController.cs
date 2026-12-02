@@ -748,6 +748,7 @@ public class PlayerController : MonoBehaviour, IKillable
             case DeathType.saw:
             case DeathType.Icicle:
             case DeathType.Fall:
+            case DeathType.Fire:        // 화염: 낙사처럼 shell 없이 영혼세계로
                 Die(deathType, spikeAnchor, shellSeat);
                 break;
 
@@ -825,7 +826,7 @@ public class PlayerController : MonoBehaviour, IKillable
         {
             BecomeSoul(shell);
         }
-        else if (canUseSoulWorld && soulWorldOnFall && deathType == DeathType.Fall)
+        else if (canUseSoulWorld && soulWorldOnFall && IsNoShellDeath(deathType))
         {
             // 낭떠러지: shell 없이 리스폰 포인트에서 영혼으로 시작
             transform.position = GetRespawnPosition();
@@ -834,7 +835,7 @@ public class PlayerController : MonoBehaviour, IKillable
         }
         else
         {
-            if (deathCounter != null && (deathType == DeathType.Fall || deathCounter.HasSectionDeathLimit))
+            if (deathCounter != null && (IsNoShellDeath(deathType) || deathCounter.HasSectionDeathLimit))
                 deathCounter.RegisterDeath();
 
             // 몸을 숨기고 잠시 뒤 체크포인트에서 부활
@@ -844,6 +845,10 @@ public class PlayerController : MonoBehaviour, IKillable
             StartCoroutine(RespawnAfterDelay());
         }
     }
+
+    // 시체(shell) 없이 리스폰 포인트에서 영혼으로 시작하는 사망 (낭떠러지, 화염)
+    static bool IsNoShellDeath(DeathType deathType) =>
+        deathType == DeathType.Fall || deathType == DeathType.Fire;
 
     // 사망 종류별 shell 생성 (shell이 없는 사망은 null)
     Shell SpawnShellFor(DeathType deathType, Transform spikeAnchor, Transform shellSeat)
