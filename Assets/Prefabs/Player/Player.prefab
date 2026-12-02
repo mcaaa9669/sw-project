@@ -197,7 +197,7 @@ MonoBehaviour:
   sawShellRideGrace: 0.08
   wallLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 1032
   wallCheckDistance: 0.03
   jumpBufferTime: 0.12
   coyoteTime: 0.13

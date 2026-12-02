@@ -38,6 +38,14 @@ public class TeleportPortal : MonoBehaviour
     static int lastTeleportFrame = -1;
     static float lastTeleportTime = float.NegativeInfinity;
 
+    // Reload Domain이 꺼져 있어도 플레이 시작마다 static 값 초기화
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        lastTeleportFrame = -1;
+        lastTeleportTime = float.NegativeInfinity;
+    }
+
     Collider2D interactionArea;
     readonly System.Collections.Generic.List<Collider2D> overlaps = new();
 
