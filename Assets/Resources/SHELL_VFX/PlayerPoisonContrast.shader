@@ -4,7 +4,7 @@ Shader "SHELL/Player Poison Contrast"
     {
         _MainTex ("Sprite Texture", 2D) = "white" {}
         _PoisonColor ("Contacted pool color", Color) = (0.695,0.453,0.85,1)
-        _PoisonStrength ("Poison tint strength", Range(0,1)) = 0.35
+        _PoisonStrength ("Poison tint strength", Range(0,1)) = 0.70
         [MaterialToggle] _ZWrite("ZWrite", Float) = 0
 
         // Legacy properties. They're here so that materials using this shader can gracefully fallback to the legacy sprite shader.

@@ -30,6 +30,15 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     [SerializeField] Sprite roller;
     [SerializeField] SpriteRenderer toothPrefab;
 
+    SpriteRenderer movingTread;
+    Transform leftRoller;
+    Transform rightRoller;
+    float rollerAngle;
+    MaterialPropertyBlock treadMotionProperties;
+    static readonly int BeltDistanceHash = Shader.PropertyToID("_BeltDistance");
+    static readonly int BeltPitchHash = Shader.PropertyToID("_BeltPitch");
+    static readonly int BeltHalfHeightHash = Shader.PropertyToID("_BeltHalfHeight");
+
     Transform generated;
     Transform[] links;
     SpriteRenderer[] teeth;
@@ -47,6 +56,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     bool reactivatedWhilePaused;
     bool reversed;
     float TrackSpeed => reversed ? -speed : speed;
+    bool IsTrackMoving => (!paused || reactivatedWhilePaused) && speed != 0f;
 #if UNITY_EDITOR
     bool previewDirty = true;
 #endif
@@ -97,9 +107,9 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
 
         float previousRetraction = retraction;
         retraction = Mathf.MoveTowards(retraction, retractSpikes ? 1f : 0f, Time.fixedDeltaTime / 0.35f);
-        bool moving = (!paused || reactivatedWhilePaused) && speed != 0f;
+        bool moving = IsTrackMoving;
         if (moving)
-            distance = Mathf.Repeat(distance + TrackSpeed * Time.fixedDeltaTime, LoopLength);
+            AdvanceTrack(Time.fixedDeltaTime);
         if (moving || retraction != previousRetraction)
             PositionLinks();
         if (retraction < previousRetraction)
@@ -282,6 +292,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         builtHorizontalScale = HorizontalScale;
         builtForPlay = forPlay;
         distance = 0f;
+        rollerAngle = 0f;
         var parts = new GameObject("Conveyor parts");
         if (!forPlay)
             parts.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSave;
@@ -294,8 +305,15 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         middle.drawMode = SpriteDrawMode.Tiled;
         middle.size = new Vector2(builtLength, tread.bounds.size.y);
 
-        AddVisual("Left roller", roller, 3).transform.localPosition = Vector3.left * (builtLength * 0.5f);
-        AddVisual("Right roller", roller, 3).transform.localPosition = Vector3.right * (builtLength * 0.5f);
+        movingTread = middle;
+        Material motion = Resources.Load<Material>("SHELL_VFX/ConveyorTreadMotion");
+        if (motion != null) middle.sharedMaterial = motion;
+        treadMotionProperties ??= new MaterialPropertyBlock();
+
+        leftRoller = AddVisual("Left roller", roller, 3).transform;
+        rightRoller = AddVisual("Right roller", roller, 3).transform;
+        leftRoller.localPosition = Vector3.left * (builtLength * 0.5f);
+        rightRoller.localPosition = Vector3.right * (builtLength * 0.5f);
 
         if (solidBody)
             AddBodyColliders(middle.size);
@@ -321,6 +339,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         }
 
         PositionLinks();
+        UpdateTreadMotion();
     }
 
     void AddBodyColliders(Vector2 treadSize)
@@ -365,6 +384,33 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         renderer.sortingLayerID = toothPrefab.sortingLayerID;
         renderer.sortingOrder = order;
         return renderer;
+    }
+
+    void AdvanceTrack(float deltaTime)
+    {
+        if (!IsTrackMoving) return;
+        float travel = TrackSpeed * deltaTime;
+        distance = Mathf.Repeat(distance + travel, LoopLength);
+        // Keep roller phase independent of track-distance wrapping to avoid jumps.
+        rollerAngle = Mathf.Repeat(rollerAngle - travel / RollerRadius * Mathf.Rad2Deg, 360f);
+        UpdateTreadMotion();
+    }
+
+    void UpdateTreadMotion()
+    {
+        if (movingTread != null && links != null && links.Length > 0)
+        {
+            movingTread.GetPropertyBlock(treadMotionProperties);
+            treadMotionProperties.SetFloat(BeltDistanceHash, distance);
+            // An integer number of ribs closes the same loop as the spikes.
+            // This keeps the surface continuous when distance wraps at the join.
+            treadMotionProperties.SetFloat(BeltPitchHash, LoopLength / links.Length);
+            treadMotionProperties.SetFloat(BeltHalfHeightHash, tread.bounds.extents.y);
+            movingTread.SetPropertyBlock(treadMotionProperties);
+        }
+        Quaternion spin = Quaternion.Euler(0f, 0f, rollerAngle);
+        if (leftRoller != null) leftRoller.localRotation = spin;
+        if (rightRoller != null) rightRoller.localRotation = spin;
     }
 
     void PositionLinks()

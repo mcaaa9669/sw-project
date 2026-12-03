@@ -26,7 +26,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _ZWrite: 0
-    - _PoisonStrength: 0.35
+    - _PoisonStrength: 0.70
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _PoisonColor: {r: 0.695, g: 0.453, b: 0.85, a: 1}

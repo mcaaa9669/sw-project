@@ -108,6 +108,7 @@ public class PlayerController : MonoBehaviour, IKillable
     MaterialPropertyBlock poisonVisualProperties;
     bool poisonVisualApplied;
     float poisonVisualStartedAt;
+    float poisonVisualDuration;
     // Fallback derived from the existing poison prefab, not a separate art palette.
     Color poisonVisualColor = new Color(0.695f, 0.453f, 0.85f, 1f);
     static readonly int PoisonColorHash = Shader.PropertyToID("_PoisonColor");
@@ -397,13 +398,17 @@ public class PlayerController : MonoBehaviour, IKillable
                 * Time.fixedDeltaTime;
         }
 
-        animator.SetFloat(SpeedHash, Mathf.Abs(rb.linearVelocity.x));
         // 애니메이션 전용: 짧은 접촉 끊김은 무시 (물리 판정은 grounded 그대로 사용)
         // 위로 올라가는 중(점프 직후)이면 여유 시간 없이 바로 공중 처리
         bool rising = (rb.linearVelocity.y - groundVelocity.y) * g > 1f;
         airTime = (grounded && !rising) ? 0f : airTime + Time.fixedDeltaTime;
         animator.SetBool(GroundedHash, !rising && airTime < animGroundGrace);
-        animator.SetFloat(SpeedHash, Mathf.Abs(rb.linearVelocity.x - (carryByDisplacement && !jumping ? 0f : groundVelocity.x)));
+        // Conveyor transport is physical movement, not a player walking action.
+        // Keep being carried at the existing belt speed, but animate only deliberate walking.
+        float animationSpeed = onBelt
+            ? (inputX == 0f || wallBlocked ? 0f : Mathf.Abs(targetSpeed))
+            : Mathf.Abs(rb.linearVelocity.x - (carryByDisplacement && !jumping ? 0f : groundVelocity.x));
+        animator.SetFloat(SpeedHash, animationSpeed);
         animator.SetBool(GroundedHash, grounded);
         // 독 코루틴이 도는 동안 = 중독 상태 (사망하거나 Die()에서 정지되면 false)
         animator.SetBool(PoisonedHash, poisonRoutine != null);
@@ -824,6 +829,7 @@ public class PlayerController : MonoBehaviour, IKillable
     IEnumerator PoisonRoutine()
     {
         poisonVisualStartedAt = Time.time;
+        poisonVisualDuration = Mathf.Max(0.01f, poisonDelay);
         yield return new WaitForSeconds(poisonDelay);
         poisonRoutine = null;
 
@@ -1120,11 +1126,27 @@ public class PlayerController : MonoBehaviour, IKillable
             spriteRenderer.sharedMaterial = poisonVisualMaterial;
             poisonVisualApplied = true;
         }
-        float pulse = 0.5f + 0.5f * Mathf.Sin((Time.time - poisonVisualStartedAt) * Mathf.PI * 2f * 1.2f);
+        float filterStrength = PoisonFilterStrength(Time.time - poisonVisualStartedAt, poisonVisualDuration);
         spriteRenderer.GetPropertyBlock(poisonVisualProperties);
-        poisonVisualProperties.SetFloat(PoisonStrengthHash, Mathf.Lerp(0.30f, 0.42f, pulse));
+        poisonVisualProperties.SetFloat(PoisonStrengthHash, filterStrength);
         poisonVisualProperties.SetColor(PoisonColorHash, poisonVisualColor);
         spriteRenderer.SetPropertyBlock(poisonVisualProperties);
+    }
+
+    static float PoisonFilterStrength(float elapsed, float duration)
+    {
+        duration = Mathf.Max(0.01f, duration);
+        float progress = Mathf.Clamp01(elapsed / duration);
+        // Integrate the increasing frequency to avoid abrupt phase jumps.
+        // Starts at 0.75 Hz and approaches 2.4 Hz near the configured death time.
+        float cycles = duration * (0.75f * progress + 0.55f * progress * progress * progress);
+        float wave = 0.5f + 0.5f * Mathf.Cos(cycles * Mathf.PI * 2f);
+        float blink = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.25f, 0.75f, wave));
+        float urgency = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.30f, 1f, progress));
+        // Flash the poison FILTER, never the character's alpha or visibility.
+        float faint = Mathf.Lerp(0.62f, 0.28f, urgency);
+        float strong = Mathf.Lerp(0.78f, 0.92f, urgency);
+        return Mathf.Lerp(faint, strong, blink);
     }
 
     void RestorePoisonVisual()
