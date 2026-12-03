@@ -1,0 +1,1 @@
+PASS: poison material imported; shader compiled synchronously without errors; six poisoned states use original locomotion and swim clips. Runtime swimming visibility not play-tested.

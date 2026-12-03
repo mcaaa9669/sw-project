@@ -1,0 +1,3 @@
+Built-in image generation, using Saw_Stage01.png as redesign target and BushWall_Stage01.png as color/style reference.
+Prompt: Redesign SHELL Stage01 forest gear, warm earthy brown circular body, centered concentric hub, 12 evenly spaced broad saw teeth with softened bevelled corners, restrained clean game-art shading, muted olive moss accents at 10 and 4 o'clock, readable at small size, transparent background, no grain, floating specks, faces, text, backdrop or external shadow. Preserve a clear hazardous saw silhouette and existing forest palette.
+Saved as a separate Unity sprite with centered pivot and scaled PPU to match the original nominal world size. Existing assets, scene references, rotation, collision and sound are unchanged.

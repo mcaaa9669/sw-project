@@ -149,6 +149,33 @@ public class Shell : MonoBehaviour
     }
 
     // ����: ���� ��ġ�� ����
+    internal void AlignToSpikeSurface(Collider2D surface)
+    {
+        if (surface == null || bodyCollider == null) return;
+
+        // Use the final scaled shell collider, not the player's differently shaped body.
+        Physics2D.SyncTransforms();
+        Vector2 outward = surface.transform.up;
+        Vector2 surfacePoint;
+        if (surface is BoxCollider2D box)
+            surfacePoint = box.transform.TransformPoint(box.offset + Vector2.up * (box.size.y * 0.5f));
+        else
+        {
+            Bounds bounds = surface.bounds;
+            surfacePoint = (Vector2)bounds.center + outward *
+                (Mathf.Abs(outward.x) * bounds.extents.x + Mathf.Abs(outward.y) * bounds.extents.y);
+        }
+
+        Bounds shellBounds = bodyCollider.bounds;
+        float underside = Vector2.Dot(shellBounds.center, outward) -
+            (Mathf.Abs(outward.x) * shellBounds.extents.x + Mathf.Abs(outward.y) * shellBounds.extents.y);
+        float penetration = Vector2.Dot(surfacePoint, outward) - underside;
+        if (penetration <= 0f) return;
+
+        transform.position += (Vector3)(outward * (penetration + 0.005f));
+        rb.position = transform.position;
+    }
+
     public void OnSpikeDeath(Transform spikeAnchor = null, Transform shellSeat = null)
     {
         if (spikeAnchor == null)

@@ -1,0 +1,4 @@
+Built-in image generation/editing, referencing Button_Side_Up.png and BushWall_Stage01.png.
+Up prompt: Only a standalone low wide warm muted coral-red pressable button cap, 4.5:1 shape, dark burgundy edge and upper-left terracotta highlight, cute chunky clean game-art bevels, side view. Remove the entire wooden body, supporting rim, pedestal, bolt, plants and vines. Transparent RGBA, no text, face, particles, floor or external shadow.
+Down prompt: Edit the same cap to pressed state, preserve width, color, canvas and bottom baseline. Lower top edge and reduce height to around half, subtly darker face; only red cap, no base or housing. Transparent RGBA.
+Separate Up/Down Unity sprite assets with custom pivots aligned to visible bottom-center. Existing sprites and scene references unchanged.

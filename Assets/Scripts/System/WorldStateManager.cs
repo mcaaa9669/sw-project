@@ -146,8 +146,13 @@ public class WorldStateManager : MonoBehaviour
         {
             if (!IsRealWorldObject(rb.gameObject)) continue;
             if (!rb.simulated || rb.bodyType == RigidbodyType2D.Static) continue;
-            if (rb.bodyType == RigidbodyType2D.Dynamic && rb.TryGetComponent(out Shell shell) &&
-                shell.IsOnConveyorTread) continue;
+            // Free shells remain physical boxes in the spirit world, including the
+            // newly created shell: gravity and pushing stay active. Fixed spike
+            // shells retain their static/kinematic attachment behavior.
+            // Do not snapshot free shells, so returning keeps their moved position
+            // and current velocity instead of restoring pre-spirit momentum.
+            if (rb.bodyType == RigidbodyType2D.Dynamic && rb.TryGetComponent<Shell>(out _))
+                continue;
 
             frozenBodies.Add(new FrozenBody
             {

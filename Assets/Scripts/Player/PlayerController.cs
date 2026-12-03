@@ -94,7 +94,24 @@ public class PlayerController : MonoBehaviour, IKillable
 
     bool isDead;        // 현실의 몸이 죽었는지 (영혼 상태 포함)
     bool isSoul;        // 영혼으로 활동 중인지
+    bool introSpikePlacementPending;
+    internal bool NeedsIntroSpikePlacement => introSpikePlacementPending && !isDead && gameObject.scene.name == "Stage01";
+
+    internal void ArmIntroSpikePlacement()
+    {
+        introSpikePlacementPending = gameObject.scene.name == "Stage01" && !isDead;
+    }
+
     Coroutine poisonRoutine;
+    Material poisonVisualMaterial;
+    Material materialBeforePoison;
+    MaterialPropertyBlock poisonVisualProperties;
+    bool poisonVisualApplied;
+    float poisonVisualStartedAt;
+    // Fallback derived from the existing poison prefab, not a separate art palette.
+    Color poisonVisualColor = new Color(0.695f, 0.453f, 0.85f, 1f);
+    static readonly int PoisonColorHash = Shader.PropertyToID("_PoisonColor");
+    static readonly int PoisonStrengthHash = Shader.PropertyToID("_PoisonStrength");
     Vector3 startPosition;
     Collider2D soulShellCollider;   // 영혼이 빠져나온 shell (겹쳐 있으므로 충돌 무시)
 
@@ -122,6 +139,8 @@ public class PlayerController : MonoBehaviour, IKillable
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
         poisonSwim = GetComponent<PoisonSwim>();
+        poisonVisualMaterial = Resources.Load<Material>("SHELL_VFX/PlayerPoisonContrast");
+        poisonVisualProperties = new MaterialPropertyBlock();
         terrainLayer = LayerMask.NameToLayer("Ground");
         startPosition = transform.position;
 
@@ -147,6 +166,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
     void OnDisable()
     {
+        RestorePoisonVisual();
         if (soulWorldController != null)
             soulWorldController.OnReturnRequested -= HandleReturn;
     }
@@ -396,7 +416,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
         bool playingInteraction = animator.GetCurrentAnimatorStateInfo(0).fullPathHash == InteractStateHash;
         int swimPose = 0;
-        if (swimming && !grounded && !playingInteraction)
+        if (swimming && !playingInteraction)
         {
             Vector2 swimVelocity = rb.linearVelocity;
             swimVelocity.y *= g;   // 반전 상태면 몸 기준 위쪽으로 판정 (몸이 뒤집혀 있으므로)
@@ -761,7 +781,7 @@ public class PlayerController : MonoBehaviour, IKillable
         Kill(deathType, null);
     }
 
-    public void Kill(DeathType deathType, Transform spikeAnchor, Transform shellSeat = null)
+    public void Kill(DeathType deathType, Transform spikeAnchor, Transform shellSeat = null, Collider2D spikeSurface = null)
     {
         if (isSoul && deathType == DeathType.Fall)
         {
@@ -783,7 +803,7 @@ public class PlayerController : MonoBehaviour, IKillable
             case DeathType.Icicle:
             case DeathType.Fall:
             case DeathType.Fire:        // 화염: 낙사처럼 shell 없이 영혼세계로
-                Die(deathType, spikeAnchor, shellSeat);
+                Die(deathType, spikeAnchor, shellSeat, spikeSurface);
                 break;
 
             case DeathType.poison:
@@ -792,7 +812,7 @@ public class PlayerController : MonoBehaviour, IKillable
                 break;
 
             case DeathType.DeadZone:
-                Die(deathType, spikeAnchor, shellSeat);
+                Die(deathType, spikeAnchor, shellSeat, spikeSurface);
                 break;
 
             default:
@@ -803,6 +823,7 @@ public class PlayerController : MonoBehaviour, IKillable
     // 독: poisonDelay 뒤 '그때의 위치'에서 사망
     IEnumerator PoisonRoutine()
     {
+        poisonVisualStartedAt = Time.time;
         yield return new WaitForSeconds(poisonDelay);
         poisonRoutine = null;
 
@@ -819,8 +840,12 @@ public class PlayerController : MonoBehaviour, IKillable
     }
 
     // 사망 확정: shell 생성 → 영혼세계 진입 (영혼세계가 없으면 잠시 뒤 부활)
-    void Die(DeathType deathType, Transform spikeAnchor = null, Transform shellSeat = null)
+    void Die(DeathType deathType, Transform spikeAnchor = null, Transform shellSeat = null, Collider2D spikeSurface = null)
     {
+        if (!NeedsIntroSpikePlacement || deathType != DeathType.Spike)
+            spikeSurface = null;
+        // Only the first death after crossing the 1-1 intro fall trigger is eligible.
+        introSpikePlacementPending = false;
         isDead = true;
         SHELLJungyoonVFXRuntime.PlayDeath(this, deathType);
 
@@ -838,7 +863,7 @@ public class PlayerController : MonoBehaviour, IKillable
         rb.linearVelocity = Vector2.zero;
 
         // shell을 먼저 만들어야, 영혼세계 진입 시 현실세계와 함께 멈춤
-        Shell shell = SpawnShellFor(deathType, spikeAnchor, shellSeat);
+        Shell shell = SpawnShellFor(deathType, spikeAnchor, shellSeat, spikeSurface);
         if (shell == null || SHELLSoundAuto.UsesStage01Audio(gameObject.scene) || SHELLStage02Feedback.AppliesTo(this))
             SHELLSoundAuto.PlayDeath();
 
@@ -876,7 +901,7 @@ public class PlayerController : MonoBehaviour, IKillable
             rb.simulated = false;
             if (col) col.enabled = false;
             SetBodyVisible(false);
-            StartCoroutine(RespawnAfterDelay());
+            StartCoroutine(RespawnAfterDelay(deathType));
         }
     }
 
@@ -885,7 +910,7 @@ public class PlayerController : MonoBehaviour, IKillable
         deathType == DeathType.Fall || deathType == DeathType.Fire;
 
     // 사망 종류별 shell 생성 (shell이 없는 사망은 null)
-    Shell SpawnShellFor(DeathType deathType, Transform spikeAnchor, Transform shellSeat)
+    Shell SpawnShellFor(DeathType deathType, Transform spikeAnchor, Transform shellSeat, Collider2D spikeSurface)
     {
         if (shellPrefab == null) return null;
 
@@ -894,7 +919,7 @@ public class PlayerController : MonoBehaviour, IKillable
             case DeathType.Spike:
             case DeathType.saw when spikeAnchor != null:
                 {
-                    Shell shell = SpawnShell();
+                    Shell shell = SpawnShell(spikeSurface);
                     shell.OnSpikeDeath(spikeAnchor, shellSeat);      // 그 자리에 고정
                     return shell;
                 }
@@ -934,7 +959,7 @@ public class PlayerController : MonoBehaviour, IKillable
         return Vector2.one;
     }
 
-    Shell SpawnShell()
+    Shell SpawnShell(Collider2D spikeSurface = null)
     {
         Shell shell = Instantiate(shellPrefab, transform.position, Quaternion.identity);
         if (shell != null)
@@ -942,6 +967,8 @@ public class PlayerController : MonoBehaviour, IKillable
             Vector2 scale = GetShellScaleAtSpawn();
             shell.transform.localScale = Vector3.Scale(
                 shell.transform.localScale, new Vector3(scale.x, scale.y, 1f));
+            if (spikeSurface != null)
+                shell.AlignToSpikeSurface(spikeSurface);
             SHELLJungyoonVFXRuntime.PlayCorpseSpawn(shell.transform.position,
                 playSound: !SHELLSoundAuto.UsesStage01Audio(gameObject.scene) && !SHELLStage02Feedback.AppliesTo(this));
         }
@@ -971,21 +998,22 @@ public class PlayerController : MonoBehaviour, IKillable
     }
 
     // 영혼세계 종료(5초 경과 또는 E키) → 부활
-    void HandleReturn()
+    void HandleReturn() => RespawnAtCheckpoint(playSound: isSoul);
+
+    void RespawnAtCheckpoint(bool playSound)
     {
         if (!isDead || (soulWorldController != null && soulWorldController.IsGameOverPending)) return;
-        bool returningFromSoul = isSoul;
         Revive(GetRespawnPosition());
-        if (returningFromSoul || gameObject.scene.name == "Stage02")
+        if (playSound || gameObject.scene.name == "Stage02")
             SHELLSoundAuto.PlayRespawn(gameObject.scene);
     }
 
-    IEnumerator RespawnAfterDelay()
+    IEnumerator RespawnAfterDelay(DeathType deathType)
     {
         yield return new WaitForSeconds(respawnDelay);
         if (!isDead) yield break;
 
-        HandleReturn();
+        RespawnAtCheckpoint(playSound: deathType == DeathType.Fall);
         DeathRespawned?.Invoke();
     }
 
@@ -1005,6 +1033,7 @@ public class PlayerController : MonoBehaviour, IKillable
         if (point == null || point == respawnPoint) return false;
         if (respawnPoint != null && point.Order < respawnPoint.Order) return false;
 
+        introSpikePlacementPending = false;
         respawnPoint = point;
         point.ActivateMarker();
         return true;
@@ -1028,6 +1057,7 @@ public class PlayerController : MonoBehaviour, IKillable
     public void Revive(Vector3 position)
     {
         bool wasDead = isDead;
+        introSpikePlacementPending = false;
         if (soulShellCollider != null && col != null)
             Physics2D.IgnoreCollision(col, soulShellCollider, false);
 
@@ -1065,6 +1095,49 @@ public class PlayerController : MonoBehaviour, IKillable
 
         if (wasDead)
             SHELLJungyoonVFXRuntime.PlayRespawn(this);
+    }
+
+    internal void SetPoisonVisualColor(Color waterColor)
+    {
+        // Match the actual contacted pool's hue/saturation. Lift only brightness
+        // so long underwater sections do not camouflage the player.
+        Color.RGBToHSV(waterColor, out float hue, out float saturation, out float value);
+        poisonVisualColor = Color.HSVToRGB(hue, saturation, Mathf.Max(0.85f, value));
+        poisonVisualColor.a = 1f;
+    }
+
+    void LateUpdate()
+    {
+        // Apply a legible poison effect to the actual locomotion/swim frames.
+        if (poisonRoutine == null || isDead || isSoul || poisonVisualMaterial == null || spriteRenderer == null)
+        {
+            RestorePoisonVisual();
+            return;
+        }
+        if (!poisonVisualApplied)
+        {
+            materialBeforePoison = spriteRenderer.sharedMaterial;
+            spriteRenderer.sharedMaterial = poisonVisualMaterial;
+            poisonVisualApplied = true;
+        }
+        float pulse = 0.5f + 0.5f * Mathf.Sin((Time.time - poisonVisualStartedAt) * Mathf.PI * 2f * 1.2f);
+        spriteRenderer.GetPropertyBlock(poisonVisualProperties);
+        poisonVisualProperties.SetFloat(PoisonStrengthHash, Mathf.Lerp(0.30f, 0.42f, pulse));
+        poisonVisualProperties.SetColor(PoisonColorHash, poisonVisualColor);
+        spriteRenderer.SetPropertyBlock(poisonVisualProperties);
+    }
+
+    void RestorePoisonVisual()
+    {
+        if (!poisonVisualApplied) return;
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sharedMaterial = materialBeforePoison;
+            spriteRenderer.GetPropertyBlock(poisonVisualProperties);
+            poisonVisualProperties.SetFloat(PoisonStrengthHash, 0f);
+            spriteRenderer.SetPropertyBlock(poisonVisualProperties);
+        }
+        poisonVisualApplied = false;
     }
 
     void SetSoulLook(bool soul)

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "SHELL_Lever_A_On.wav",
+    "duration_seconds": 0.145,
+    "rms_dbfs": -23.0,
+    "peak_dbfs": -10.98
+  },
+  {
+    "file": "SHELL_Lever_A_Off.wav",
+    "duration_seconds": 0.155,
+    "rms_dbfs": -23.0,
+    "peak_dbfs": -11.39
+  }
+]
