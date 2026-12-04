@@ -23,6 +23,9 @@ public class WeightButton : MonoBehaviour
 
     [Tooltip("압력이 사라진 뒤 버튼이 올라오기까지 기다리는 시간. 점프로 잠깐 뜰 때 깜빡이지 않게 함")]
     [SerializeField] private float releaseDelay = 0.1f;
+    [SerializeField] private AudioClip pressFollowupSound;
+
+    internal AudioClip PressFollowupSound => pressFollowupSound;
     [SerializeField] private bool holdShellOnPlate;
     [SerializeField] private bool soulOnly;
     [FormerlySerializedAs("effectsOnlyInSpiritWorld")]
@@ -46,6 +49,8 @@ public class WeightButton : MonoBehaviour
     void Awake()
     {
         area = GetComponent<Collider2D>();
+        if (pressFollowupSound == null && IsStage01SpikeSwitch())
+            pressFollowupSound = Resources.Load<AudioClip>("SHELL_SFX/stage01_spike_switch");
         if (pressurePlayer != null)
             assignedPlayer = pressurePlayer.GetComponent<PlayerController>();
         else if (allowPlayerOnShellPlate && platformWhilePressed != null)
@@ -62,6 +67,22 @@ public class WeightButton : MonoBehaviour
         filter.useTriggers = false;
 
         UpdateSprite();
+    }
+
+    bool IsStage01SpikeSwitch()
+    {
+        if (gameObject.scene.name is not ("Stage01" or "Stage01_tmp_sh") || onPressed == null)
+            return false;
+
+        for (int index = 0; index < onPressed.GetPersistentEventCount(); index++)
+        {
+            if (onPressed.GetPersistentMethodName(index) == nameof(RetractingCeilingSpikes.SetExtended) &&
+                onPressed.GetPersistentTarget(index) is RetractingCeilingSpikes spikes &&
+                spikes.gameObject.name == "1-5")
+                return true;
+        }
+
+        return false;
     }
 
     void FixedUpdate()
@@ -85,6 +106,8 @@ public class WeightButton : MonoBehaviour
             UpdateSprite();
             Debug.Log("버튼 눌림!");
             SHELLGimmickVFX.PlayButtonPress(targetRenderer, transform);
+            if (pressFollowupSound != null)
+                SHELLSoundAuto.PlayWeightButtonSequence(pressFollowupSound);
             SHELLGimmickVFX.InvokeWithPlatformReveal(onPressed, this, targetRenderer);
         }
         else if (!shouldBePressed && IsPressed)
