@@ -70,6 +70,7 @@ public class PlayerController : MonoBehaviour, IKillable
     readonly ContactPoint2D[] groundContacts = new ContactPoint2D[16];
     MovingPlatform groundPlatform;
     readonly RaycastHit2D[] movingGroundHits = new RaycastHit2D[8];
+    readonly Collider2D[] shellJumpOverlaps = new Collider2D[8];
     Vector2 groundVelocity;     // 밟고 있는 이동 발판의 속도
     Vector2 lastGroundVelocity; // 직전 물리 프레임에 맞춰 준 발판 속도 (방향이 꺾일 때 비교용)
     bool onMovingPlatform;      // 이동 발판을 밟고 있는지
@@ -328,7 +329,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
         if (jumpRequested)
         {
-            jumpBufferTimer = jumpBufferTime;
+            jumpBufferTimer = groundedShell != null ? Mathf.Max(jumpBufferTime, 0.24f) : jumpBufferTime;
 
             Debug.Log(
                 $"[점프 접수] 바닥={grounded}, 독 안={inPoison}, " +
@@ -338,9 +339,7 @@ public class PlayerController : MonoBehaviour, IKillable
         }
 
         // 점프 입력이 없으면 타이머를 줄임
-        if (jumpRequested)
-            jumpBufferTimer = jumpBufferTime;
-        else
+        if (!jumpRequested)
             jumpBufferTimer = Mathf.Max(0f, jumpBufferTimer - Time.fixedDeltaTime);
 
         jumpRequested = false;
@@ -353,15 +352,21 @@ public class PlayerController : MonoBehaviour, IKillable
         {
             jumpSupportSpeed = shellBody.linearVelocity.y;
         }
-        float supportTolerance = groundedShell != null ? 0.1f : 0.01f;
-        if (grounded && (keptLoopSupport || (rb.linearVelocity.y - jumpSupportSpeed) * g <= supportTolerance))
+        const float shellJumpRiseTolerance = 0.45f;
+        bool shellJumpSupport = groundedShell != null &&
+            (rb.linearVelocity.y - jumpSupportSpeed) * g <= shellJumpRiseTolerance;
+        if (!shellJumpSupport && !inPoison && (!grounded || jumpBufferTimer > 0f))
+            shellJumpSupport = HasShellJumpSupport(g, shellJumpRiseTolerance);
+
+        if (shellJumpSupport)
+            coyoteTimer = Mathf.Max(coyoteTime, 0.15f);
+        else if (groundedShell == null && grounded &&
+            (keptLoopSupport || (rb.linearVelocity.y - jumpSupportSpeed) * g <= 0.01f))
             coyoteTimer = coyoteTime;
         else
             coyoteTimer = Mathf.Max(0f, coyoteTimer - Time.fixedDeltaTime);
 
         // 톱니에 붙은 시체 위: 조작이 없으면 시체에 고정된 것처럼 따라감
-        velocity = RideSawShell(velocity, grounded);
-
         bool jumping = jumpBufferTimer > 0f && coyoteTimer > 0f && !inPoison;
         if (jumping)
         {
@@ -375,6 +380,15 @@ public class PlayerController : MonoBehaviour, IKillable
             coyoteTimer = 0f;   // 한 번 쓰면 바로 소모
 
             Debug.Log($"[점프 실행] 바닥={grounded} (코요테 점프={!grounded})", this);
+        }
+        else if ((rb.linearVelocity.y - jumpSupportSpeed) * g <= shellJumpRiseTolerance)
+        {
+            velocity = RideSawShell(velocity, grounded);
+        }
+        else
+        {
+            rideShell = null;
+            rideGraceTimer = 0f;
         }
 
         if (carryByDisplacement && !jumping)
@@ -468,6 +482,85 @@ public class PlayerController : MonoBehaviour, IKillable
 
         animator.SetInteger(SwimPoseHash, 0);
         animator.Play(InteractStateHash, 0, 0f);
+    }
+
+    bool HasShellJumpSupport(float gravity, float riseTolerance)
+    {
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(groundLayer);
+        Bounds bounds = col.bounds;
+        Vector2 foot = FootPoint();
+        // Probe with a flat strip across the feet so the rounded player collider
+        // cannot miss the upper corner of a shell when approaching it from the side.
+        float stepHeight = bounds.size.y * 0.16f;
+        Vector2 origin = foot + Vector2.up * (gravity * stepHeight);
+        Vector2 probeSize = new Vector2(bounds.size.x + 0.14f, 0.025f);
+        int count = Physics2D.BoxCast(origin, probeSize, 0f, Vector2.down * gravity,
+            filter, movingGroundHits, stepHeight + 0.14f);
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit2D hit = movingGroundHits[i];
+            if (hit.collider == null || Physics2D.GetIgnoreCollision(col, hit.collider) ||
+                hit.distance <= 0f || hit.normal.y * gravity < 0.5f ||
+                (hit.point.y - foot.y) * gravity > stepHeight)
+                continue;
+
+            Shell shell = hit.collider.GetComponentInParent<Shell>();
+            if (shell == null || shell.IsTurningOnConveyor)
+                continue;
+
+            Rigidbody2D body = hit.collider.attachedRigidbody;
+            float supportSpeed = shell.IsAttachedToConveyor ? shell.ConveyorVelocity.y
+                : body != null ? body.GetPointVelocity(hit.point).y : 0f;
+            if ((rb.linearVelocity.y - supportSpeed) * gravity <= riseTolerance)
+                return true;
+        }
+
+        // At a lip the cast can start inside the shell, so it has no usable contact
+        // normal. Check the top face of nearly horizontal shell boxes directly.
+        const float gapBelowFeet = 0.14f;
+        Vector2 bandCenter = foot + Vector2.up * (gravity * (stepHeight - gapBelowFeet) * 0.5f);
+        Vector2 bandSize = new Vector2(probeSize.x, stepHeight + gapBelowFeet);
+        filter.useTriggers = true;
+        filter.SetLayerMask(LayerMask.GetMask("Shell"));
+        count = Physics2D.OverlapBox(bandCenter, bandSize, 0f, filter, shellJumpOverlaps);
+        for (int i = 0; i < count; i++)
+        {
+            if (shellJumpOverlaps[i] is not BoxCollider2D floor ||
+                Physics2D.GetIgnoreCollision(col, floor))
+                continue;
+
+            Shell shell = floor.GetComponentInParent<Shell>();
+            if (shell == null)
+                continue;
+
+            // On a solid belt the shell temporarily becomes a trigger near the roller.
+            // Allow a jump from its upper face without restoring rotating contact forces.
+            bool canJumpDuringTurn = shell.IsTurningOnConveyor && shell.AllowsJumpDuringConveyorTurn;
+            if ((floor.isTrigger && !canJumpDuringTurn) ||
+                Mathf.Abs(floor.transform.up.y) < (canJumpDuringTurn ? 0.87f : 0.98f))
+                continue;
+
+            Vector2 localFoot = floor.transform.InverseTransformPoint(foot);
+            Vector2 halfSize = floor.size * 0.5f;
+            float facing = Mathf.Sign(floor.transform.up.y * gravity);
+            Vector2 localSurface = floor.offset + new Vector2(
+                Mathf.Clamp(localFoot.x - floor.offset.x, -halfSize.x, halfSize.x),
+                facing * halfSize.y);
+            Vector2 surface = floor.transform.TransformPoint(localSurface);
+            float surfaceOffset = (surface.y - foot.y) * gravity;
+            if (surfaceOffset < -gapBelowFeet || surfaceOffset > stepHeight ||
+                Mathf.Abs(surface.x - foot.x) > probeSize.x * 0.5f)
+                continue;
+
+            Rigidbody2D body = floor.attachedRigidbody;
+            float supportSpeed = shell.IsAttachedToConveyor ? shell.ConveyorVelocity.y
+                : body != null ? body.GetPointVelocity(surface).y : 0f;
+            if ((rb.linearVelocity.y - supportSpeed) * gravity <= riseTolerance)
+                return true;
+        }
+
+        return false;
     }
 
     bool IsGrounded(out bool onBelt, out float beltSpeed, out Shell groundedShell, out bool onTerrain)
@@ -955,10 +1048,25 @@ public class PlayerController : MonoBehaviour, IKillable
 
     Vector2 GetShellScaleAtSpawn()
     {
+        string section = null;
+        foreach (var view in FindObjectsByType<StageViewController>(FindObjectsSortMode.None))
+        {
+            if (view.gameObject.scene == gameObject.scene && view.ControlsPlayer(this))
+            {
+                section = view.CurrentSection;
+                break;
+            }
+        }
+
         foreach (var marker in FindObjectsByType<StageViewCenter>(FindObjectsSortMode.None))
         {
-            if (marker.isActiveAndEnabled && marker.gameObject.scene == gameObject.scene &&
-                marker.ContainsShellSpawn(transform.position))
+            if (!marker.isActiveAndEnabled || marker.gameObject.scene != gameObject.scene)
+                continue;
+
+            bool applies = string.IsNullOrEmpty(marker.ShellScaleSection)
+                ? marker.ContainsShellSpawn(transform.position)
+                : marker.ShellScaleSection == section;
+            if (applies)
                 return marker.ShellScale;
         }
 

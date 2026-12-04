@@ -14,10 +14,12 @@ public class Shell : MonoBehaviour
     BoxCollider2D bodyCollider;
     internal bool WasReleasedBySpikeRetraction { get; private set; }
     bool attachedToSpikeSeat;
+    Vector3 staticSpikeContactOffset;
     bool frozeRotationBeforeAttachment;
     Vector3 scaleBeforeConveyor;
 
     public bool IsAttachedToConveyor => conveyor != null && conveyorSeat != null;
+    internal bool AllowsJumpDuringConveyorTurn => IsAttachedToConveyor && conveyor.HasSolidBody;
     public bool IsTurningOnConveyor { get; private set; }
     public Vector2 ConveyorVelocity { get; private set; }
     [SerializeField, Min(0f)] float poisonHorizontalDamping = 8f;
@@ -197,6 +199,12 @@ public class Shell : MonoBehaviour
         }
 
         conveyor = spikeAnchor.GetComponentInParent<SpikedConveyorBelt>();
+        if (conveyor == null)
+        {
+            // Retracting spikes share a height seat, not a single horizontal death spot.
+            // Keep this shell's contact X/Z independently of other shells on that spike.
+            staticSpikeContactOffset = transform.position - shellSeat.position;
+        }
         if (conveyor != null)
         {
             scaleBeforeConveyor = transform.localScale;
@@ -270,6 +278,12 @@ public class Shell : MonoBehaviour
         Quaternion rotation = conveyorSeat.rotation;
         Vector3 scale = transform.lossyScale;
         Vector3 position = GetConveyorSeatPosition(conveyorSeat, scale);
+        if (conveyor == null)
+        {
+            // Correct only height; follow spike movement without centering every shell.
+            position.x = conveyorSeat.position.x + staticSpikeContactOffset.x;
+            position.z = conveyorSeat.position.z + staticSpikeContactOffset.z;
+        }
         if (conveyor != null && conveyor.HasSolidBody && bodyCollider != null &&
             IsConveyorPoseBlocked(conveyor, position, rotation, scale))
             return false;
