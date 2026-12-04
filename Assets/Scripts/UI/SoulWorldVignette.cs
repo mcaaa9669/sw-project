@@ -49,14 +49,14 @@ public class SoulWorldVignette : MonoBehaviour
             volume.weight = 0f;
     }
 
-    public void SetMaximumStrength(bool maximum)
+    public void SetStrength(bool maximum, bool useCustomSettings, float intensity, float smoothness)
     {
         if (volume.sharedProfile == null || !volume.sharedProfile.TryGet(out Vignette defaults) ||
             !volume.profile.TryGet(out Vignette vignette))
             return;
 
-        vignette.intensity.value = maximum ? 1f : defaults.intensity.value;
-        vignette.smoothness.value = maximum ? 1f : defaults.smoothness.value;
+        vignette.intensity.value = useCustomSettings ? intensity : maximum ? 1f : defaults.intensity.value;
+        vignette.smoothness.value = useCustomSettings ? smoothness : maximum ? 1f : defaults.smoothness.value;
     }
 
     void LateUpdate()

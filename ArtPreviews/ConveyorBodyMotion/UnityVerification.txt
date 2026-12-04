@@ -1,0 +1,1 @@
+PASS: shader compiled; body motion verified forward, double speed, reverse, world pause, zero speed, and fully retracted spikes. Body shader receives the same track distance; pattern loops continuously. Player animation C# compiled; live gameplay appearance not play-tested.

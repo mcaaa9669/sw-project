@@ -639,7 +639,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: aff2580cbf0b00c47ac8d6ac5b8169cd, type: 2}
+  m_Motion: {fileID: 7400000, guid: 1fbf00b3ae0831345a7fb17cdd8c2287, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -818,7 +818,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: be656089069c1da47b868fc3fa089b98, type: 2}
+  m_Motion: {fileID: 7400000, guid: 27ed4d2305f62a84ab0343968891bd77, type: 2}
   m_Tag:
   m_SpeedParameter:
   m_MirrorParameter:
@@ -921,7 +921,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: ce5b7e5fd36dcdf478b43e2407456619, type: 2}
+  m_Motion: {fileID: 7400000, guid: c79f34010e301ee4193141296b6b413e, type: 2}
   m_Tag:
   m_SpeedParameter:
   m_MirrorParameter:
@@ -1026,7 +1026,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 1
-  m_Motion: {fileID: 7400000, guid: c42fc8d299e842c69acea322206cf39b, type: 2}
+  m_Motion: {fileID: 7400000, guid: f13dcd51d042450d8ac247ade95d2868, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -1106,7 +1106,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 1
-  m_Motion: {fileID: 7400000, guid: dadaeee3507043519ee377ef4b5173cf, type: 2}
+  m_Motion: {fileID: 7400000, guid: 1db2015bbe1347d789708ffdfdc49946, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -1186,7 +1186,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 1
-  m_Motion: {fileID: 7400000, guid: 53c60c2c084c474197b55ffa79cad625, type: 2}
+  m_Motion: {fileID: 7400000, guid: f52a3363e2704d209016e7e7ce58ea58, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

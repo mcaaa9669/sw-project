@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Cainos.InteractivePixelWater;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PoisonSwim : MonoBehaviour
@@ -67,6 +68,15 @@ public class PoisonSwim : MonoBehaviour
     {
         if (!other.TryGetComponent<PoisonTrigger>(out _))
             return;
+
+        // Detection can be on the water object itself or a sibling child.
+        PixelWater water = other.GetComponentInParent<PixelWater>();
+        if (water == null) water = other.GetComponentInChildren<PixelWater>(true);
+        if (water == null && other.transform.parent != null)
+            water = other.transform.parent.GetComponentInChildren<PixelWater>(true);
+        if (water != null && player != null)
+            player.SetPoisonVisualColor(water.waterColorEnabled
+                ? water.waterColorDeep : water.underwaterTintDeep);
 
         if (SHELLSoundAuto.UsesPoisonAndRespawnSounds(gameObject.scene))
         {

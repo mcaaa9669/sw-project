@@ -12,11 +12,14 @@ public class Shell : MonoBehaviour
     SpikedConveyorBelt conveyor;
     SpikedConveyorBelt releasedFromConveyor;
     BoxCollider2D bodyCollider;
+    internal bool WasReleasedBySpikeRetraction { get; private set; }
     bool attachedToSpikeSeat;
+    Vector3 staticSpikeContactOffset;
     bool frozeRotationBeforeAttachment;
     Vector3 scaleBeforeConveyor;
 
     public bool IsAttachedToConveyor => conveyor != null && conveyorSeat != null;
+    internal bool AllowsJumpDuringConveyorTurn => IsAttachedToConveyor && conveyor.HasSolidBody;
     public bool IsTurningOnConveyor { get; private set; }
     public Vector2 ConveyorVelocity { get; private set; }
     [SerializeField, Min(0f)] float poisonHorizontalDamping = 8f;
@@ -73,7 +76,11 @@ public class Shell : MonoBehaviour
             return;
 
         if (releasedFromConveyor != null)
-            releasedFromConveyor.CarryReleasedShell(bodyCollider, rb);
+        {
+            releasedFromConveyor.CarryReleasedShell(this, bodyCollider, rb);
+            if (attachedToSpikeSeat)
+                return;
+        }
 
         // 비활성화되거나 삭제된 독 영역은 제외
         poisonContacts.RemoveWhere(c =>
@@ -105,8 +112,24 @@ public class Shell : MonoBehaviour
     internal bool CanReattachTo(SpikedConveyorBelt belt) =>
         !attachedToSpikeSeat && releasedFromConveyor == belt;
 
-    internal bool IsOnRetractedConveyor =>
+    internal bool IsOnConveyorTread =>
         releasedFromConveyor != null && releasedFromConveyor.IsOnTread(bodyCollider);
+
+    internal bool TryReattachToConveyor(SpikedConveyorBelt belt, Transform tooth)
+    {
+        if (!CanReattachTo(belt))
+            return false;
+
+        Transform seat = tooth.GetChild(0);
+        Vector3 attachedScale = transform.lossyScale;
+        attachedScale.y *= belt.AttachedShellHeightScale;
+        Vector3 position = GetConveyorSeatPosition(seat, attachedScale);
+        if (bodyCollider != null && IsConveyorPoseBlocked(belt, position, seat.rotation, attachedScale))
+            return false;
+
+        OnSpikeDeath(tooth, seat);
+        return IsAttachedToConveyor;
+    }
 
     void Start()
     {
@@ -128,6 +151,33 @@ public class Shell : MonoBehaviour
     }
 
     // ����: ���� ��ġ�� ����
+    internal void AlignToSpikeSurface(Collider2D surface)
+    {
+        if (surface == null || bodyCollider == null) return;
+
+        // Use the final scaled shell collider, not the player's differently shaped body.
+        Physics2D.SyncTransforms();
+        Vector2 outward = surface.transform.up;
+        Vector2 surfacePoint;
+        if (surface is BoxCollider2D box)
+            surfacePoint = box.transform.TransformPoint(box.offset + Vector2.up * (box.size.y * 0.5f));
+        else
+        {
+            Bounds bounds = surface.bounds;
+            surfacePoint = (Vector2)bounds.center + outward *
+                (Mathf.Abs(outward.x) * bounds.extents.x + Mathf.Abs(outward.y) * bounds.extents.y);
+        }
+
+        Bounds shellBounds = bodyCollider.bounds;
+        float underside = Vector2.Dot(shellBounds.center, outward) -
+            (Mathf.Abs(outward.x) * shellBounds.extents.x + Mathf.Abs(outward.y) * shellBounds.extents.y);
+        float penetration = Vector2.Dot(surfacePoint, outward) - underside;
+        if (penetration <= 0f) return;
+
+        transform.position += (Vector3)(outward * (penetration + 0.005f));
+        rb.position = transform.position;
+    }
+
     public void OnSpikeDeath(Transform spikeAnchor = null, Transform shellSeat = null)
     {
         if (spikeAnchor == null)
@@ -149,6 +199,12 @@ public class Shell : MonoBehaviour
         }
 
         conveyor = spikeAnchor.GetComponentInParent<SpikedConveyorBelt>();
+        if (conveyor == null)
+        {
+            // Retracting spikes share a height seat, not a single horizontal death spot.
+            // Keep this shell's contact X/Z independently of other shells on that spike.
+            staticSpikeContactOffset = transform.position - shellSeat.position;
+        }
         if (conveyor != null)
         {
             scaleBeforeConveyor = transform.localScale;
@@ -169,6 +225,7 @@ public class Shell : MonoBehaviour
         if (releasedFromConveyor != null)
         {
             releasedFromConveyor = null;
+            WasReleasedBySpikeRetraction = false;
             if (WorldStateManager.Instance != null)
                 WorldStateManager.Instance.ForgetReleasedShellSnapshot(rb);
         }
@@ -179,8 +236,10 @@ public class Shell : MonoBehaviour
         if (conveyor != null && conveyor.HasSolidBody)
         {
             rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            if (conveyor.AreSpikesRetracting)
-                releasedFromConveyor = conveyor;
+            if (releasedFromConveyor != conveyor)
+                WasReleasedBySpikeRetraction = false;
+            releasedFromConveyor = conveyor;
+            WasReleasedBySpikeRetraction |= conveyor.AreSpikesRetracting;
         }
 
         attachedToSpikeSeat = false;
@@ -217,30 +276,39 @@ public class Shell : MonoBehaviour
     bool TryFollowConveyorSeat()
     {
         Quaternion rotation = conveyorSeat.rotation;
-        Vector3 offset = Vector3.zero;
-        if (bodyCollider != null)
+        Vector3 scale = transform.lossyScale;
+        Vector3 position = GetConveyorSeatPosition(conveyorSeat, scale);
+        if (conveyor == null)
         {
-            Vector2 underside = bodyCollider.offset - Vector2.up * (bodyCollider.size.y * 0.5f);
-            offset = rotation * Vector3.Scale(underside, transform.lossyScale);
+            // Correct only height; follow spike movement without centering every shell.
+            position.x = conveyorSeat.position.x + staticSpikeContactOffset.x;
+            position.z = conveyorSeat.position.z + staticSpikeContactOffset.z;
         }
-
-        Vector3 position = conveyorSeat.position - offset;
         if (conveyor != null && conveyor.HasSolidBody && bodyCollider != null &&
-            IsConveyorPoseBlocked(position, rotation))
+            IsConveyorPoseBlocked(conveyor, position, rotation, scale))
             return false;
 
         transform.SetPositionAndRotation(position, rotation);
         return true;
     }
 
-    bool IsConveyorPoseBlocked(Vector3 position, Quaternion rotation)
+    Vector3 GetConveyorSeatPosition(Transform seat, Vector3 scale)
+    {
+        if (bodyCollider == null)
+            return seat.position;
+
+        Vector2 underside = bodyCollider.offset - Vector2.up * (bodyCollider.size.y * 0.5f);
+        return seat.position - seat.rotation * Vector3.Scale(underside, scale);
+    }
+
+    bool IsConveyorPoseBlocked(SpikedConveyorBelt belt, Vector3 position, Quaternion rotation, Vector3 scale)
     {
         // The attached shell is kinematic. Test its route before moving it into a wall.
         var filter = new ContactFilter2D { useTriggers = false };
         filter.SetLayerMask(LayerMask.GetMask("Ground", "Wall"));
-        Vector2 size = Vector2.Scale(bodyCollider.size, transform.lossyScale);
+        Vector2 size = Vector2.Scale(bodyCollider.size, scale);
         size = Vector2.Max(size - Vector2.one * 0.02f, Vector2.one * 0.01f);
-        Vector3 localCenter = Vector3.Scale(bodyCollider.offset, transform.lossyScale);
+        Vector3 localCenter = Vector3.Scale(bodyCollider.offset, scale);
         Vector2 from = transform.position + transform.rotation * localCenter;
         Vector2 to = position + rotation * localCenter;
         Vector2 travel = to - from;
@@ -250,7 +318,7 @@ public class Shell : MonoBehaviour
             Physics2D.BoxCast(from, size, transform.eulerAngles.z, direction, filter,
                 conveyorMoveHits, travel.magnitude);
             foreach (RaycastHit2D hit in conveyorMoveHits)
-                if (!hit.collider.transform.IsChildOf(conveyor.transform) &&
+                if (!hit.collider.transform.IsChildOf(belt.transform) &&
                     Vector2.Dot(hit.normal, direction) < -0.01f)
                     return true;
         }
@@ -258,7 +326,7 @@ public class Shell : MonoBehaviour
         // Check the destination too because the shell can rotate around the rollers.
         Physics2D.OverlapBox(to, size, rotation.eulerAngles.z, filter, conveyorPoseHits);
         foreach (Collider2D hit in conveyorPoseHits)
-            if (!hit.transform.IsChildOf(conveyor.transform))
+            if (!hit.transform.IsChildOf(belt.transform))
                 return true;
         return false;
     }

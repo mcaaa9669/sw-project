@@ -1,0 +1,38 @@
+[
+  {
+    "floorWorldY": 0.0184,
+    "guid": "8a3f59629c484e1390b2b49338b9d610",
+    "ppu": 376.5217391304348,
+    "baseWorldWidth": 1.15,
+    "pivotX": 0.5364953886693017,
+    "state": "Real_Off",
+    "pivotY": 0.09421371610845296
+  },
+  {
+    "floorWorldY": 0.0184,
+    "guid": "95d900da9e64446ca1e09fa673448ca9",
+    "ppu": 368.69565217391306,
+    "baseWorldWidth": 1.15,
+    "pivotX": 0.41761320296789406,
+    "state": "Real_On",
+    "pivotY": 0.09444338118022329
+  },
+  {
+    "floorWorldY": 0.0184,
+    "guid": "7ed9adb949cd4409b2b22358b75557ea",
+    "ppu": 376.5217391304348,
+    "baseWorldWidth": 1.15,
+    "pivotX": 0.5364953886693017,
+    "state": "Spirit_Off",
+    "pivotY": 0.18352791068580543
+  },
+  {
+    "floorWorldY": 0.0184,
+    "guid": "08664e2e612f49179a602317b2dafaf2",
+    "ppu": 368.69565217391306,
+    "baseWorldWidth": 1.15,
+    "pivotX": 0.41761320296789406,
+    "state": "Spirit_On",
+    "pivotY": 0.18375757575757576
+  }
+]

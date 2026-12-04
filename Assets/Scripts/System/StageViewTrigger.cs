@@ -47,6 +47,8 @@ public sealed class StageViewTrigger : MonoBehaviour
 
         if (introFallCheckpoint != null)
         {
+            if (viewIndex == 1 && gameObject.scene.name == "Stage01")
+                player.ArmIntroSpikePlacement();
             introPlayer = player;
             introPlayer.DeathRespawned += PlayIntroDialogue;
         }

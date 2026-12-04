@@ -1,0 +1,1 @@
+PASS: spirit-lever material imported and shader compiled synchronously; cyan surface and soft-halo controls are active. In-game appearance not play-tested.
