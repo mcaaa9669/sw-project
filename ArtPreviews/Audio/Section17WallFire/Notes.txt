@@ -1,0 +1,1 @@
+Preview only; no game assets, scenes or event bindings modified. Synthesized using the existing game jump and wall sound as quiet timbral layers plus filtered texture/noise, rounded rising tones and short fire exhale. Comparison order: actual jump at game volume 0.38, A, B, C. Mono PCM16 44100Hz.

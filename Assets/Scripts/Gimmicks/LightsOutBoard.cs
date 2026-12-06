@@ -12,6 +12,7 @@ public class LightsOutBoard : MonoBehaviour
     [SerializeField] int rows = 1;
     [Tooltip("왼쪽 위부터 오른쪽으로, 줄 단위 순서 (rows x columns 개)")]
     [SerializeField] List<LightsOutTile> tiles = new();
+    [SerializeField] List<Lever> stateLevers = new();
 
     [Header("시작 상태")]
     [Tooltip("1 = 켜짐, 0 = 꺼짐. 줄은 / 로 구분. 예) 3x3: 010/111/010")]
@@ -71,7 +72,11 @@ public class LightsOutBoard : MonoBehaviour
     // 칸 번호는 0부터 (왼쪽 첫 칸 = 0). PressureButton의 onPressed에서 바로 호출 가능
     public void Press(int index)
     {
-        if (solved && lockWhenSolved) return;
+        if (solved && lockWhenSolved)
+        {
+            Refresh();
+            return;
+        }
         if (index < 0 || index >= lights.Length) return;
 
         Toggle(index);
@@ -114,6 +119,8 @@ public class LightsOutBoard : MonoBehaviour
     {
         for (int i = 0; i < tiles.Count && i < lights.Length; i++)
             if (tiles[i] != null) tiles[i].SetOn(lights[i]);
+        for (int i = 0; i < stateLevers.Count && i < lights.Length; i++)
+            if (stateLevers[i] != null) stateLevers[i].SetPulledWithoutEvents(lights[i]);
     }
 
 #if UNITY_EDITOR

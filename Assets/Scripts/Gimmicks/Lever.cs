@@ -127,6 +127,12 @@ public class Lever : MonoBehaviour
         if (changed) SHELLStage02Feedback.LeverChanged(this, targetRenderer, pulled);
     }
 
+    internal void SetPulledWithoutEvents(bool pulled)
+    {
+        IsPulled = pulled;
+        UpdateSprite();
+    }
+
     void UpdateSprite()
     {
         if (targetRenderer == null)
