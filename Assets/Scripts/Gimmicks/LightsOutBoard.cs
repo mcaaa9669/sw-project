@@ -46,7 +46,10 @@ public class LightsOutBoard : MonoBehaviour
             if (tiles[i] == null) continue;
             tiles[i].Board = this;
             tiles[i].Index = i;
+            tiles[i].ConfigureTransitionSounds(torchOnSound, torchOffSound);
         }
+        foreach (Lever lever in stateLevers)
+            if (lever != null) lever.EnableLocalInteractionSound();
     }
 
     void Start()
@@ -73,7 +76,7 @@ public class LightsOutBoard : MonoBehaviour
                 lights[i] = i < flat.Length && flat[i] == '1';
         }
 
-        Refresh();
+        Refresh(false);
         InitializeLeverPositions();
     }
 
@@ -94,21 +97,12 @@ public class LightsOutBoard : MonoBehaviour
         {
             Lever lever = stateLevers[index];
             bool pulled = lever.IsPulled;
-            bool changed = leverPositions[index] != pulled;
             leverPositions[index] = pulled;
-
-            if (changed && (torchOnSound != null || torchOffSound != null))
-            {
-                SHELLSFX5AutoWiring.SynchronizeLeverState(lever);
-                if (pulled) SHELLSFX8.PlayLeverOn();
-                else SHELLSFX8.PlayLeverOff();
-            }
         }
         Toggle(index);
         Refresh();
 
-        AudioClip sound = lights[index] ? torchOnSound : torchOffSound;
-        SHELLSoundAuto.PlayEffect(sound);
+
 
         if (!solved && IsGoal())
         {
@@ -152,10 +146,10 @@ public class LightsOutBoard : MonoBehaviour
                 stateLevers[i].SetPulledWithoutEvents(leverPositions[i]);
     }
 
-    void Refresh()
+    void Refresh(bool playSounds = true)
     {
         for (int i = 0; i < tiles.Count && i < lights.Length; i++)
-            if (tiles[i] != null) tiles[i].SetOn(lights[i]);
+            if (tiles[i] != null) tiles[i].SetOn(lights[i], playSounds);
 
     }
 

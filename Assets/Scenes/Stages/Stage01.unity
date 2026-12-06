@@ -57482,7 +57482,7 @@ MonoBehaviour:
     tightenLeftExitBarrierAfterEntry: 1
     disableOnEntry: {fileID: 0}
     orthographicSize: 8
-    backgroundMode: 0
+    backgroundMode: 2
     backgroundCenter: {x: 0, y: 0}
     transitionDuration: 0.65
   openingDialogue: {fileID: 1236882059}

@@ -67,6 +67,7 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             }
             if (pulled == previous) continue;
             leverStates[lever] = pulled;
+            if (lever.UsesLocalInteractionSound) continue;
             if (SHELLStage02Feedback.AppliesTo(lever)) continue;
             if (SHELLSoundAuto.MuteTestStage01DeviceSounds(lever)) continue;
             if (pulled) SHELLSFX8.PlayLeverOn();

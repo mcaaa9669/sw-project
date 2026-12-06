@@ -59,6 +59,20 @@ public static class SHELLSFX8
         oneShotSource.PlayOneShot(clip, Mathf.Clamp01(volume) * ShellAudioSettings.Effects);
     }
 
+    internal static void PlayAttached(Component emitter, AudioClip clip, float volume, ref AudioSource source)
+    {
+        if (!Application.isPlaying || emitter == null || clip == null) return;
+        if (source == null)
+        {
+            source = emitter.gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = false;
+            source.spatialBlend = 0f;
+            source.volume = 1f;
+        }
+        source.PlayOneShot(clip, Mathf.Clamp01(volume) * ShellAudioSettings.Effects);
+    }
+
     public static void PlayLeverOn() => Play(LeverOn, 0.65f);
     public static void PlayLeverOff() => Play(LeverOff, 0.65f);
     public static void PlayPlatformMove() => Play(PlatformMove, 0.47f);

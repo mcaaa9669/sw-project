@@ -57,11 +57,11 @@ internal static class CodexSection17Verification
             tracked.position = deathPoint;
             viewIndex.SetValue(controller,Array.IndexOf(views,view));
             var soulPosition = typeof(PlayerController).GetMethod("GetShelllessSoulStartPosition",Private);
-            Check(Vector3.Distance((Vector3)soulPosition.Invoke(scenePlayer,null),deathPoint)<.001f,
+            Check(Vector3.Distance((Vector3)soulPosition.Invoke(scenePlayer,new object[]{DeathType.Fire}),deathPoint)<.001f,
                 "1-7 shell-free spirit entry moved away from death position");
             viewIndex.SetValue(controller,0);
             var respawnPosition = typeof(PlayerController).GetMethod("GetRespawnPosition",Private);
-            Check(Vector3.Distance((Vector3)soulPosition.Invoke(scenePlayer,null),
+            Check(Vector3.Distance((Vector3)soulPosition.Invoke(scenePlayer,new object[]{DeathType.Fire}),
                 (Vector3)respawnPosition.Invoke(scenePlayer,null))<.001f,"Other sections' shell-free entry changed");
             tracked.position = originalPosition;
             viewIndex.SetValue(controller,originalIndex);

@@ -31,6 +31,15 @@ public class Lever : MonoBehaviour
     Collider2D interactionArea;
 
     public bool IsPulled { get; private set; }
+    AudioSource interactionSource;
+    internal bool UsesLocalInteractionSound { get; private set; }
+
+    internal void EnableLocalInteractionSound()
+    {
+        UsesLocalInteractionSound = true;
+        SHELLSFX5AutoWiring.SynchronizeLeverState(this);
+    }
+
 
     void Awake()
     {
@@ -124,7 +133,14 @@ public class Lever : MonoBehaviour
         IsPulled = pulled;
         UpdateSprite();
         SHELLGimmickVFX.InvokeWithPlatformReveal(pulled ? onActivated : onDeactivated, this, targetRenderer);
-        if (changed) SHELLStage02Feedback.LeverChanged(this, targetRenderer, pulled);
+        if (changed && UsesLocalInteractionSound && IsPulled == pulled)
+        {
+            SHELLSFX8.PlayAttached(this, SHELLSFX8.Clip(pulled ? SHELLSFX8.LeverOn : SHELLSFX8.LeverOff),
+                0.85f, ref interactionSource);
+            SHELLSFX5AutoWiring.SynchronizeLeverState(this);
+        }
+        if (changed && !UsesLocalInteractionSound)
+            SHELLStage02Feedback.LeverChanged(this, targetRenderer, pulled);
     }
 
     internal void SetPulledWithoutEvents(bool pulled)

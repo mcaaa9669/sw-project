@@ -14,8 +14,8 @@ namespace UnityEngine {
  public static class Random{public static int Range(int a,int b)=>a;}
 }
 namespace UnityEngine.Events{public class UnityEvent{public Action callback;public void Invoke(){callback?.Invoke();}}}
-public class LightsOutTile{public LightsOutBoard Board;public int Index;public bool IsOn;public void SetOn(bool b){IsOn=b;}}
-public class Lever{public bool IsPulled;public void SetPulledWithoutEvents(bool b){IsPulled=b;}}
+public class LightsOutTile{public LightsOutBoard Board;public int Index;public bool IsOn;public void SetOn(bool b){IsOn=b;} public void SetOn(bool b,bool sound){IsOn=b;} public void ConfigureTransitionSounds(UnityEngine.AudioClip on,UnityEngine.AudioClip off){}}
+public class Lever{public bool IsPulled;public void SetPulledWithoutEvents(bool b){IsPulled=b;} public void EnableLocalInteractionSound(){}}
 public static class SHELLGimmickVFX{public static void InvokeWithPlatformReveal(UnityEvent e,object owner,object renderer){e?.Invoke();}}
 public static class Flow { public static List<string> Events=new List<string>(); }
 public static class SHELLSoundAuto {
@@ -67,6 +67,7 @@ class Program {
   Check(Flow.Events.Count==2&&Flow.Events[0]=="reveal"&&Flow.Events[1]=="completion","Completion not synchronized with reveal event");
   board.Press(0);board.Press(1);
   Check(reveals==1&&SHELLSoundAuto.Played.Count==1,"Repeated completion after solve");
+  DeathLocationRegression.Run();
   Console.WriteLine("PASS: actual LightsOutBoard source tested: original initial pattern, all 8 ON/OFF operations and neighboring flame changes, untouched handle stability, reset and solved lock. Completion also verified absent at reset, once on solve immediately after reveal callback, and not repeated by later inputs. Unity input/rendering/audio output not exercised.");
  }
 }
