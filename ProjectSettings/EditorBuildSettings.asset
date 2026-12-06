@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Stages/Stage01.unity
     guid: 1d001609b69f15b4f90e6ac3cfbf1027
   - enabled: 1
+    path: Assets/Scenes/Main/Cutscene Stage01-02.unity
+    guid: 2306abaee0804986b8e37e819abedfd8
+  - enabled: 1
     path: Assets/Scenes/Stages/Stage02.unity
     guid: 722b60cb4670fad49ab44f251f2c9727
   - enabled: 1
