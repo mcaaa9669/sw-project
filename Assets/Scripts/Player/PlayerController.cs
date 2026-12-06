@@ -128,6 +128,7 @@ public class PlayerController : MonoBehaviour, IKillable
     public bool IsGravityFlipped => gravitySign < 0f;
     public event System.Action<bool> GravityFlipped;   // true = 반전됨
 
+    internal SpriteRenderer BodySprite => spriteRenderer;
     public bool IsDead => isDead;
     public bool IsStandingOnShell => previousGroundedShell != null;
     public bool IsSoul => isSoul;

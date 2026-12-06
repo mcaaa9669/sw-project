@@ -185,10 +185,10 @@ public sealed class SHELLSoundAuto : MonoBehaviour
             audioSource.PlayOneShot(clip, strength * ShellAudioSettings.Effects);
     }
 
-    internal static void PlayWeightButtonSequence(AudioClip sequence)
+    internal static void PlayEffect(AudioClip clip)
     {
-        if (instance != null && instance.audioSource != null && sequence != null)
-            instance.audioSource.PlayOneShot(sequence, ShellAudioSettings.Effects);
+        if (instance != null && instance.audioSource != null && clip != null)
+            instance.audioSource.PlayOneShot(clip, ShellAudioSettings.Effects);
     }
 
     public static void PlayMenuClick()

@@ -61,6 +61,7 @@ public class Hazard : MonoBehaviour
         {
             DeathType.saw when stickShellToSaw => transform,
             DeathType.Spike when stickShellToSpike => transform,
+            DeathType.Spike when GetComponentInParent<FlippingSpikePlatform>() != null => transform,
             DeathType.Spike => GetComponentInParent<RotatingSpikeBlock>()?.transform,
             _ => null
         };

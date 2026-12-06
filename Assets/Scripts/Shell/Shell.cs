@@ -14,6 +14,9 @@ public class Shell : MonoBehaviour
     BoxCollider2D bodyCollider;
     internal bool WasReleasedBySpikeRetraction { get; private set; }
     bool attachedToSpikeSeat;
+    Transform flippingSpikeAnchor;
+    float gravityBeforeFlippingAttachment;
+    bool rotationFrozenBeforeFlippingAttachment;
     Vector3 staticSpikeContactOffset;
     bool frozeRotationBeforeAttachment;
     Vector3 scaleBeforeConveyor;
@@ -47,6 +50,9 @@ public class Shell : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (flippingSpikeAnchor != null &&
+            Vector2.Dot(flippingSpikeAnchor.up, Vector2.up) <= 0f)
+            ReleaseFromFlippingPlatform();
         if (attachedToSpikeSeat)
         {
             if (conveyor != null && conveyor.AreSpikesRetracting)
@@ -194,6 +200,12 @@ public class Shell : MonoBehaviour
 
         if (shellSeat == null)
         {
+            if (spikeAnchor.GetComponentInParent<FlippingSpikePlatform>() != null)
+            {
+                flippingSpikeAnchor = spikeAnchor;
+                gravityBeforeFlippingAttachment = rb.gravityScale;
+                rotationFrozenBeforeFlippingAttachment = frozeRotationBeforeAttachment;
+            }
             transform.SetParent(spikeAnchor, true);
             return;
         }
@@ -229,6 +241,24 @@ public class Shell : MonoBehaviour
             if (WorldStateManager.Instance != null)
                 WorldStateManager.Instance.ForgetReleasedShellSnapshot(rb);
         }
+    }
+
+    void ReleaseFromFlippingPlatform()
+    {
+        // Once the spike face turns sideways/downward it can no longer hold a shell.
+        // Detach in world space, and discard any spirit-world freeze snapshot.
+        flippingSpikeAnchor = null;
+        transform.SetParent(null, true);
+        rb.freezeRotation = rotationFrozenBeforeFlippingAttachment;
+        rb.gravityScale = gravityBeforeFlippingAttachment;
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        if (WorldStateManager.Instance != null)
+            WorldStateManager.Instance.ResumeReleasedShell(rb);
+        else
+            rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.WakeUp();
     }
 
     void ReleaseFromConveyor()
