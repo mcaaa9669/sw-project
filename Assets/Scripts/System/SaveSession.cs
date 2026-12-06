@@ -11,6 +11,7 @@ public class GameSave
     public string section;
     public string updatedAt;
     public string createdAt;
+    public string[] coins;      // 모은 코인 ID 목록 (예: "1-3")
 }
 
 public static class SaveSession
@@ -18,6 +19,8 @@ public static class SaveSession
     public const string FirstStage = "Stage01";
     public static GameSave Current { get; private set; }
     static GameSave pendingResume;
+    // 저장 슬롯 없이 스테이지 씬을 바로 실행했을 때(에디터 테스트 등) 모은 코인
+    static readonly HashSet<string> unsavedCoins = new HashSet<string>();
     static string SaveDirectory => Path.Combine(Application.persistentDataPath, "Saves");
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -25,6 +28,7 @@ public static class SaveSession
     {
         Current = null;
         pendingResume = null;
+        unsavedCoins.Clear();
     }
 
     public static bool IsSaveStage(string sceneName)
@@ -35,7 +39,42 @@ public static class SaveSession
 
     public static GameSave Create()
     {
-        return Write(Guid.NewGuid().ToString("N"), FirstStage);
+        return Write(Guid.NewGuid().ToString("N"), FirstStage, null, Array.Empty<string>());
+    }
+
+    public static int CoinCount => Current != null ? (Current.coins?.Length ?? 0) : unsavedCoins.Count;
+
+    public static bool HasCoin(string coinId)
+    {
+        if (string.IsNullOrEmpty(coinId)) return false;
+        return Current != null
+            ? Current.coins != null && Array.IndexOf(Current.coins, coinId) >= 0
+            : unsavedCoins.Contains(coinId);
+    }
+
+    // 코인을 모은 것으로 기록하고 바로 저장한다. 저장 위치(스테이지·구간)는 그대로 둔다.
+    // 처음 모은 코인이면 true.
+    public static bool CollectCoin(string coinId)
+    {
+        if (string.IsNullOrEmpty(coinId) || HasCoin(coinId)) return false;
+
+        if (Current == null)
+        {
+            unsavedCoins.Add(coinId);
+            return true;
+        }
+
+        var coins = new List<string>(Current.coins ?? Array.Empty<string>()) { coinId };
+        Current.coins = coins.ToArray();    // 파일 저장에 실패해도 이번 실행 동안은 모은 상태로 둔다
+        try
+        {
+            Current = Write(Current.id, Current.stage, Current.section, Current.coins);
+        }
+        catch (Exception error) when (IsFileError(error))
+        {
+            Debug.LogError($"코인 수집을 저장할 수 없습니다. {error.Message}");
+        }
+        return true;
     }
 
     public static GameSave[] List()
@@ -136,8 +175,12 @@ public static class SaveSession
         return error is IOException || error is UnauthorizedAccessException || error is ArgumentException;
     }
 
-    static GameSave Write(string id, string stage, string section = null)
+    static GameSave Write(string id, string stage, string section = null, string[] coins = null)
     {
+        // 코인을 따로 넘기지 않으면 같은 슬롯의 기존 기록을 이어받는다. (슬롯 없이 모은 코인은 새 슬롯에 담음)
+        coins ??= Current != null
+            ? (Current.id == id ? Current.coins : null)
+            : (unsavedCoins.Count > 0 ? new List<string>(unsavedCoins).ToArray() : null);
         Directory.CreateDirectory(SaveDirectory);
         string path = GetPath(id);
         string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
@@ -145,7 +188,8 @@ public static class SaveSession
         var save = new GameSave
         {
             id = id, stage = stage, section = section, updatedAt = now,
-            createdAt = Current?.id == id ? Current.createdAt ?? now : now
+            createdAt = Current?.id == id ? Current.createdAt ?? now : now,
+            coins = coins ?? Array.Empty<string>()
         };
         try
         {

@@ -42,7 +42,15 @@ public sealed class StageViewController : MonoBehaviour
         public ViewMode backgroundMode;
         public Vector2 backgroundCenter;
         [Min(0f)] public float transitionDuration;
+        [Tooltip("플레이 중 이 구간에 들어올 때 한 번 재생할 대사. 재시도·이어하기로 이 구간에서 시작할 때는 재생하지 않는다.")]
+        public DialoguePlayer entryDialogue;
     }
+
+    // 재시도로 씬을 다시 불러와도 같은 구간 대사가 또 나오지 않도록, 게임을 켜 둔 동안 본 대사를 기억한다.
+    private static readonly System.Collections.Generic.HashSet<string> playedEntryDialogues = new();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetPlayedDialogues() => playedEntryDialogues.Clear();
 
     [SerializeField] private Transform player;
     [SerializeField] private Transform background;
@@ -186,6 +194,10 @@ public sealed class StageViewController : MonoBehaviour
             elapsed = view.transitionDuration;
             UpdateView(1f);
         }
+
+        if (!firstView && view.entryDialogue != null &&
+            playedEntryDialogues.Add(gameObject.scene.name + "/" + view.name))
+            view.entryDialogue.Play();
     }
 
     public void RevealStageBadge(int index)

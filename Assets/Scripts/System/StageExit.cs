@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,6 +18,20 @@ public sealed class StageExit : MonoBehaviour
     string cutsceneScene = "Cutscene Stage01-02";
     [SerializeField, Min(0f), Tooltip("암전 시간(초)")]
     float fadeDuration = 0.8f;
+
+    [Header("코인 수집 현황")]
+    // 암전 → 코인 수가 크게 페이드 인 → 유지 → 다음 씬 로드 → 검은 화면과 함께 페이드 아웃되며 스토리 시작
+    [SerializeField, Tooltip("암전된 화면에 지금까지 모은 코인 수를 크게 보여 준다.")]
+    bool showCoinSummary = true;
+    [SerializeField, Tooltip("개수 옆에 띄울 코인 그림. 비우면 'COIN 3 / 10'처럼 글자로만 표시한다.")]
+    Sprite coinIcon;
+    [SerializeField] TMP_FontAsset coinFont;
+    [SerializeField, Min(0f), Tooltip("코인 수가 커지며 나타나는 시간(초)")]
+    float coinSummaryFade = 0.5f;
+    [SerializeField, Min(0f), Tooltip("코인 수를 멈춰서 보여 주는 시간(초)")]
+    float coinSummaryDuration = 1.2f;
+    [SerializeField, Min(0f), Tooltip("다음 씬이 열린 뒤 코인 수와 검은 화면이 함께 사라지는 시간(초)")]
+    float coinSummaryFadeOut = 1.0f;
 
     bool used;
 
@@ -60,19 +75,42 @@ public sealed class StageExit : MonoBehaviour
         CanvasGroup fade = UIFade.CreateBlackOverlay(0f);
         fade.blocksRaycasts = false;
         DontDestroyOnLoad(fade.gameObject);
-        fade.gameObject.AddComponent<SceneFade>().Begin(fade, target, fadeDuration);
+        var sceneFade = fade.gameObject.AddComponent<SceneFade>();
+        if (showCoinSummary)
+            sceneFade.SetCoinSummary(coinIcon, coinFont, coinSummaryFade, coinSummaryDuration, coinSummaryFadeOut);
+        sceneFade.Begin(fade, target, fadeDuration);
     }
 
     sealed class SceneFade : MonoBehaviour
     {
+        bool showCoins;
+        Sprite coinIcon;
+        TMP_FontAsset coinFont;
+        float coinFade;
+        float coinHold;
+        float coinFadeOut;
+
+        public void SetCoinSummary(Sprite icon, TMP_FontAsset font, float fade, float hold, float fadeOut)
+        {
+            showCoins = true;
+            coinIcon = icon;
+            coinFont = font;
+            coinFade = fade;
+            coinHold = hold;
+            coinFadeOut = fadeOut;
+        }
+
         public void Begin(CanvasGroup group, string scene, float duration) =>
             StartCoroutine(Run(group, scene, duration));
 
         IEnumerator Run(CanvasGroup group, string scene, float duration)
         {
             yield return UIFade.Fade(group, 0f, 1f, duration);
+            if (showCoins)
+                yield return CoinSummary.Appear(group, coinIcon, coinFont, coinFade, coinHold);
             yield return SceneManager.LoadSceneAsync(scene);
-            yield return UIFade.Fade(group, 1f, 0f, duration);
+            // 코인 수는 검은 화면의 자식이라 함께 사라지며, 그 사이 다음 씬의 컷씬이 시작된다.
+            yield return UIFade.Fade(group, 1f, 0f, showCoins ? coinFadeOut : duration);
             Destroy(gameObject);
         }
     }
