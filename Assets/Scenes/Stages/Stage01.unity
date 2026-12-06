@@ -1788,7 +1788,7 @@ Transform:
   m_GameObject: {fileID: 101425613}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 68.43, y: 6.28, z: -10}
+  m_LocalPosition: {x: 68.34, y: 5.84, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1927,72 +1927,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4863355952554908545, guid: d39672cc18ccd9545840277c51264e6f, type: 3}
   m_PrefabInstance: {fileID: 1779284565}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &115309565
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Cainos/Interactive Pixel Water/Pixel Water
-  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AmbientWaveMul: 1
-    - _BlurAmountDeep: 14
-    - _BlurAmountShallow: 8
-    - _DistortionScale: 0.6
-    - _DistortionSpeed: 1
-    - _DistortionStrength: 0.5
-    - _LightShaftDepth: 2
-    - _LightShaftPower: 2
-    - _LightShaftScale: 1.4
-    - _LightShaftSpeed: 0.7
-    - _LightShaftTilt: -0.2
-    - _StencilReference: 123
-    - _SurfaceDistortionMul: 5
-    - _SurfaceThicknessLower: 1
-    - _SurfaceThicknessUpper: 1
-    m_Colors:
-    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
-    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
-    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
-    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
-    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
-    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
-    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
-    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
-    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
-    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!4 &117445347 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3564026850829729314, guid: b51901e6748833e4695e0c1db509dcd4, type: 3}
@@ -9106,12 +9040,20 @@ PrefabInstance:
       value: lamps (7)
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.71
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.62
+      value: -0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11262,12 +11204,20 @@ PrefabInstance:
       value: lamps (6)
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.25
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.62
+      value: -0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.z
@@ -14426,13 +14376,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2013562261}
     - target: {fileID: -1067350843109265207, guid: af6af41878e92524abd3cf9129db2005, type: 3}
-      propertyPath: animateTraversal
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -1067350843109265207, guid: af6af41878e92524abd3cf9129db2005, type: 3}
       propertyPath: activationSound
       value: 
       objectReference: {fileID: 8300000, guid: cbc67829e76e4956b6a9d5a00db803a5, type: 3}
+    - target: {fileID: -1067350843109265207, guid: af6af41878e92524abd3cf9129db2005, type: 3}
+      propertyPath: animateTraversal
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4668608340895863566, guid: af6af41878e92524abd3cf9129db2005, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.4481653
@@ -16152,12 +16102,20 @@ PrefabInstance:
       value: lamps (1)
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.29
+      value: -5.46
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.62
+      value: -0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.z
@@ -23695,6 +23653,72 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!21 &1039850451
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cainos/Interactive Pixel Water/Pixel Water
+  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientWaveMul: 1
+    - _BlurAmountDeep: 14
+    - _BlurAmountShallow: 8
+    - _DistortionScale: 0.6
+    - _DistortionSpeed: 1
+    - _DistortionStrength: 0.5
+    - _LightShaftDepth: 2
+    - _LightShaftPower: 2
+    - _LightShaftScale: 1.4
+    - _LightShaftSpeed: 0.7
+    - _LightShaftTilt: -0.2
+    - _StencilReference: 123
+    - _SurfaceDistortionMul: 5
+    - _SurfaceThicknessLower: 1
+    - _SurfaceThicknessUpper: 1
+    m_Colors:
+    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
+    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
+    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
+    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
+    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
+    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
+    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
+    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
+    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
+    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1001 &1045294457
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24838,12 +24862,20 @@ PrefabInstance:
       value: lamps (2)
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.76
+      value: -3.91
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.62
+      value: -0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.z
@@ -26986,7 +27018,7 @@ PrefabInstance:
     - target: {fileID: 4593611037498499687, guid: 7f171a66d52b1ef4398b1422c8313795, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 115309565}
+      objectReference: {fileID: 1039850451}
     - target: {fileID: 4593611037498499704, guid: 7f171a66d52b1ef4398b1422c8313795, type: 3}
       propertyPath: size.x
       value: 2.237032
@@ -27042,12 +27074,20 @@ PrefabInstance:
       value: lamps (4)
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.78
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.62
+      value: -0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.z
@@ -27167,11 +27207,119 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1582461909}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1411257863}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 1098028925}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_Target
+      value: 
+      objectReference: {fileID: 1243106614}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_Target
+      value: 
+      objectReference: {fileID: 1617092578}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_Target
+      value: 
+      objectReference: {fileID: 368663921}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_Target
+      value: 
+      objectReference: {fileID: 1932392599}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_Target
+      value: 
+      objectReference: {fileID: 1765605482}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_Target
+      value: 
+      objectReference: {fileID: 2064537052}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_Target
+      value: 
+      objectReference: {fileID: 327710026}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
@@ -27179,7 +27327,79 @@ PrefabInstance:
       value: FlipOver
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: FlipOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: FlipOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
+      value: FlipOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_MethodName
+      value: FlipOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_MethodName
+      value: FlipOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_MethodName
+      value: FlipOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_MethodName
+      value: FlipOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_MethodName
+      value: FlipOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_MethodName
+      value: FlipOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: FlippingSpikePlatform, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: FlippingSpikePlatform, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: FlippingSpikePlatform, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
+      value: FlippingSpikePlatform, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_TargetAssemblyTypeName
+      value: FlippingSpikePlatform, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_TargetAssemblyTypeName
+      value: FlippingSpikePlatform, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_TargetAssemblyTypeName
+      value: FlippingSpikePlatform, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_TargetAssemblyTypeName
+      value: FlippingSpikePlatform, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_TargetAssemblyTypeName
+      value: FlippingSpikePlatform, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
+      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_TargetAssemblyTypeName
       value: FlippingSpikePlatform, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
@@ -27187,216 +27407,36 @@ PrefabInstance:
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 1411257863}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: FlipOver
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: FlippingSpikePlatform, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_Target
-      value: 
-      objectReference: {fileID: 1098028925}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: FlipOver
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: FlippingSpikePlatform, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_Target
-      value: 
-      objectReference: {fileID: 1243106614}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
-      value: FlipOver
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: FlippingSpikePlatform, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_Target
-      value: 
-      objectReference: {fileID: 1617092578}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_MethodName
-      value: FlipOver
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_TargetAssemblyTypeName
-      value: FlippingSpikePlatform, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_Target
-      value: 
-      objectReference: {fileID: 368663921}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_MethodName
-      value: FlipOver
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_TargetAssemblyTypeName
-      value: FlippingSpikePlatform, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[5].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_Target
-      value: 
-      objectReference: {fileID: 1932392599}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_MethodName
-      value: FlipOver
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_TargetAssemblyTypeName
-      value: FlippingSpikePlatform, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[6].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_Target
-      value: 
-      objectReference: {fileID: 1765605482}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_MethodName
-      value: FlipOver
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_TargetAssemblyTypeName
-      value: FlippingSpikePlatform, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[7].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_Target
-      value: 
-      objectReference: {fileID: 2064537052}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_MethodName
-      value: FlipOver
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_TargetAssemblyTypeName
-      value: FlippingSpikePlatform, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[8].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_Target
-      value: 
-      objectReference: {fileID: 327710026}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_MethodName
-      value: FlipOver
-      objectReference: {fileID: 0}
-    - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
-      propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_TargetAssemblyTypeName
-      value: FlippingSpikePlatform, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2317284671422845443, guid: 1bf06892630d400d9fa2ab0b581db9e7, type: 3}
       propertyPath: onActivated.m_PersistentCalls.m_Calls.Array.data[9].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -29240,6 +29280,84 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 41d4294f662241e458641e7328f39628, type: 3}
+--- !u!1 &1391776318
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1391776320}
+  - component: {fileID: 1391776319}
+  m_Layer: 3
+  m_Name: Left Exit Barrier - 1-7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!61 &1391776319
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391776318}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 200}
+  m_EdgeRadius: 0
+--- !u!4 &1391776320
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391776318}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 104.87333, y: 7.94, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1392407221 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8369383532742148375, guid: 5fd9ed34f1f755643b41c4b41d7077e5, type: 3}
@@ -30408,11 +30526,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!61 &1446023134 stripped
-BoxCollider2D:
-  m_CorrespondingSourceObject: {fileID: 6768518883353814520, guid: 5a1d60388ee68c245abf4e117ff470f6, type: 3}
-  m_PrefabInstance: {fileID: 1192538448}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1449000519
 GameObject:
   m_ObjectHideFlags: 0
@@ -30446,11 +30559,6 @@ Transform:
   - {fileID: 1057994519}
   m_Father: {fileID: 2049268158}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!224 &1465474936 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8218099025055418753, guid: 0703be07b01161f42a1f899b0db35027, type: 3}
-  m_PrefabInstance: {fileID: 1987654331}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1473170082
 GameObject:
   m_ObjectHideFlags: 0
@@ -31970,12 +32078,20 @@ PrefabInstance:
       value: lamps
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.76
+      value: -6.93
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.62
+      value: -0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.z
@@ -33912,12 +34028,20 @@ PrefabInstance:
       value: lamps (5)
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.69
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.62
+      value: -0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.z
@@ -35043,13 +35167,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2055804285}
     - target: {fileID: -1067350843109265207, guid: af6af41878e92524abd3cf9129db2005, type: 3}
-      propertyPath: animateTraversal
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -1067350843109265207, guid: af6af41878e92524abd3cf9129db2005, type: 3}
       propertyPath: activationSound
       value: 
       objectReference: {fileID: 8300000, guid: cbc67829e76e4956b6a9d5a00db803a5, type: 3}
+    - target: {fileID: -1067350843109265207, guid: af6af41878e92524abd3cf9129db2005, type: 3}
+      propertyPath: animateTraversal
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4668608340895863566, guid: af6af41878e92524abd3cf9129db2005, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.3814
@@ -43045,12 +43169,20 @@ PrefabInstance:
       value: lamps (3)
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.33
+      value: -2.37
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.62
+      value: -0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8925541232960016731, guid: 9f7ad2f8c103b31478cba12c34748315, type: 3}
       propertyPath: m_LocalPosition.z
@@ -43119,11 +43251,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3753033503579246626, guid: 5196764e5caa193488592cbe3ba988a7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 23.09
+      value: 58.81
       objectReference: {fileID: 0}
     - target: {fileID: 3753033503579246626, guid: 5196764e5caa193488592cbe3ba988a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.25
+      value: 5.29
       objectReference: {fileID: 0}
     - target: {fileID: 3753033503579246626, guid: 5196764e5caa193488592cbe3ba988a7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -44696,72 +44828,6 @@ Transform:
   - {fileID: 341918250}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!21 &1853502793
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Cainos/Interactive Pixel Water/Pixel Water
-  m_Shader: {fileID: 4800000, guid: fb2bece584ef8de46908093f3ebc0a23, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AmbientWaveMul: 1
-    - _BlurAmountDeep: 14
-    - _BlurAmountShallow: 8
-    - _DistortionScale: 0.6
-    - _DistortionSpeed: 1
-    - _DistortionStrength: 0.5
-    - _LightShaftDepth: 2
-    - _LightShaftPower: 2
-    - _LightShaftScale: 1.4
-    - _LightShaftSpeed: 0.7
-    - _LightShaftTilt: -0.2
-    - _StencilReference: 123
-    - _SurfaceDistortionMul: 5
-    - _SurfaceThicknessLower: 1
-    - _SurfaceThicknessUpper: 1
-    m_Colors:
-    - _AmbientWaveAmptitude: {r: 0.01, g: 0.007, b: 0.003, a: 0.01}
-    - _AmbientWaveFrequency: {r: 2, g: 4, b: 8, a: 6}
-    - _AmbientWaveSpeed: {r: 4, g: -7, b: 10, a: 0.5}
-    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _LightShaftColor: {r: 0.23137255, g: 0.25852698, b: 0.32156864, a: 0.4}
-    - _SurfaceColorLower: {r: 0.30980393, g: 0.31039932, b: 0.3764706, a: 0.2}
-    - _SurfaceColorUpper: {r: 0.83137256, g: 0.83332235, b: 0.8862745, a: 0.2}
-    - _UnderwaterTintDeep: {r: 0.3932792, g: 0.23834105, b: 0.49056602, a: 1}
-    - _UnderwaterTintShallow: {r: 0.78221786, g: 0.8127188, b: 0.8867924, a: 1}
-    - _WaterColorDeep: {r: 0.40115395, g: 0.26148093, b: 0.49056602, a: 0.4}
-    - _WaterColorShallow: {r: 0.4963955, g: 0.71362895, b: 0.9150943, a: 0.101960786}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!4 &1856451345 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6309599118117444222, guid: e8bae36b607017047ace9061609051d9, type: 3}
@@ -53906,16 +53972,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4022357211491415540, guid: 0703be07b01161f42a1f899b0db35027, type: 3}
   m_PrefabInstance: {fileID: 1987654331}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1987654333 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9151056964965800764, guid: 0703be07b01161f42a1f899b0db35027, type: 3}
-  m_PrefabInstance: {fileID: 1987654331}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &1987654335 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8729303862370903046, guid: 0703be07b01161f42a1f899b0db35027, type: 3}
-  m_PrefabInstance: {fileID: 1987654331}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1994236037 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3564026850829729314, guid: 406ae01b7bf025d478da7b57dfe1715c, type: 3}
@@ -56436,7 +56492,7 @@ MonoBehaviour:
     hideDeathCount: 0
     deathLimit: 0
     cameraMode: 0
-    cameraCenter: {x: 68.43, y: 6.28}
+    cameraCenter: {x: 116.04, y: 7.94}
     shiftCameraAtPlayerX: 0
     cameraShiftThresholdX: 0
     cameraShiftOffsetX: 0
@@ -56456,8 +56512,8 @@ MonoBehaviour:
     soulWorldTimeOverride: 13
     startWhenPastCheckpoint: {fileID: 1722171926}
     saveEntry: {fileID: 0}
-    leftExitBarrier: {fileID: 1446023134}
-    tightenLeftExitBarrierAfterEntry: 0
+    leftExitBarrier: {fileID: 1391776319}
+    tightenLeftExitBarrierAfterEntry: 1
     disableOnEntry: {fileID: 0}
     orthographicSize: 6
     backgroundMode: 2
@@ -57639,7 +57695,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.44
+      value: 1.28
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -57692,7 +57748,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.24
+      value: 2.44
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -57798,7 +57854,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.06
+      value: -1.67
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -57851,7 +57907,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.74
+      value: -1.88
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -58275,11 +58331,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.02
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.409
+      value: -0.6
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: 230435afa4eb4e3287eff23b9e56011a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -58592,3 +58648,4 @@ SceneRoots:
   - {fileID: 205715969}
   - {fileID: 38529976}
   - {fileID: 253497587}
+  - {fileID: 1391776320}
