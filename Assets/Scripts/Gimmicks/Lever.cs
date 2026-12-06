@@ -9,6 +9,14 @@ public class Lever : MonoBehaviour
     static readonly HashSet<Lever> toggleLevers = new HashSet<Lever>();
     static int lastToggleFrame = -1;
 
+    // Reload Domain이 꺼져 있어도 플레이 시작마다 static 값 초기화
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        toggleLevers.Clear();
+        lastToggleFrame = -1;
+    }
+
     [SerializeField] SpriteRenderer targetRenderer;
     [SerializeField] Sprite offSprite;
     [SerializeField] Sprite onSprite;
@@ -117,6 +125,12 @@ public class Lever : MonoBehaviour
         UpdateSprite();
         SHELLGimmickVFX.InvokeWithPlatformReveal(pulled ? onActivated : onDeactivated, this, targetRenderer);
         if (changed) SHELLStage02Feedback.LeverChanged(this, targetRenderer, pulled);
+    }
+
+    internal void SetPulledWithoutEvents(bool pulled)
+    {
+        IsPulled = pulled;
+        UpdateSprite();
     }
 
     void UpdateSprite()

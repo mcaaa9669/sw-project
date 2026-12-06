@@ -61,9 +61,22 @@ public class Hazard : MonoBehaviour
         {
             DeathType.saw when stickShellToSaw => transform,
             DeathType.Spike when stickShellToSpike => transform,
+            DeathType.Spike when GetComponentInParent<FlippingSpikePlatform>() != null => transform,
             DeathType.Spike => GetComponentInParent<RotatingSpikeBlock>()?.transform,
             _ => null
         };
-        player.Kill(deathType, anchor, stickShellToSpike ? shellSeat : null);
+        Collider2D spikeSurface = null;
+        if (deathType == DeathType.Spike && player.NeedsIntroSpikePlacement &&
+            anchor == null && TryGetComponent(out Collider2D surface))
+        {
+            // Correct only the first 1-1 intro fall; all ordinary spike deaths retain
+            // their original shell placement.
+            Vector2 outward = surface.transform.up;
+            Rigidbody2D body = other.attachedRigidbody;
+            bool approaching = body != null && Vector2.Dot(body.linearVelocity, outward) < -0.01f;
+            if (approaching || Vector2.Dot(other.bounds.center - surface.bounds.center, outward) >= 0f)
+                spikeSurface = surface;
+        }
+        player.Kill(deathType, anchor, stickShellToSpike ? shellSeat : null, spikeSurface);
     }
 }

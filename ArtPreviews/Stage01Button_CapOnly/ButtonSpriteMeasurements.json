@@ -1,0 +1,38 @@
+[
+  {
+    "sourceWidth": 2172,
+    "width": 4.611058,
+    "guid": "3eca5acfd1c14cccb494c77065d995df",
+    "height": 1.1142473090692124,
+    "sourceHeight": 724,
+    "baseline": -0.10543445,
+    "name": "Button_Stage01_CapOnly_Up"
+  },
+  {
+    "sourceWidth": 2172,
+    "width": 4.611058,
+    "guid": "6cdcfa8b2aa14c91b190b657bb173cf7",
+    "height": 0.6837274614472123,
+    "sourceHeight": 724,
+    "baseline": -0.10543445,
+    "name": "Button_Stage01_CapOnly_Down"
+  },
+  {
+    "sourceWidth": 2172,
+    "width": 4.611058,
+    "guid": "4a2bb2d851f2ce840bea27c4047281f1",
+    "height": 1.1225730488095238,
+    "sourceHeight": 724,
+    "baseline": -0.10543445,
+    "name": "Button_Stage01_SpiritCapOnly_Up"
+  },
+  {
+    "sourceWidth": 2172,
+    "width": 4.611058,
+    "guid": "4532e5d7d83ca244882eaa0d07b9cfcd",
+    "height": 0.6930229183431952,
+    "sourceHeight": 724,
+    "baseline": -0.10543445,
+    "name": "Button_Stage01_SpiritCapOnly_Down"
+  }
+]

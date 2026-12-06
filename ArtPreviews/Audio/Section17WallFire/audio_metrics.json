@@ -1,0 +1,17 @@
+{
+  "A_Warm_Stone_Rise_FireOut.wav": {
+    "duration_seconds": 0.82,
+    "peak_dbfs": -3.74,
+    "rms_dbfs": -20.32
+  },
+  "B_Wooden_Lift_Soft_Puff.wav": {
+    "duration_seconds": 0.7,
+    "peak_dbfs": -5.22,
+    "rms_dbfs": -20.0
+  },
+  "C_Spirit_Rise_Gentle_Fizzle.wav": {
+    "duration_seconds": 0.94,
+    "peak_dbfs": -4.45,
+    "rms_dbfs": -20.0
+  }
+}

@@ -37,7 +37,6 @@ public class PlayerController : MonoBehaviour, IKillable
     [Header("Soul World")]
     [SerializeField] bool useSoulWorld = true;
     [SerializeField] bool soulWorldOnFall = true;              // 추가: 끄면 낭떠러지 사망은 영혼세계 없이 바로 부활// 끄면 영혼세계 없이 바로 부활
-    [SerializeField] bool soulWorldOnFire = true;              // 화염 사망 시 영혼세계로 (낭떠러지 설정과 별개)
     [SerializeField] SoulWorldController soulWorldController;  // 비우면 씬에서 자동으로 찾음
     [SerializeField] Color soulTint = new Color(0.6f, 0.85f, 1f, 0.5f); // 영혼 외형 (임시)
 
@@ -71,6 +70,7 @@ public class PlayerController : MonoBehaviour, IKillable
     readonly ContactPoint2D[] groundContacts = new ContactPoint2D[16];
     MovingPlatform groundPlatform;
     readonly RaycastHit2D[] movingGroundHits = new RaycastHit2D[8];
+    readonly Collider2D[] shellJumpOverlaps = new Collider2D[8];
     Vector2 groundVelocity;     // 밟고 있는 이동 발판의 속도
     Vector2 lastGroundVelocity; // 직전 물리 프레임에 맞춰 준 발판 속도 (방향이 꺾일 때 비교용)
     bool onMovingPlatform;      // 이동 발판을 밟고 있는지
@@ -95,7 +95,25 @@ public class PlayerController : MonoBehaviour, IKillable
 
     bool isDead;        // 현실의 몸이 죽었는지 (영혼 상태 포함)
     bool isSoul;        // 영혼으로 활동 중인지
+    bool introSpikePlacementPending;
+    internal bool NeedsIntroSpikePlacement => introSpikePlacementPending && !isDead && gameObject.scene.name == "Stage01";
+
+    internal void ArmIntroSpikePlacement()
+    {
+        introSpikePlacementPending = gameObject.scene.name == "Stage01" && !isDead;
+    }
+
     Coroutine poisonRoutine;
+    Material poisonVisualMaterial;
+    Material materialBeforePoison;
+    MaterialPropertyBlock poisonVisualProperties;
+    bool poisonVisualApplied;
+    float poisonVisualStartedAt;
+    float poisonVisualDuration;
+    // Fallback derived from the existing poison prefab, not a separate art palette.
+    Color poisonVisualColor = new Color(0.695f, 0.453f, 0.85f, 1f);
+    static readonly int PoisonColorHash = Shader.PropertyToID("_PoisonColor");
+    static readonly int PoisonStrengthHash = Shader.PropertyToID("_PoisonStrength");
     Vector3 startPosition;
     Collider2D soulShellCollider;   // 영혼이 빠져나온 shell (겹쳐 있으므로 충돌 무시)
 
@@ -110,6 +128,7 @@ public class PlayerController : MonoBehaviour, IKillable
     public bool IsGravityFlipped => gravitySign < 0f;
     public event System.Action<bool> GravityFlipped;   // true = 반전됨
 
+    internal SpriteRenderer BodySprite => spriteRenderer;
     public bool IsDead => isDead;
     public bool IsStandingOnShell => previousGroundedShell != null;
     public bool IsSoul => isSoul;
@@ -123,6 +142,8 @@ public class PlayerController : MonoBehaviour, IKillable
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
         poisonSwim = GetComponent<PoisonSwim>();
+        poisonVisualMaterial = Resources.Load<Material>("SHELL_VFX/PlayerPoisonContrast");
+        poisonVisualProperties = new MaterialPropertyBlock();
         terrainLayer = LayerMask.NameToLayer("Ground");
         startPosition = transform.position;
 
@@ -148,6 +169,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
     void OnDisable()
     {
+        RestorePoisonVisual();
         if (soulWorldController != null)
             soulWorldController.OnReturnRequested -= HandleReturn;
     }
@@ -308,7 +330,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
         if (jumpRequested)
         {
-            jumpBufferTimer = jumpBufferTime;
+            jumpBufferTimer = groundedShell != null ? Mathf.Max(jumpBufferTime, 0.24f) : jumpBufferTime;
 
             Debug.Log(
                 $"[점프 접수] 바닥={grounded}, 독 안={inPoison}, " +
@@ -318,9 +340,7 @@ public class PlayerController : MonoBehaviour, IKillable
         }
 
         // 점프 입력이 없으면 타이머를 줄임
-        if (jumpRequested)
-            jumpBufferTimer = jumpBufferTime;
-        else
+        if (!jumpRequested)
             jumpBufferTimer = Mathf.Max(0f, jumpBufferTimer - Time.fixedDeltaTime);
 
         jumpRequested = false;
@@ -333,15 +353,21 @@ public class PlayerController : MonoBehaviour, IKillable
         {
             jumpSupportSpeed = shellBody.linearVelocity.y;
         }
-        float supportTolerance = groundedShell != null ? 0.1f : 0.01f;
-        if (grounded && (keptLoopSupport || (rb.linearVelocity.y - jumpSupportSpeed) * g <= supportTolerance))
+        const float shellJumpRiseTolerance = 0.45f;
+        bool shellJumpSupport = groundedShell != null &&
+            (rb.linearVelocity.y - jumpSupportSpeed) * g <= shellJumpRiseTolerance;
+        if (!shellJumpSupport && !inPoison && (!grounded || jumpBufferTimer > 0f))
+            shellJumpSupport = HasShellJumpSupport(g, shellJumpRiseTolerance);
+
+        if (shellJumpSupport)
+            coyoteTimer = Mathf.Max(coyoteTime, 0.15f);
+        else if (groundedShell == null && grounded &&
+            (keptLoopSupport || (rb.linearVelocity.y - jumpSupportSpeed) * g <= 0.01f))
             coyoteTimer = coyoteTime;
         else
             coyoteTimer = Mathf.Max(0f, coyoteTimer - Time.fixedDeltaTime);
 
         // 톱니에 붙은 시체 위: 조작이 없으면 시체에 고정된 것처럼 따라감
-        velocity = RideSawShell(velocity, grounded);
-
         bool jumping = jumpBufferTimer > 0f && coyoteTimer > 0f && !inPoison;
         if (jumping)
         {
@@ -355,6 +381,15 @@ public class PlayerController : MonoBehaviour, IKillable
             coyoteTimer = 0f;   // 한 번 쓰면 바로 소모
 
             Debug.Log($"[점프 실행] 바닥={grounded} (코요테 점프={!grounded})", this);
+        }
+        else if ((rb.linearVelocity.y - jumpSupportSpeed) * g <= shellJumpRiseTolerance)
+        {
+            velocity = RideSawShell(velocity, grounded);
+        }
+        else
+        {
+            rideShell = null;
+            rideGraceTimer = 0f;
         }
 
         if (carryByDisplacement && !jumping)
@@ -378,13 +413,17 @@ public class PlayerController : MonoBehaviour, IKillable
                 * Time.fixedDeltaTime;
         }
 
-        animator.SetFloat(SpeedHash, Mathf.Abs(rb.linearVelocity.x));
         // 애니메이션 전용: 짧은 접촉 끊김은 무시 (물리 판정은 grounded 그대로 사용)
         // 위로 올라가는 중(점프 직후)이면 여유 시간 없이 바로 공중 처리
         bool rising = (rb.linearVelocity.y - groundVelocity.y) * g > 1f;
         airTime = (grounded && !rising) ? 0f : airTime + Time.fixedDeltaTime;
         animator.SetBool(GroundedHash, !rising && airTime < animGroundGrace);
-        animator.SetFloat(SpeedHash, Mathf.Abs(rb.linearVelocity.x - (carryByDisplacement && !jumping ? 0f : groundVelocity.x)));
+        // Conveyor transport is physical movement, not a player walking action.
+        // Keep being carried at the existing belt speed, but animate only deliberate walking.
+        float animationSpeed = onBelt
+            ? (inputX == 0f || wallBlocked ? 0f : Mathf.Abs(targetSpeed))
+            : Mathf.Abs(rb.linearVelocity.x - (carryByDisplacement && !jumping ? 0f : groundVelocity.x));
+        animator.SetFloat(SpeedHash, animationSpeed);
         animator.SetBool(GroundedHash, grounded);
         // 독 코루틴이 도는 동안 = 중독 상태 (사망하거나 Die()에서 정지되면 false)
         animator.SetBool(PoisonedHash, poisonRoutine != null);
@@ -397,7 +436,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
         bool playingInteraction = animator.GetCurrentAnimatorStateInfo(0).fullPathHash == InteractStateHash;
         int swimPose = 0;
-        if (swimming && !grounded && !playingInteraction)
+        if (swimming && !playingInteraction)
         {
             Vector2 swimVelocity = rb.linearVelocity;
             swimVelocity.y *= g;   // 반전 상태면 몸 기준 위쪽으로 판정 (몸이 뒤집혀 있으므로)
@@ -444,6 +483,85 @@ public class PlayerController : MonoBehaviour, IKillable
 
         animator.SetInteger(SwimPoseHash, 0);
         animator.Play(InteractStateHash, 0, 0f);
+    }
+
+    bool HasShellJumpSupport(float gravity, float riseTolerance)
+    {
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(groundLayer);
+        Bounds bounds = col.bounds;
+        Vector2 foot = FootPoint();
+        // Probe with a flat strip across the feet so the rounded player collider
+        // cannot miss the upper corner of a shell when approaching it from the side.
+        float stepHeight = bounds.size.y * 0.16f;
+        Vector2 origin = foot + Vector2.up * (gravity * stepHeight);
+        Vector2 probeSize = new Vector2(bounds.size.x + 0.14f, 0.025f);
+        int count = Physics2D.BoxCast(origin, probeSize, 0f, Vector2.down * gravity,
+            filter, movingGroundHits, stepHeight + 0.14f);
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit2D hit = movingGroundHits[i];
+            if (hit.collider == null || Physics2D.GetIgnoreCollision(col, hit.collider) ||
+                hit.distance <= 0f || hit.normal.y * gravity < 0.5f ||
+                (hit.point.y - foot.y) * gravity > stepHeight)
+                continue;
+
+            Shell shell = hit.collider.GetComponentInParent<Shell>();
+            if (shell == null || shell.IsTurningOnConveyor)
+                continue;
+
+            Rigidbody2D body = hit.collider.attachedRigidbody;
+            float supportSpeed = shell.IsAttachedToConveyor ? shell.ConveyorVelocity.y
+                : body != null ? body.GetPointVelocity(hit.point).y : 0f;
+            if ((rb.linearVelocity.y - supportSpeed) * gravity <= riseTolerance)
+                return true;
+        }
+
+        // At a lip the cast can start inside the shell, so it has no usable contact
+        // normal. Check the top face of nearly horizontal shell boxes directly.
+        const float gapBelowFeet = 0.14f;
+        Vector2 bandCenter = foot + Vector2.up * (gravity * (stepHeight - gapBelowFeet) * 0.5f);
+        Vector2 bandSize = new Vector2(probeSize.x, stepHeight + gapBelowFeet);
+        filter.useTriggers = true;
+        filter.SetLayerMask(LayerMask.GetMask("Shell"));
+        count = Physics2D.OverlapBox(bandCenter, bandSize, 0f, filter, shellJumpOverlaps);
+        for (int i = 0; i < count; i++)
+        {
+            if (shellJumpOverlaps[i] is not BoxCollider2D floor ||
+                Physics2D.GetIgnoreCollision(col, floor))
+                continue;
+
+            Shell shell = floor.GetComponentInParent<Shell>();
+            if (shell == null)
+                continue;
+
+            // On a solid belt the shell temporarily becomes a trigger near the roller.
+            // Allow a jump from its upper face without restoring rotating contact forces.
+            bool canJumpDuringTurn = shell.IsTurningOnConveyor && shell.AllowsJumpDuringConveyorTurn;
+            if ((floor.isTrigger && !canJumpDuringTurn) ||
+                Mathf.Abs(floor.transform.up.y) < (canJumpDuringTurn ? 0.87f : 0.98f))
+                continue;
+
+            Vector2 localFoot = floor.transform.InverseTransformPoint(foot);
+            Vector2 halfSize = floor.size * 0.5f;
+            float facing = Mathf.Sign(floor.transform.up.y * gravity);
+            Vector2 localSurface = floor.offset + new Vector2(
+                Mathf.Clamp(localFoot.x - floor.offset.x, -halfSize.x, halfSize.x),
+                facing * halfSize.y);
+            Vector2 surface = floor.transform.TransformPoint(localSurface);
+            float surfaceOffset = (surface.y - foot.y) * gravity;
+            if (surfaceOffset < -gapBelowFeet || surfaceOffset > stepHeight ||
+                Mathf.Abs(surface.x - foot.x) > probeSize.x * 0.5f)
+                continue;
+
+            Rigidbody2D body = floor.attachedRigidbody;
+            float supportSpeed = shell.IsAttachedToConveyor ? shell.ConveyorVelocity.y
+                : body != null ? body.GetPointVelocity(surface).y : 0f;
+            if ((rb.linearVelocity.y - supportSpeed) * gravity <= riseTolerance)
+                return true;
+        }
+
+        return false;
     }
 
     bool IsGrounded(out bool onBelt, out float beltSpeed, out Shell groundedShell, out bool onTerrain)
@@ -762,7 +880,7 @@ public class PlayerController : MonoBehaviour, IKillable
         Kill(deathType, null);
     }
 
-    public void Kill(DeathType deathType, Transform spikeAnchor, Transform shellSeat = null)
+    public void Kill(DeathType deathType, Transform spikeAnchor, Transform shellSeat = null, Collider2D spikeSurface = null)
     {
         if (isSoul && deathType == DeathType.Fall)
         {
@@ -784,7 +902,7 @@ public class PlayerController : MonoBehaviour, IKillable
             case DeathType.Icicle:
             case DeathType.Fall:
             case DeathType.Fire:        // 화염: 낙사처럼 shell 없이 영혼세계로
-                Die(deathType, spikeAnchor, shellSeat);
+                Die(deathType, spikeAnchor, shellSeat, spikeSurface);
                 break;
 
             case DeathType.poison:
@@ -793,7 +911,7 @@ public class PlayerController : MonoBehaviour, IKillable
                 break;
 
             case DeathType.DeadZone:
-                Die(deathType, spikeAnchor, shellSeat);
+                Die(deathType, spikeAnchor, shellSeat, spikeSurface);
                 break;
 
             default:
@@ -804,6 +922,8 @@ public class PlayerController : MonoBehaviour, IKillable
     // 독: poisonDelay 뒤 '그때의 위치'에서 사망
     IEnumerator PoisonRoutine()
     {
+        poisonVisualStartedAt = Time.time;
+        poisonVisualDuration = Mathf.Max(0.01f, poisonDelay);
         yield return new WaitForSeconds(poisonDelay);
         poisonRoutine = null;
 
@@ -820,8 +940,12 @@ public class PlayerController : MonoBehaviour, IKillable
     }
 
     // 사망 확정: shell 생성 → 영혼세계 진입 (영혼세계가 없으면 잠시 뒤 부활)
-    void Die(DeathType deathType, Transform spikeAnchor = null, Transform shellSeat = null)
+    void Die(DeathType deathType, Transform spikeAnchor = null, Transform shellSeat = null, Collider2D spikeSurface = null)
     {
+        if (!NeedsIntroSpikePlacement || deathType != DeathType.Spike)
+            spikeSurface = null;
+        // Only the first death after crossing the 1-1 intro fall trigger is eligible.
+        introSpikePlacementPending = false;
         isDead = true;
         SHELLJungyoonVFXRuntime.PlayDeath(this, deathType);
 
@@ -839,7 +963,7 @@ public class PlayerController : MonoBehaviour, IKillable
         rb.linearVelocity = Vector2.zero;
 
         // shell을 먼저 만들어야, 영혼세계 진입 시 현실세계와 함께 멈춤
-        Shell shell = SpawnShellFor(deathType, spikeAnchor, shellSeat);
+        Shell shell = SpawnShellFor(deathType, spikeAnchor, shellSeat, spikeSurface);
         if (shell == null || SHELLSoundAuto.UsesStage01Audio(gameObject.scene) || SHELLStage02Feedback.AppliesTo(this))
             SHELLSoundAuto.PlayDeath();
 
@@ -861,10 +985,10 @@ public class PlayerController : MonoBehaviour, IKillable
         {
             BecomeSoul(shell);
         }
-        else if (canUseSoulWorld && SoulWorldWithoutShell(deathType))
+        else if (canUseSoulWorld && ShouldEnterSoulWorldWithoutShell(deathType))
         {
-            // 낭떠러지: shell 없이 리스폰 포인트에서 영혼으로 시작
-            transform.position = GetRespawnPosition();
+            // Keep shell-free deaths in section 1-7 at the actual death position.
+            transform.position = GetShelllessSoulStartPosition();
             rb.linearVelocity = Vector2.zero;
             BecomeSoul(null);
         }
@@ -877,7 +1001,7 @@ public class PlayerController : MonoBehaviour, IKillable
             rb.simulated = false;
             if (col) col.enabled = false;
             SetBodyVisible(false);
-            StartCoroutine(RespawnAfterDelay());
+            StartCoroutine(RespawnAfterDelay(deathType));
         }
     }
 
@@ -885,13 +1009,25 @@ public class PlayerController : MonoBehaviour, IKillable
     static bool IsNoShellDeath(DeathType deathType) =>
         deathType == DeathType.Fall || deathType == DeathType.Fire;
 
-    // shell 없는 사망 중 영혼세계로 갈지 (낭떠러지·화염 각각 설정)
-    bool SoulWorldWithoutShell(DeathType deathType) =>
-        (deathType == DeathType.Fall && soulWorldOnFall) ||
-        (deathType == DeathType.Fire && soulWorldOnFire);
+    Vector3 GetShelllessSoulStartPosition()
+    {
+        if (gameObject.scene.name == "Stage01")
+        {
+            foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+            foreach (StageViewController view in root.GetComponentsInChildren<StageViewController>())
+            {
+                if (view.ControlsPlayer(this) && view.CurrentSection == "1-7")
+                    return transform.position;
+            }
+        }
+        return GetRespawnPosition();
+    }
+
+    bool ShouldEnterSoulWorldWithoutShell(DeathType deathType) =>
+        IsNoShellDeath(deathType) && (deathType == DeathType.Fire || soulWorldOnFall);
 
     // 사망 종류별 shell 생성 (shell이 없는 사망은 null)
-    Shell SpawnShellFor(DeathType deathType, Transform spikeAnchor, Transform shellSeat)
+    Shell SpawnShellFor(DeathType deathType, Transform spikeAnchor, Transform shellSeat, Collider2D spikeSurface)
     {
         if (shellPrefab == null) return null;
 
@@ -900,7 +1036,7 @@ public class PlayerController : MonoBehaviour, IKillable
             case DeathType.Spike:
             case DeathType.saw when spikeAnchor != null:
                 {
-                    Shell shell = SpawnShell();
+                    Shell shell = SpawnShell(spikeSurface);
                     shell.OnSpikeDeath(spikeAnchor, shellSeat);      // 그 자리에 고정
                     return shell;
                 }
@@ -930,17 +1066,32 @@ public class PlayerController : MonoBehaviour, IKillable
 
     Vector2 GetShellScaleAtSpawn()
     {
+        string section = null;
+        foreach (var view in FindObjectsByType<StageViewController>(FindObjectsSortMode.None))
+        {
+            if (view.gameObject.scene == gameObject.scene && view.ControlsPlayer(this))
+            {
+                section = view.CurrentSection;
+                break;
+            }
+        }
+
         foreach (var marker in FindObjectsByType<StageViewCenter>(FindObjectsSortMode.None))
         {
-            if (marker.isActiveAndEnabled && marker.gameObject.scene == gameObject.scene &&
-                marker.ContainsShellSpawn(transform.position))
+            if (!marker.isActiveAndEnabled || marker.gameObject.scene != gameObject.scene)
+                continue;
+
+            bool applies = string.IsNullOrEmpty(marker.ShellScaleSection)
+                ? marker.ContainsShellSpawn(transform.position)
+                : marker.ShellScaleSection == section;
+            if (applies)
                 return marker.ShellScale;
         }
 
         return Vector2.one;
     }
 
-    Shell SpawnShell()
+    Shell SpawnShell(Collider2D spikeSurface = null)
     {
         Shell shell = Instantiate(shellPrefab, transform.position, Quaternion.identity);
         if (shell != null)
@@ -948,6 +1099,8 @@ public class PlayerController : MonoBehaviour, IKillable
             Vector2 scale = GetShellScaleAtSpawn();
             shell.transform.localScale = Vector3.Scale(
                 shell.transform.localScale, new Vector3(scale.x, scale.y, 1f));
+            if (spikeSurface != null)
+                shell.AlignToSpikeSurface(spikeSurface);
             SHELLJungyoonVFXRuntime.PlayCorpseSpawn(shell.transform.position,
                 playSound: !SHELLSoundAuto.UsesStage01Audio(gameObject.scene) && !SHELLStage02Feedback.AppliesTo(this));
         }
@@ -977,21 +1130,22 @@ public class PlayerController : MonoBehaviour, IKillable
     }
 
     // 영혼세계 종료(5초 경과 또는 E키) → 부활
-    void HandleReturn()
+    void HandleReturn() => RespawnAtCheckpoint(playSound: isSoul);
+
+    void RespawnAtCheckpoint(bool playSound)
     {
         if (!isDead || (soulWorldController != null && soulWorldController.IsGameOverPending)) return;
-        bool returningFromSoul = isSoul;
         Revive(GetRespawnPosition());
-        if (returningFromSoul || gameObject.scene.name == "Stage02")
+        if (playSound || gameObject.scene.name == "Stage02")
             SHELLSoundAuto.PlayRespawn(gameObject.scene);
     }
 
-    IEnumerator RespawnAfterDelay()
+    IEnumerator RespawnAfterDelay(DeathType deathType)
     {
         yield return new WaitForSeconds(respawnDelay);
         if (!isDead) yield break;
 
-        HandleReturn();
+        RespawnAtCheckpoint(playSound: deathType == DeathType.Fall);
         DeathRespawned?.Invoke();
     }
 
@@ -1011,6 +1165,7 @@ public class PlayerController : MonoBehaviour, IKillable
         if (point == null || point == respawnPoint) return false;
         if (respawnPoint != null && point.Order < respawnPoint.Order) return false;
 
+        introSpikePlacementPending = false;
         respawnPoint = point;
         point.ActivateMarker();
         return true;
@@ -1034,6 +1189,7 @@ public class PlayerController : MonoBehaviour, IKillable
     public void Revive(Vector3 position)
     {
         bool wasDead = isDead;
+        introSpikePlacementPending = false;
         if (soulShellCollider != null && col != null)
             Physics2D.IgnoreCollision(col, soulShellCollider, false);
 
@@ -1071,6 +1227,65 @@ public class PlayerController : MonoBehaviour, IKillable
 
         if (wasDead)
             SHELLJungyoonVFXRuntime.PlayRespawn(this);
+    }
+
+    internal void SetPoisonVisualColor(Color waterColor)
+    {
+        // Match the actual contacted pool's hue/saturation. Lift only brightness
+        // so long underwater sections do not camouflage the player.
+        Color.RGBToHSV(waterColor, out float hue, out float saturation, out float value);
+        poisonVisualColor = Color.HSVToRGB(hue, saturation, Mathf.Max(0.85f, value));
+        poisonVisualColor.a = 1f;
+    }
+
+    void LateUpdate()
+    {
+        // Apply a legible poison effect to the actual locomotion/swim frames.
+        if (poisonRoutine == null || isDead || isSoul || poisonVisualMaterial == null || spriteRenderer == null)
+        {
+            RestorePoisonVisual();
+            return;
+        }
+        if (!poisonVisualApplied)
+        {
+            materialBeforePoison = spriteRenderer.sharedMaterial;
+            spriteRenderer.sharedMaterial = poisonVisualMaterial;
+            poisonVisualApplied = true;
+        }
+        float filterStrength = PoisonFilterStrength(Time.time - poisonVisualStartedAt, poisonVisualDuration);
+        spriteRenderer.GetPropertyBlock(poisonVisualProperties);
+        poisonVisualProperties.SetFloat(PoisonStrengthHash, filterStrength);
+        poisonVisualProperties.SetColor(PoisonColorHash, poisonVisualColor);
+        spriteRenderer.SetPropertyBlock(poisonVisualProperties);
+    }
+
+    static float PoisonFilterStrength(float elapsed, float duration)
+    {
+        duration = Mathf.Max(0.01f, duration);
+        float progress = Mathf.Clamp01(elapsed / duration);
+        // Integrate the increasing frequency to avoid abrupt phase jumps.
+        // Starts at 0.75 Hz and approaches 2.4 Hz near the configured death time.
+        float cycles = duration * (0.75f * progress + 0.55f * progress * progress * progress);
+        float wave = 0.5f + 0.5f * Mathf.Cos(cycles * Mathf.PI * 2f);
+        float blink = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.25f, 0.75f, wave));
+        float urgency = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.30f, 1f, progress));
+        // Flash the poison FILTER, never the character's alpha or visibility.
+        float faint = Mathf.Lerp(0.62f, 0.28f, urgency);
+        float strong = Mathf.Lerp(0.78f, 0.92f, urgency);
+        return Mathf.Lerp(faint, strong, blink);
+    }
+
+    void RestorePoisonVisual()
+    {
+        if (!poisonVisualApplied) return;
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sharedMaterial = materialBeforePoison;
+            spriteRenderer.GetPropertyBlock(poisonVisualProperties);
+            poisonVisualProperties.SetFloat(PoisonStrengthHash, 0f);
+            spriteRenderer.SetPropertyBlock(poisonVisualProperties);
+        }
+        poisonVisualApplied = false;
     }
 
     void SetSoulLook(bool soul)

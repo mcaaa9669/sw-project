@@ -1,0 +1,47 @@
+{
+  "sample_rate": 44100,
+  "format": "mono PCM16 WAV",
+  "candidates": [
+    {
+      "file": "A_Round_Tok.wav",
+      "duration_sec": 0.26,
+      "peak_dbfs": -7.83,
+      "rms_dbfs": -21.0
+    },
+    {
+      "file": "B_Bouncy_Latch.wav",
+      "duration_sec": 0.32,
+      "peak_dbfs": -8.74,
+      "rms_dbfs": -21.0
+    },
+    {
+      "file": "C_Wooden_Click.wav",
+      "duration_sec": 0.22,
+      "peak_dbfs": -7.21,
+      "rms_dbfs": -21.0
+    },
+    {
+      "file": "D_Soft_Cavern.wav",
+      "duration_sec": 0.38,
+      "peak_dbfs": -6.81,
+      "rms_dbfs": -21.0
+    },
+    {
+      "file": "E_Tiny_Ratchet.wav",
+      "duration_sec": 0.3,
+      "peak_dbfs": -8.49,
+      "rms_dbfs": -21.0
+    }
+  ],
+  "reference_sha256": {
+    "D:\\Unity Projects\\shell\\Assets\\Resources\\SHELL_SFX\\02_jump.wav": "df69b5e285bdefd4a08445d47687fbd1310bacd14abdc24b7071e348587720a2",
+    "D:\\Unity Projects\\shell\\Assets\\Resources\\SHELL_SFX\\stage02_bright_cavern.wav": "43a03c36fd81fa0cb63ba108c75a2eb77db34ba171c3deae9ff9eb9c83547b2d",
+    "D:\\Unity Projects\\shell\\Assets\\Resources\\SHELL_SFX\\stage01_forest_light_step.wav": "5e2309632a6c01665c891401d753533673cac6894e43fcd21c32ca23c2f976ba",
+    "D:\\Unity Projects\\shell\\Assets\\Resources\\SHELL_SFX\\07_button_toggle.wav": "0d0b532b3a187949b9570b820c35eec735f8b7ae533e28502b8d52290437a87f",
+    "D:\\Unity Projects\\shell\\Assets\\Resources\\SHELL_SFX\\stage02_lever_on.wav": "ba60c742ee74f3df2d520761f47107a546ac1982f2b6d6b6d45560a4664bdced",
+    "D:\\Unity Projects\\shell\\Assets\\SHELL_SFX8_20261125\\Resources\\SHELL_SFX8\\11_lever_on.wav": "1d91690de17e09a533c59a89ff814ec786e5441f0598325b075ad25c1443630c"
+  },
+  "source_files_unchanged": true,
+  "listening_review": "Not available; signal analysis only",
+  "context": "A-E, 4 seconds each. Stage02 BGM gain .52, jump .38, lever .65. Global user settings and mixer excluded."
+}

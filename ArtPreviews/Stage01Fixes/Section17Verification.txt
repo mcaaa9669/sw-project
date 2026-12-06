@@ -1,0 +1,2 @@
+FAIL: System.Exception: Camera framing mismatch
+  at CodexSection17Verification.Verify () [0x000f8] in D:\Unity Projects\shell\Assets\Editor\CodexSection17Verification.cs:31 

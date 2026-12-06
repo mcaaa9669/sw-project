@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 27fe217b3a2281a439c30e8764e07497, type: 3}
+  m_Sprite: {fileID: -6804654954444095153, guid: ed3f135b064f14748b0c89bbfea3b1f3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,9 +107,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightsOutTile
   pressByStepping: 0
   lamp: {fileID: 0}
-  onSprite: {fileID: 0}
+  onSprite: {fileID: 5175489880400350850, guid: ca5335f796c92b942bea9671685f213c, type: 3}
   offSprite: {fileID: -6804654954444095153, guid: ed3f135b064f14748b0c89bbfea3b1f3, type: 3}
-  onAnimation: {fileID: 0}
+  onAnimation: {fileID: 1510970462954165286}
   onColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   offColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   shellCanPress: 1
@@ -121,7 +121,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7394912219913899593}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 1158d3e4fa7246f45b90d04c179ec83a, type: 2}
   m_CullingMode: 0
