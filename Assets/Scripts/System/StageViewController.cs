@@ -30,6 +30,9 @@ public sealed class StageViewController : MonoBehaviour
         public bool enableSoulVignette;
         public GameObject spiritBackground;
         public bool maximizeSoulVignette;
+        public bool useCustomSoulVignette;
+        [Range(0f, 1f)] public float soulVignetteIntensity = 0.874f;
+        [Range(0.01f, 1f)] public float soulVignetteSmoothness = 0.86f;
         public bool enableSoulWorld;
         [Min(0f)] public float soulWorldTimeOverride;
         public RespawnPoint startWhenPastCheckpoint;
@@ -79,6 +82,8 @@ public sealed class StageViewController : MonoBehaviour
         currentView >= 0 && views[currentView].saveEntry != null ? views[currentView].name : null;
 
     public int CurrentViewIndex => currentView;
+
+    public string CurrentSection => currentView >= 0 ? views[currentView].name : null;
 
     public bool ControlsPlayer(PlayerController candidate) => candidate.transform == player;
 
@@ -187,7 +192,8 @@ public sealed class StageViewController : MonoBehaviour
             soulVignette.SetActive(view.enableSoulVignette);
         if (soulVignette != null && soulVignette.activeInHierarchy &&
             soulVignette.TryGetComponent(out SoulWorldVignette vignette))
-            vignette.SetMaximumStrength(view.maximizeSoulVignette);
+            vignette.SetStrength(view.maximizeSoulVignette, view.useCustomSoulVignette,
+                view.soulVignetteIntensity, view.soulVignetteSmoothness);
 
         if (firstView || view.transitionDuration <= 0f)
         {

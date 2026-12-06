@@ -6,8 +6,8 @@ using UnityEngine;
 
 public static class SHELLSFX8
 {
-    public const string LeverOn = "11_lever_on";
-    public const string LeverOff = "12_lever_off";
+    public const string LeverOn = "lever_round_on";
+    public const string LeverOff = "lever_round_off";
     public const string PlatformMove = "16_platform_move";
     public const string Checkpoint = "17_checkpoint";
     public const string MenuHover = "18_menu_hover";

@@ -1,0 +1,1 @@
+PASS: migrated 1 existing platform activation target(s) from 1-7 button to user's newly placed Lever_Stage01_Spirit. Lever ON calls SetActive(true); existing lever position/scale and spirit-only configuration preserved. Removed old button 'button 1-7'. No new OFF action. Stage01 saved. Live interaction not play-tested.

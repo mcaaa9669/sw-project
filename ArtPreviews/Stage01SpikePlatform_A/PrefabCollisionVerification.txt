@@ -1,0 +1,2 @@
+FAIL: System.Exception: Expected 16 prefab slabs, found 0
+  at CodexSpikedPlatformVerification.Verify () [0x001d8] in D:\Unity Projects\shell\Assets\Editor\CodexSpikedPlatformVerification.cs:38 

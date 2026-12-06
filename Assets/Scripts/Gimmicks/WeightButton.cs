@@ -3,26 +3,29 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 
-// ¹«°Ô ¹öÆ° (¾Ð·Â À¯Áö ¹æ½Ä)
-// - ±âÁ¸ PressureButton(´ê´Â ¼ø°£¡¤¶°³ª´Â ¼ø°£ ¹æ½Ä)°ú º°µµ·Î »ç¿ë
-// - À§¿¡ ¹«¾ð°¡ ¿Ã¶ó°¡ ÀÖ´Â µ¿¾È¸¸ ´­¸² (shellÀÌ ¾ñÇô ÀÖ°Å³ª, »ì¾Æ ÀÖ´Â ÇÃ·¹ÀÌ¾î°¡ ¹â°í ÀÖÀ½)
-// - ¾Ð·ÂÀÌ »ç¶óÁö¸é ´Ù½Ã ¿Ã¶ó¿È
-// - ¸Å ¹°¸® ÇÁ·¹ÀÓ¸¶´Ù ¹öÆ° À§¸¦ Á÷Á¢ °Ë»çÇÏ¹Ç·Î, ÇÃ·¹ÀÌ¾î°¡ ±× ÀÚ¸®¿¡¼­ Á×°Å³ª
-//   ¿µÈ¥ÀÌ µÇ°Å³ª shellÀÌ »ç¶óÁ®µµ »óÅÂ°¡ Á¤È®È÷ ¹Ù²ñ
+// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° (ï¿½Ð·ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½)
+// - ï¿½ï¿½ï¿½ï¿½ PressureButton(ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½)ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
+// - ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¶ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½È¸ï¿½ ï¿½ï¿½ï¿½ï¿½ (shellï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö°Å³ï¿½, ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾î°¡ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
+// - ï¿½Ð·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù½ï¿½ ï¿½Ã¶ï¿½ï¿½
+// - ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ó¸ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ë»ï¿½ï¿½Ï¹Ç·ï¿½, ï¿½Ã·ï¿½ï¿½Ì¾î°¡ ï¿½ï¿½ ï¿½Ú¸ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½×°Å³ï¿½
+//   ï¿½ï¿½È¥ï¿½ï¿½ ï¿½Ç°Å³ï¿½ shellï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Â°ï¿½ ï¿½ï¿½È®ï¿½ï¿½ ï¿½Ù²ï¿½
 [RequireComponent(typeof(Collider2D))]
 public class WeightButton : MonoBehaviour
 {
-    // ¹öÆ° ÀÌ¹ÌÁö¸¦ Ç¥½ÃÇÏ´Â ÄÄÆ÷³ÍÆ®
+    // ï¿½ï¿½Æ° ï¿½Ì¹ï¿½ï¿½ï¿½ï¿½ï¿½ Ç¥ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®
     [SerializeField] private SpriteRenderer targetRenderer;
 
-    // ´©¸£±â Àü ÀÌ¹ÌÁö
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ì¹ï¿½ï¿½ï¿½
     [SerializeField] private Sprite defaultSprite;
 
-    // ´­·ÈÀ» ¶§ ÀÌ¹ÌÁö
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½Ì¹ï¿½ï¿½ï¿½
     [SerializeField] private Sprite pressedSprite;
 
-    [Tooltip("¾Ð·ÂÀÌ »ç¶óÁø µÚ ¹öÆ°ÀÌ ¿Ã¶ó¿À±â±îÁö ±â´Ù¸®´Â ½Ã°£. Á¡ÇÁ·Î Àá±ñ ¶ã ¶§ ±ôºýÀÌÁö ¾Ê°Ô ÇÔ")]
+    [Tooltip("ï¿½Ð·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½Æ°ï¿½ï¿½ ï¿½Ã¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½ ï¿½Ã°ï¿½. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ ï¿½ï¿½")]
     [SerializeField] private float releaseDelay = 0.1f;
+    [SerializeField] private AudioClip pressFollowupSound;
+
+    internal AudioClip PressFollowupSound => pressFollowupSound;
     [SerializeField] private bool holdShellOnPlate;
     [SerializeField] private bool soulOnly;
     [FormerlySerializedAs("effectsOnlyInSpiritWorld")]
@@ -30,7 +33,7 @@ public class WeightButton : MonoBehaviour
     [SerializeField] private GameObject platformWhilePressed;
     [SerializeField] private Transform pressurePlayer;
 
-    // ´Ù¸¥ ÀåÄ¡¸¦ ÀÛµ¿½ÃÅ°´Â ÀÌº¥Æ®
+    // ï¿½Ù¸ï¿½ ï¿½ï¿½Ä¡ï¿½ï¿½ ï¿½Ûµï¿½ï¿½ï¿½Å°ï¿½ï¿½ ï¿½Ìºï¿½Æ®
     public UnityEvent onPressed;
     public UnityEvent onReleased;
 
@@ -38,7 +41,7 @@ public class WeightButton : MonoBehaviour
 
     private PlayerController assignedPlayer;
     private Collider2D assignedPlayerCollider;
-    private Collider2D area;                                    // ¹öÆ° À§ °¨Áö ¿µ¿ª (Is Trigger)
+    private Collider2D area;                                    // ï¿½ï¿½Æ° ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (Is Trigger)
     private readonly List<Collider2D> overlaps = new();
     private ContactFilter2D filter;
     private float lastPressureTime = float.NegativeInfinity;
@@ -46,6 +49,8 @@ public class WeightButton : MonoBehaviour
     void Awake()
     {
         area = GetComponent<Collider2D>();
+        if (pressFollowupSound == null && IsStage01SpikeSwitch())
+            pressFollowupSound = Resources.Load<AudioClip>("SHELL_SFX/stage01_spike_switch");
         if (pressurePlayer != null)
             assignedPlayer = pressurePlayer.GetComponent<PlayerController>();
         else if (allowPlayerOnShellPlate && platformWhilePressed != null)
@@ -57,11 +62,27 @@ public class WeightButton : MonoBehaviour
         if (targetRenderer == null)
             targetRenderer = GetComponentInParent<SpriteRenderer>();
 
-        // Æ®¸®°Å´Â ¹«½ÃÇÏ°í, ½ÇÁ¦ ¸öÃ¼(ÇÃ·¹ÀÌ¾î¡¤shell) ÄÝ¶óÀÌ´õ¸¸ °Ë»ç
+        // Æ®ï¿½ï¿½ï¿½Å´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½, ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã¼(ï¿½Ã·ï¿½ï¿½Ì¾î¡¤shell) ï¿½Ý¶ï¿½ï¿½Ì´ï¿½ï¿½ï¿½ ï¿½Ë»ï¿½
         filter = new ContactFilter2D();
         filter.useTriggers = false;
 
         UpdateSprite();
+    }
+
+    bool IsStage01SpikeSwitch()
+    {
+        if (gameObject.scene.name is not ("Stage01" or "Stage01_tmp_sh") || onPressed == null)
+            return false;
+
+        for (int index = 0; index < onPressed.GetPersistentEventCount(); index++)
+        {
+            if (onPressed.GetPersistentMethodName(index) == nameof(RetractingCeilingSpikes.SetExtended) &&
+                onPressed.GetPersistentTarget(index) is RetractingCeilingSpikes spikes &&
+                spikes.gameObject.name == "1-5")
+                return true;
+        }
+
+        return false;
     }
 
     void FixedUpdate()
@@ -83,15 +104,17 @@ public class WeightButton : MonoBehaviour
         {
             IsPressed = true;
             UpdateSprite();
-            Debug.Log("¹öÆ° ´­¸²!");
+            Debug.Log("ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½!");
             SHELLGimmickVFX.PlayButtonPress(targetRenderer, transform);
+            if (pressFollowupSound != null)
+                SHELLSoundAuto.PlayEffect(pressFollowupSound);
             SHELLGimmickVFX.InvokeWithPlatformReveal(onPressed, this, targetRenderer);
         }
         else if (!shouldBePressed && IsPressed)
         {
             IsPressed = false;
             UpdateSprite();
-            Debug.Log("¹öÆ° º¹±¸!");
+            Debug.Log("ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½!");
             SHELLGimmickVFX.InvokeWithPlatformReveal(onReleased, this, targetRenderer);
         }
 
@@ -103,7 +126,7 @@ public class WeightButton : MonoBehaviour
         }
     }
 
-    // Áö±Ý ¹öÆ° À§¿¡ ¾Ð·ÂÀ» ÁÖ´Â °ÍÀÌ ÀÖ´ÂÁö
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½ ï¿½Ð·ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ï¿½ï¿½
     bool HasPressure()
     {
         if (!area.enabled) return false;
@@ -115,7 +138,7 @@ public class WeightButton : MonoBehaviour
             Collider2D other = overlaps[i];
             if (other == null || !other.enabled) continue;
 
-            // shell (½ÃÃ¼)
+            // shell (ï¿½ï¿½Ã¼)
             if (!soulOnly && other.GetComponentInParent<Shell>() != null)
             {
                 Rigidbody2D body = other.attachedRigidbody;

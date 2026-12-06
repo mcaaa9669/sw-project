@@ -7,6 +7,8 @@ public sealed class StageViewCenter : MonoBehaviour
 
     [SerializeField, Tooltip("Local X and Y multipliers for shells spawned in this section.")]
     Vector2 shellScale = Vector2.one;
+    [SerializeField, Tooltip("Apply Shell Scale throughout this section, independently of camera framing.")]
+    string shellScaleSection;
     [SerializeField, Tooltip("Area around this marker where newly spawned shells use Shell Scale.")]
     Vector2 shellScaleArea;
 
@@ -19,6 +21,7 @@ public sealed class StageViewCenter : MonoBehaviour
     }
 
     public string StageName => stageName;
+    public string ShellScaleSection => shellScaleSection;
     public Vector2 ShellScale => new Vector2(
         Mathf.Max(0.01f, shellScale.x), Mathf.Max(0.01f, shellScale.y));
 }
