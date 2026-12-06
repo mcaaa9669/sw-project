@@ -77,7 +77,12 @@ public sealed class SHELLStage02EnergyTrace : MonoBehaviour
             }
             else
             {
-                color.a *= Mathf.Clamp01((1.01f - progress) * 12f);
+                // Gentle entry/exit for Stage02 signal sparks: no extra objects or draw calls.
+                float fadeIn = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(progress / 0.15f));
+                float fadeOut = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((1f - progress) / 0.22f));
+                color.a *= fadeIn * fadeOut;
+                // A small size envelope keeps the signal readable without a harsh pop.
+                size *= 0.78f + 0.22f * Mathf.Sin(Mathf.PI * Mathf.Clamp01(progress));
             }
 
             spark.color = color;
