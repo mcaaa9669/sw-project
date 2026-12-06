@@ -1,0 +1,1 @@
+A+ portal generated with built-in image generation from approved preview. Packed to 1254 x 1254, 2 x 2 frames at 627px each. Replaced Assets/Art/Gimmicks/Portal.png preserving its original meta GUID, sprite IDs, PPU, pivots, animation and shared prefab. Original backed up here. Scene/teleport/collision settings untouched.

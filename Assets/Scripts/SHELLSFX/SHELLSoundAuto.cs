@@ -149,7 +149,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         foreach (WeightButton button in FindObjectsByType<WeightButton>(FindObjectsSortMode.None))
         {
             int id = button.GetInstanceID();
-            if (!boundWeightButtons.Contains(id) && button.onPressed != null)
+            if (button.PressFollowupSound == null && !boundWeightButtons.Contains(id) && button.onPressed != null)
             {
                 button.onPressed.AddListener(() => Play("08_button_pressure", 0.68f));
                 boundWeightButtons.Add(id);
@@ -183,6 +183,12 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     {
         if (audioSource != null && clips.TryGetValue(key, out AudioClip clip) && clip != null)
             audioSource.PlayOneShot(clip, strength * ShellAudioSettings.Effects);
+    }
+
+    internal static void PlayEffect(AudioClip clip)
+    {
+        if (instance != null && instance.audioSource != null && clip != null)
+            instance.audioSource.PlayOneShot(clip, ShellAudioSettings.Effects);
     }
 
     public static void PlayMenuClick()

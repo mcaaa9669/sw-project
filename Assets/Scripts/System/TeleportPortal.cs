@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -20,6 +21,12 @@ public class TeleportPortal : MonoBehaviour
     [Tooltip("도착 위치 보정값 (도착지 기준)")]
     [SerializeField] Vector2 arriveOffset = Vector2.zero;
     [SerializeField] VelocityMode velocityMode = VelocityMode.Zero;
+    [SerializeField] AudioClip activationSound;
+    [SerializeField] bool animateTraversal;
+
+    const float EntryDuration = 0.17f;
+    const float ExitDuration = 0.20f;
+    const float MinimumSpriteScale = 0.12f;
 
     [Tooltip("영혼 상태에서 사용 가능")]
     [SerializeField] bool allowSoul = true;
@@ -35,6 +42,7 @@ public class TeleportPortal : MonoBehaviour
 
     // 모든 포탈 공용: 한 번의 F 입력으로 여러 포탈이 연쇄 작동하지 않게 함
     // (도착한 포탈이 같은 프레임에 Update되면서 다시 돌려보내는 문제 방지)
+    static TeleportPortal activeTraversal;
     static int lastTeleportFrame = -1;
     static float lastTeleportTime = float.NegativeInfinity;
 
@@ -42,11 +50,16 @@ public class TeleportPortal : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
     {
+        activeTraversal = null;
         lastTeleportFrame = -1;
         lastTeleportTime = float.NegativeInfinity;
     }
 
     Collider2D interactionArea;
+    PlayerController animatedPlayer;
+    SpriteRenderer bodySprite;
+    SpriteRenderer transitSprite;
+    Coroutine traversal;
     readonly System.Collections.Generic.List<Collider2D> overlaps = new();
 
     public Transform Destination => destination;
@@ -70,7 +83,7 @@ public class TeleportPortal : MonoBehaviour
         if (Time.timeScale <= 0f) return;
         Keyboard kb = Keyboard.current;
         if (kb == null || !kb[InteractKey].wasPressedThisFrame) return;
-        if (lastTeleportFrame == Time.frameCount) return;
+        if (activeTraversal != null || lastTeleportFrame == Time.frameCount) return;
         if (Time.time - lastTeleportTime < cooldown) return;
 
         PlayerController player = FindPlayerInside();
@@ -114,8 +127,25 @@ public class TeleportPortal : MonoBehaviour
     // 버튼·레버 이벤트 등에서 직접 호출할 수도 있음
     public void Teleport(PlayerController player)
     {
-        if (player == null || destination == null) return;
+        if (player == null || destination == null || activeTraversal != null) return;
 
+        SpriteRenderer sprite = player.BodySprite;
+        if (animateTraversal && isActiveAndEnabled && sprite != null &&
+            sprite.enabled && !sprite.forceRenderingOff && CanUse(player))
+        {
+            activeTraversal = this;
+            animatedPlayer = player;
+            bodySprite = sprite;
+            player.SetMovementInputBlocked(this, true);
+            traversal = StartCoroutine(AnimateTraversal(player));
+            return;
+        }
+
+        CompleteTeleport(player);
+    }
+
+    void CompleteTeleport(PlayerController player)
+    {
         Rigidbody2D body = player.GetComponent<Rigidbody2D>();
         Vector2 target = (Vector2)destination.position + arriveOffset;
 
@@ -135,7 +165,122 @@ public class TeleportPortal : MonoBehaviour
         if (TryGetComponent(out GravityFlipper flipper))
             flipper.OnPortalTeleported(player);
 
+        if (activationSound != null)
+            SHELLSoundAuto.PlayEffect(activationSound);
+
         onPlayerTeleported?.Invoke(player);
+    }
+
+    IEnumerator AnimateTraversal(PlayerController player)
+    {
+        bool startedAsSoul = player.IsSoul;
+        Vector3 entryPosition = bodySprite.transform.position;
+        Vector3 entryCenter = transform.position;
+        entryCenter.z = entryPosition.z;
+        transitSprite = new GameObject("Portal Transit Sprite").AddComponent<SpriteRenderer>();
+        transitSprite.gameObject.layer = bodySprite.gameObject.layer;
+        var properties = new MaterialPropertyBlock();
+        bodySprite.forceRenderingOff = true;
+        SetTransitPose(entryPosition, 1f, 0f, 1f, properties);
+
+        for (float elapsed = 0f; elapsed < EntryDuration;)
+        {
+            yield return null;
+            if (!IsTraversalValid(player, startedAsSoul))
+            {
+                ClearTraversal();
+                yield break;
+            }
+
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / EntryDuration);
+            float pull = t * t;
+            SetTransitPose(Vector3.Lerp(entryPosition, entryCenter, pull),
+                Mathf.Lerp(1f, MinimumSpriteScale, pull), 16f * pull, 1f - pull, properties);
+        }
+
+        CompleteTeleport(player);
+        if (!IsTraversalValid(player, startedAsSoul))
+        {
+            ClearTraversal();
+            yield break;
+        }
+
+        Vector3 exitCenter = destination.position;
+        exitCenter.z = bodySprite.transform.position.z;
+        SetTransitPose(exitCenter, MinimumSpriteScale, -12f, 0f, properties);
+        for (float elapsed = 0f; elapsed < ExitDuration;)
+        {
+            yield return null;
+            if (!IsTraversalValid(player, startedAsSoul))
+            {
+                ClearTraversal();
+                yield break;
+            }
+
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / ExitDuration);
+            float expand = 1f - (1f - t) * (1f - t);
+            SetTransitPose(Vector3.Lerp(exitCenter, bodySprite.transform.position, expand),
+                Mathf.Lerp(MinimumSpriteScale, 1f, expand), -12f * (1f - expand), expand, properties);
+        }
+
+        ClearTraversal();
+    }
+
+    bool IsTraversalValid(PlayerController player, bool startedAsSoul) =>
+        activeTraversal == this && transitSprite != null && bodySprite != null &&
+        destination != null && player != null && player.isActiveAndEnabled &&
+        player.IsSoul == startedAsSoul && CanUse(player);
+
+    void SetTransitPose(Vector3 position, float scale, float angle, float opacity,
+        MaterialPropertyBlock properties)
+    {
+        transitSprite.sprite = bodySprite.sprite;
+        transitSprite.sharedMaterial = bodySprite.sharedMaterial;
+        transitSprite.flipX = bodySprite.flipX;
+        transitSprite.flipY = bodySprite.flipY;
+        transitSprite.sortingLayerID = bodySprite.sortingLayerID;
+        transitSprite.sortingOrder = bodySprite.sortingOrder;
+        bodySprite.GetPropertyBlock(properties);
+        transitSprite.SetPropertyBlock(properties);
+        Color color = bodySprite.color;
+        color.a *= opacity;
+        transitSprite.color = color;
+
+        Transform visual = transitSprite.transform;
+        Transform original = bodySprite.transform;
+        visual.SetPositionAndRotation(position, Quaternion.AngleAxis(angle, Vector3.forward) * original.rotation);
+        Vector3 bodyScale = original.lossyScale;
+        bodyScale.y = Mathf.Abs(bodyScale.y) * (animatedPlayer.IsGravityFlipped ? -1f : 1f);
+        visual.localScale = bodyScale * scale;
+    }
+
+    void OnDisable()
+    {
+        if (traversal != null)
+            StopCoroutine(traversal);
+        ClearTraversal();
+    }
+
+    void ClearTraversal()
+    {
+        if (activeTraversal == this)
+            activeTraversal = null;
+        if (bodySprite != null)
+            bodySprite.forceRenderingOff = false;
+        if (transitSprite != null)
+        {
+            transitSprite.enabled = false;
+            Destroy(transitSprite.gameObject);
+        }
+        if (animatedPlayer != null)
+            animatedPlayer.SetMovementInputBlocked(this, false);
+
+        traversal = null;
+        bodySprite = null;
+        transitSprite = null;
+        animatedPlayer = null;
     }
 
     void OnDrawGizmos()

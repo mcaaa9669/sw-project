@@ -40,7 +40,12 @@ public class LightsOutTile : MonoBehaviour
         if (onAnimation != null)
         {
             onAnimation.enabled = on;
-            if (on && lamp != null) return;   // 켜진 모습은 애니메이션이 그림
+            if (on && lamp != null)
+            {
+                lamp.color = Color.white;
+                if (onSprite != null) lamp.sprite = onSprite;
+                return;
+            }   // 켜진 모습은 애니메이션이 그림
         }
 
         if (lamp == null) return;
