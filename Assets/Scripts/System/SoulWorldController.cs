@@ -58,9 +58,14 @@ public class SoulWorldController : MonoBehaviour
 
     public void SetSectionDeathLimit(string section, int limit)
     {
+        bool enteringNewSection = limitedSection != section;
         limitedSection = section;
         sectionDeathLimit = limit;
-        sectionDeaths = 0;
+        if (enteringNewSection)
+        {
+            sectionDeaths = 0;
+            deathCount = 0;
+        }
         UpdateDeathDisplay();
     }
 
