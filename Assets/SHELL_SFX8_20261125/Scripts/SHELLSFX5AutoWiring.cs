@@ -67,6 +67,7 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             }
             if (pulled == previous) continue;
             leverStates[lever] = pulled;
+            if (lever.UsesLocalInteractionSound) continue;
             if (SHELLStage02Feedback.AppliesTo(lever)) continue;
             if (SHELLSoundAuto.MuteTestStage01DeviceSounds(lever)) continue;
             if (pulled) SHELLSFX8.PlayLeverOn();
@@ -94,6 +95,14 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             source.volume = Mathf.MoveTowards(source.volume, targetVolume, Time.unscaledDeltaTime * 1.8f);
             if (targetVolume <= 0f && source.volume < 0.001f && source.isPlaying) source.Stop();
         }
+    }
+
+    internal static void SynchronizeLeverState(Lever lever)
+    {
+        // Silent initialization and neighboring puzzle updates are not player input.
+        // Do not register unseen levers here: Scan must still add them to its list.
+        if (instance != null && instance.leverStates.ContainsKey(lever))
+            instance.leverStates[lever] = lever.IsPulled;
     }
 
     private void Scan()

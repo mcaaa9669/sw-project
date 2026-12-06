@@ -1,0 +1,1 @@
+PASS: startup silent lever synchronization updates audio watcher baseline, while genuine interaction stays detectable. Imported Stage01 1-7 exit checkpoint switches to 1-8 view index 9. Camera fixed at screenshot local (90.65,9.62) -> world (138.35,11.72), size8; dedicated solid 200-high left boundary activates on entry. Stage01 saved. Live play not tested.

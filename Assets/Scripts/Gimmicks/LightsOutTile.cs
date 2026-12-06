@@ -18,6 +18,17 @@ public class LightsOutTile : MonoBehaviour
     public LightsOutBoard Board { get; set; }
     public int Index { get; set; }
     public bool IsOn { get; private set; }
+    AudioClip torchOnSound;
+    AudioClip torchOffSound;
+    AudioSource flameSource;
+    bool hasReceivedState;
+
+    internal void ConfigureTransitionSounds(AudioClip on, AudioClip off)
+    {
+        torchOnSound = on;
+        torchOffSound = off;
+    }
+
 
     readonly HashSet<Collider2D> pressing = new();
 
@@ -32,9 +43,15 @@ public class LightsOutTile : MonoBehaviour
         if (onAnimation == null) onAnimation = GetComponent<Animator>();
     }
 
-    public void SetOn(bool on)
+    public void SetOn(bool on) => SetOn(on, true);
+
+    internal void SetOn(bool on, bool playSound)
     {
+        bool changed = hasReceivedState && IsOn != on;
+        hasReceivedState = true;
         IsOn = on;
+        if (changed && playSound)
+            SHELLSFX8.PlayAttached(this, on ? torchOnSound : torchOffSound, 0.25f, ref flameSource);
 
         // 켜짐 = 애니메이션 재생, 꺼짐 = 애니메이션 멈추고 offSprite 표시
         if (onAnimation != null)

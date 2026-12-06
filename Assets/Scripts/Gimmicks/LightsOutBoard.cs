@@ -13,6 +13,9 @@ public class LightsOutBoard : MonoBehaviour
     [Tooltip("왼쪽 위부터 오른쪽으로, 줄 단위 순서 (rows x columns 개)")]
     [SerializeField] List<LightsOutTile> tiles = new();
     [SerializeField] List<Lever> stateLevers = new();
+    [SerializeField] AudioClip torchOnSound;
+    [SerializeField] AudioClip torchOffSound;
+    [SerializeField] AudioClip solvedSound;
 
     [Header("시작 상태")]
     [Tooltip("1 = 켜짐, 0 = 꺼짐. 줄은 / 로 구분. 예) 3x3: 010/111/010")]
@@ -28,18 +31,25 @@ public class LightsOutBoard : MonoBehaviour
     public UnityEvent onSolved;   // 여기에 발판 GameObject.SetActive(true) 연결
 
     bool[] lights;
+    bool[] leverPositions;
     bool solved;
 
     public bool IsSolved => solved;
 
     void Awake()
     {
+        if (solvedSound == null && gameObject.scene.name == "Stage01")
+            solvedSound = Resources.Load<AudioClip>("SHELL_SFX/stage01_torch_puzzle_complete");
+
         for (int i = 0; i < tiles.Count; i++)
         {
             if (tiles[i] == null) continue;
             tiles[i].Board = this;
             tiles[i].Index = i;
+            tiles[i].ConfigureTransitionSounds(torchOnSound, torchOffSound);
         }
+        foreach (Lever lever in stateLevers)
+            if (lever != null) lever.EnableLocalInteractionSound();
     }
 
     void Start()
@@ -66,7 +76,8 @@ public class LightsOutBoard : MonoBehaviour
                 lights[i] = i < flat.Length && flat[i] == '1';
         }
 
-        Refresh();
+        Refresh(false);
+        InitializeLeverPositions();
     }
 
     // 칸 번호는 0부터 (왼쪽 첫 칸 = 0). PressureButton의 onPressed에서 바로 호출 가능
@@ -74,18 +85,30 @@ public class LightsOutBoard : MonoBehaviour
     {
         if (solved && lockWhenSolved)
         {
-            Refresh();
+            if (leverPositions != null && index >= 0 && index < leverPositions.Length &&
+                index < stateLevers.Count && stateLevers[index] != null)
+                stateLevers[index].SetPulledWithoutEvents(leverPositions[index]);
             return;
         }
         if (index < 0 || index >= lights.Length) return;
 
+        if (leverPositions != null && index < leverPositions.Length &&
+            index < stateLevers.Count && stateLevers[index] != null)
+        {
+            Lever lever = stateLevers[index];
+            bool pulled = lever.IsPulled;
+            leverPositions[index] = pulled;
+        }
         Toggle(index);
         Refresh();
+
+
 
         if (!solved && IsGoal())
         {
             solved = true;
-            SHELLGimmickVFX.InvokeWithPlatformReveal(onSolved, this, null);   // 숨겨진 발판이 켜지면 등장 이펙트 자동 재생
+            SHELLGimmickVFX.InvokeWithPlatformReveal(onSolved, this, null);
+            SHELLSoundAuto.PlayEffect(solvedSound);   // 숨겨진 발판이 켜지면 등장 이펙트 자동 재생
         }
     }
 
@@ -115,12 +138,19 @@ public class LightsOutBoard : MonoBehaviour
         return true;
     }
 
-    void Refresh()
+    void InitializeLeverPositions()
+    {
+        leverPositions = (bool[])lights.Clone();
+        for (int i = 0; i < stateLevers.Count && i < leverPositions.Length; i++)
+            if (stateLevers[i] != null)
+                stateLevers[i].SetPulledWithoutEvents(leverPositions[i]);
+    }
+
+    void Refresh(bool playSounds = true)
     {
         for (int i = 0; i < tiles.Count && i < lights.Length; i++)
-            if (tiles[i] != null) tiles[i].SetOn(lights[i]);
-        for (int i = 0; i < stateLevers.Count && i < lights.Length; i++)
-            if (stateLevers[i] != null) stateLevers[i].SetPulledWithoutEvents(lights[i]);
+            if (tiles[i] != null) tiles[i].SetOn(lights[i], playSounds);
+
     }
 
 #if UNITY_EDITOR

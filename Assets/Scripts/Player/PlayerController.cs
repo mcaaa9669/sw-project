@@ -988,7 +988,7 @@ public class PlayerController : MonoBehaviour, IKillable
         else if (canUseSoulWorld && ShouldEnterSoulWorldWithoutShell(deathType))
         {
             // Keep shell-free deaths in section 1-7 at the actual death position.
-            transform.position = GetShelllessSoulStartPosition();
+            transform.position = GetShelllessSoulStartPosition(deathType);
             rb.linearVelocity = Vector2.zero;
             BecomeSoul(null);
         }
@@ -1009,14 +1009,16 @@ public class PlayerController : MonoBehaviour, IKillable
     static bool IsNoShellDeath(DeathType deathType) =>
         deathType == DeathType.Fall || deathType == DeathType.Fire;
 
-    Vector3 GetShelllessSoulStartPosition()
+    Vector3 GetShelllessSoulStartPosition(DeathType deathType)
     {
         if (gameObject.scene.name == "Stage01")
         {
             foreach (GameObject root in gameObject.scene.GetRootGameObjects())
             foreach (StageViewController view in root.GetComponentsInChildren<StageViewController>())
             {
-                if (view.ControlsPlayer(this) && view.CurrentSection == "1-7")
+                if (view.ControlsPlayer(this) &&
+                    (view.CurrentSection == "1-7" ||
+                     (view.CurrentSection == "1-8" && deathType == DeathType.Fire)))
                     return transform.position;
             }
         }
