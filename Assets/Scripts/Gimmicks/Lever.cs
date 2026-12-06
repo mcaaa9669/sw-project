@@ -129,8 +129,10 @@ public class Lever : MonoBehaviour
 
     internal void SetPulledWithoutEvents(bool pulled)
     {
+        bool changed = IsPulled != pulled;
         IsPulled = pulled;
         UpdateSprite();
+        if (changed) SHELLSFX5AutoWiring.SynchronizeLeverState(this);
     }
 
     void UpdateSprite()

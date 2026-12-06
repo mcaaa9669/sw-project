@@ -96,6 +96,14 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
         }
     }
 
+    internal static void SynchronizeLeverState(Lever lever)
+    {
+        // Silent initialization and neighboring puzzle updates are not player input.
+        // Do not register unseen levers here: Scan must still add them to its list.
+        if (instance != null && instance.leverStates.ContainsKey(lever))
+            instance.leverStates[lever] = lever.IsPulled;
+    }
+
     private void Scan()
     {
         foreach (Lever lever in FindObjectsByType<Lever>(FindObjectsSortMode.None))

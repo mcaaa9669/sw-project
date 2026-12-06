@@ -1,0 +1,15 @@
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\HandleRegression.GeneratedMSBuildEditorConfig.editorconfig
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\HandleRegression.AssemblyInfoInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\HandleRegression.AssemblyInfo.cs
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\HandleRegression.csproj.CoreCompileInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\HandleRegression.sourcelink.json
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\bin\Debug\net9.0\HandleRegression.exe
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\bin\Debug\net9.0\HandleRegression.deps.json
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\bin\Debug\net9.0\HandleRegression.runtimeconfig.json
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\bin\Debug\net9.0\HandleRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\bin\Debug\net9.0\HandleRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\HandleRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\refint\HandleRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\HandleRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\HandleRegression.genruntimeconfig.cache
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\HandleRegression\obj\Debug\net9.0\ref\HandleRegression.dll

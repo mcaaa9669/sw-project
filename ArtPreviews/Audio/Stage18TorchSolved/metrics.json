@@ -1,0 +1,22 @@
+{
+  "TorchPuzzle_Complete_JumpTheme.wav": {
+    "duration_s": 0.85,
+    "peak_dbfs": -10.28,
+    "rms_dbfs": -22.0
+  },
+  "Preview_TorchIgnition_Layer.wav": {
+    "duration_s": 0.3,
+    "peak_dbfs": -16.72,
+    "rms_dbfs": -32.15
+  },
+  "Preview_Lever_Fire_Then_Complete.wav": {
+    "duration_s": 1.2,
+    "peak_dbfs": -10.18,
+    "rms_dbfs": -23.12
+  },
+  "Compare_MainJump_Then_Complete.wav": {
+    "duration_s": 1.81,
+    "peak_dbfs": -10.28,
+    "rms_dbfs": -22.86
+  }
+}

@@ -163,7 +163,7 @@ public sealed class StageViewController : MonoBehaviour
         if (view.spiritBackground != null)
             view.spiritBackground.SetActive(true);
         UpdateHud(view, deferStageBadge);
-        if (!firstView && !deferStageBadge && gameObject.scene.name != "Stage01")
+        if (!firstView && !deferStageBadge)
             SHELLSFX8.PlayCheckpoint();
         followingHeightOverride = ShouldFollowAtHeight(view);
         cameraShifted = ShouldShiftCamera(view);

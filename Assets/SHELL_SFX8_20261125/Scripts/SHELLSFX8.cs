@@ -20,6 +20,11 @@ public static class SHELLSFX8
 
     private static readonly Dictionary<string, AudioClip> cache = new Dictionary<string, AudioClip>();
     private static AudioSource oneShotSource;
+    private static int lastCheckpointFrame = -1;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCheckpointPlaybackGuard() => lastCheckpointFrame = -1;
+
 
     public static bool IsEnabled(string key)
     {
@@ -57,7 +62,12 @@ public static class SHELLSFX8
     public static void PlayLeverOn() => Play(LeverOn, 0.65f);
     public static void PlayLeverOff() => Play(LeverOff, 0.65f);
     public static void PlayPlatformMove() => Play(PlatformMove, 0.47f);
-    public static void PlayCheckpoint() => Play(Checkpoint, 0.55f);
+    public static void PlayCheckpoint()
+    {
+        if (!Application.isPlaying || lastCheckpointFrame == Time.frameCount) return;
+        lastCheckpointFrame = Time.frameCount;
+        Play(Checkpoint, 0.55f);
+    }
     public static void PlayMenuHover() => Play(MenuHover, 0.28f);
 
     // Backward compatibility: explicitly do NOT play the excluded laser sound.
