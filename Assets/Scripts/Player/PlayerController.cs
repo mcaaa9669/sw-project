@@ -37,6 +37,7 @@ public class PlayerController : MonoBehaviour, IKillable
     [Header("Soul World")]
     [SerializeField] bool useSoulWorld = true;
     [SerializeField] bool soulWorldOnFall = true;              // 추가: 끄면 낭떠러지 사망은 영혼세계 없이 바로 부활// 끄면 영혼세계 없이 바로 부활
+    [SerializeField] bool soulWorldOnFire = true;              // 화염 사망 시 영혼세계로 (낭떠러지 설정과 별개)
     [SerializeField] SoulWorldController soulWorldController;  // 비우면 씬에서 자동으로 찾음
     [SerializeField] Color soulTint = new Color(0.6f, 0.85f, 1f, 0.5f); // 영혼 외형 (임시)
 
@@ -860,7 +861,7 @@ public class PlayerController : MonoBehaviour, IKillable
         {
             BecomeSoul(shell);
         }
-        else if (canUseSoulWorld && soulWorldOnFall && IsNoShellDeath(deathType))
+        else if (canUseSoulWorld && SoulWorldWithoutShell(deathType))
         {
             // 낭떠러지: shell 없이 리스폰 포인트에서 영혼으로 시작
             transform.position = GetRespawnPosition();
@@ -883,6 +884,11 @@ public class PlayerController : MonoBehaviour, IKillable
     // 시체(shell) 없이 리스폰 포인트에서 영혼으로 시작하는 사망 (낭떠러지, 화염)
     static bool IsNoShellDeath(DeathType deathType) =>
         deathType == DeathType.Fall || deathType == DeathType.Fire;
+
+    // shell 없는 사망 중 영혼세계로 갈지 (낭떠러지·화염 각각 설정)
+    bool SoulWorldWithoutShell(DeathType deathType) =>
+        (deathType == DeathType.Fall && soulWorldOnFall) ||
+        (deathType == DeathType.Fire && soulWorldOnFire);
 
     // 사망 종류별 shell 생성 (shell이 없는 사망은 null)
     Shell SpawnShellFor(DeathType deathType, Transform spikeAnchor, Transform shellSeat)

@@ -19,6 +19,8 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
     [SerializeField] float shakeAmount = 0.05f;     // Èçµé¸² ¼¼±â
     [SerializeField] float rattleInterval = 1.2f;   // ¸î ÃÊ¸¶´Ù ´úÄÀ
     [SerializeField] float rattleDuration = 0.25f;  // ÇÑ ¹ø ´úÄÀÇÏ´Â ½Ã°£
+    [Tooltip("ÄÑ¸é À§¾Æ·¡·Î¸¸ Èçµé¸² (¿·À¸·Î Èçµé¸®¸é À§¿¡ ¿Ã¸° »óÀÚ°¡ ¹Ì²ô·¯Á® ¶³¾îÁü)")]
+    [SerializeField] bool verticalShakeOnly;
 
     [SerializeField] PoisonLower requiredDrain;
     [SerializeField] Collider2D blockingSpiritBox;
@@ -142,7 +144,10 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
         if (shaking && !rattleCuePlayed && shakeAmount > 0f)
             SHELLStage02Feedback.RockRattle(this);
         rattleCuePlayed = shaking;
-        return shaking ? Random.insideUnitCircle * shakeAmount : Vector2.zero;
+        if (!shaking) return Vector2.zero;
+        return verticalShakeOnly
+            ? new Vector2(0f, Random.Range(-1f, 1f) * shakeAmount)
+            : Random.insideUnitCircle * shakeAmount;
     }
 
     bool RockOnTop()
