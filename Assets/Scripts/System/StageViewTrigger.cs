@@ -39,6 +39,14 @@ public sealed class StageViewTrigger : MonoBehaviour
         if (used || stageView == null || player == null || !stageView.ControlsPlayer(player))
             return;
 
+        // 이미 이 구간 이후에서 시작했으면(재시도·이어하기로 1-2 이상에 들어온 경우) 아무것도 하지 않는다.
+        // 그냥 두면 지나가다 닿았을 때 리스폰 지점이 1-1로 되돌아가고 첫 낙하 대사가 다시 예약된다.
+        if (stageView.CurrentViewIndex >= viewIndex)
+        {
+            used = true;
+            return;
+        }
+
         if (introFallCheckpoint != null && !player.SetRespawnPoint(introFallCheckpoint))
             return;
 

@@ -1,0 +1,10 @@
+# ── 스테이지 1 → 2 사이 컷씬 (임시 대본) ──────────────
+# 사용법은 Main Intro.txt 맨 위 주석 참고 (@cut, @music, [화자] 대사)
+# 재생 씬: Assets/Scenes/Main/Cutscene Stage01-02.unity  (끝나면 Stage02로)
+# 컷 이미지는 그 씬의 Main Intro 오브젝트 > Cut Images 목록에 넣고 '@cut 파일이름'으로 부른다.
+# TODO: 스토리·장면 확정 후 교체
+
+@cut none
+[나비] 숲을 빠져나왔다...
+[나비] 이 앞은... 동굴인가?
+나비는 더 깊은 곳으로 걸음을 옮겼다.

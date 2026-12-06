@@ -70,6 +70,8 @@ public sealed class StageViewController : MonoBehaviour
     public string CurrentSaveSection =>
         currentView >= 0 && views[currentView].saveEntry != null ? views[currentView].name : null;
 
+    public int CurrentViewIndex => currentView;
+
     public bool ControlsPlayer(PlayerController candidate) => candidate.transform == player;
 
     private void Awake()

@@ -4,8 +4,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Main 씬 인트로: 대본(story)을 읽어 컷 이미지 위에 대사를 띄우고, 끝나면 Stage01로 넘어간다.
-// 컷 이미지는 Assets/Resources/Intro/ 에 넣고 대본의 '@cut 이름'으로 지정한다. (IntroCutscene.cs 참고)
+// 컷씬 씬(Main 인트로, 스테이지 사이 컷씬): 대본(story)을 읽어 컷 이미지 위에 대사를 띄우고, 끝나면 Next Scene으로 넘어간다.
+// 컷 이미지는 Cut Images 목록이나 Assets/Resources/Intro/ 에 넣고 대본의 '@cut 이름'으로 지정한다. (IntroCutscene.cs 참고)
+// 스테이지 끝에서 컷씬 씬으로 오는 방법은 StageExit.cs 참고.
 public sealed class MainIntro : MonoBehaviour
 {
     const float SceneFadeDuration = 0.55f;
@@ -13,6 +14,8 @@ public sealed class MainIntro : MonoBehaviour
 
     [SerializeField] DialogueBox dialogueBox;
     [SerializeField] TextAsset story;
+    [SerializeField, Tooltip("컷씬이 끝나면 불러올 씬 이름 (Build Profiles 씬 목록에 있어야 한다)")]
+    string nextScene = SaveSession.FirstStage;
 
     [Header("Cutscene")]
     [SerializeField, Tooltip("컷 이미지 목록. Assets/Art/CutScene 의 그림을 여러 개 선택해서 이 목록 이름 위로 끌어다 놓으면 한 번에 추가된다.\n" +
@@ -60,7 +63,7 @@ public sealed class MainIntro : MonoBehaviour
             yield return null;
         }
 
-        yield return LoadFirstStage();
+        yield return LoadNextScene();
     }
 
     IEnumerator PlayStory(DialogueLine[] lines)
@@ -82,11 +85,11 @@ public sealed class MainIntro : MonoBehaviour
         return kb != null && kb.escapeKey.wasPressedThisFrame;
     }
 
-    IEnumerator LoadFirstStage()
+    IEnumerator LoadNextScene()
     {
-        if (!Application.CanStreamedLevelBeLoaded(SaveSession.FirstStage))
+        if (!Application.CanStreamedLevelBeLoaded(nextScene))
         {
-            Debug.LogError("Stage01 씬을 불러올 수 없습니다.", this);
+            Debug.LogError($"'{nextScene}' 씬을 불러올 수 없습니다. Build Profiles 씬 목록을 확인하세요.", this);
             yield break;
         }
 
@@ -124,7 +127,7 @@ public sealed class MainIntro : MonoBehaviour
         if (cutscene != null) Destroy(cutscene.gameObject);
 
         DontDestroyOnLoad(gameObject);
-        yield return SceneManager.LoadSceneAsync(SaveSession.FirstStage);
+        yield return SceneManager.LoadSceneAsync(nextScene);
         yield return UIFade.Fade(fade, 1f, 0f, SceneFadeDuration);
         Destroy(gameObject);
     }
