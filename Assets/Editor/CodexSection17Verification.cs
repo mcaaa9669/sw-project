@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 internal static class CodexSection17Verification
 {
     const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
-    static readonly string Result = Path.GetFullPath("ArtPreviews/Stage01Fixes/Section17Verification_v2.txt");
+    static readonly string Result = Path.GetFullPath("ArtPreviews/Stage01Fixes/Section17DeathPositionVerification.txt");
     static CodexSection17Verification() { EditorApplication.delayCall += Verify; }
     static void Verify()
     {
@@ -30,13 +30,41 @@ internal static class CodexSection17Verification
             var view = Array.Find(views, v => v.name == "1-7");
             Check(view != null && view.cameraMode == StageViewController.ViewMode.Fixed, "1-7 is not fixed");
             Check(Vector2.Distance(view.cameraCenter, new Vector2(116.04f, 7.94f)) < .001f && view.orthographicSize == 6f, "Camera framing mismatch");
-            Check(!view.followBelowHeight && !view.followAtOrAboveHeight && !view.shiftCameraAtPlayerX, "Camera override remains");
+            Check(!view.followBelowHeight && view.followAtOrAboveHeight && !view.shiftCameraAtPlayerX &&
+                view.followHeight == 6.5f && view.followOrthographicSize == 5f && !view.useHeightCameraCenter,
+                "Height follow settings mismatch");
+            var tracked = (Transform)typeof(StageViewController).GetField("player", Private).GetValue(controller);
+            var before = tracked.localPosition;
+            var shouldFollow = typeof(StageViewController).GetMethod("ShouldFollowAtHeight", Private);
+            tracked.localPosition = new Vector3(before.x,6.49f,before.z);
+            Check(!(bool)shouldFollow.Invoke(controller,new object[]{view}),"Camera followed below threshold");
+            tracked.localPosition = new Vector3(before.x,6.5f,before.z);
+            Check((bool)shouldFollow.Invoke(controller,new object[]{view}),"Camera did not follow at threshold");
+            tracked.localPosition = new Vector3(before.x,6.74f,before.z);
+            Check((bool)shouldFollow.Invoke(controller,new object[]{view}),"Camera did not follow above threshold");
+            tracked.localPosition = before;
             Check(view.leftExitBarrier != null && !view.leftExitBarrier.isTrigger && !view.leftExitBarrier.enabled &&
                 view.leftExitBarrier.size.y >= 200f && view.tightenLeftExitBarrierAfterEntry, "Left boundary invalid");
             Check(view.leftExitBarrier.GetComponent<RespawnPoint>() == null, "Boundary uses checkpoint trigger");
             var cameraParent = controller.transform.parent;
             Check(Vector2.Distance((Vector2)cameraParent.TransformPoint(new Vector3(68.34f,5.84f,0)),view.cameraCenter)<.001f,
                 "Screenshot local-to-world conversion mismatch");
+            var scenePlayer = tracked.GetComponent<PlayerController>();
+            var viewIndex = typeof(StageViewController).GetField("currentView", Private);
+            var originalIndex = viewIndex.GetValue(controller);
+            var deathPoint = new Vector3(117.3f,9.2f,tracked.position.z);
+            var originalPosition = tracked.position;
+            tracked.position = deathPoint;
+            viewIndex.SetValue(controller,Array.IndexOf(views,view));
+            var soulPosition = typeof(PlayerController).GetMethod("GetShelllessSoulStartPosition",Private);
+            Check(Vector3.Distance((Vector3)soulPosition.Invoke(scenePlayer,null),deathPoint)<.001f,
+                "1-7 shell-free spirit entry moved away from death position");
+            viewIndex.SetValue(controller,0);
+            var respawnPosition = typeof(PlayerController).GetMethod("GetRespawnPosition",Private);
+            Check(Vector3.Distance((Vector3)soulPosition.Invoke(scenePlayer,null),
+                (Vector3)respawnPosition.Invoke(scenePlayer,null))<.001f,"Other sections' shell-free entry changed");
+            tracked.position = originalPosition;
+            viewIndex.SetValue(controller,originalIndex);
             var playerAsset = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Player/Player.prefab");
             var playerObject = (GameObject)PrefabUtility.InstantiatePrefab(playerAsset, preview);
             var player = playerObject.GetComponent<PlayerController>();
@@ -46,7 +74,7 @@ internal static class CodexSection17Verification
             Check(!(bool)eligible.Invoke(player,new object[]{DeathType.Fall}), "Fall option no longer respected");
             var shell = typeof(PlayerController).GetMethod("SpawnShellFor", Private).Invoke(player,new object[]{DeathType.Fire,null,null,null});
             Check(shell == null, "Fire spawned a shell");
-            File.WriteAllText(Result,"PASS: 1-7 imported camera matches screenshot local (68.34,5.84) -> world (116.04,7.94), fixed size6, no follow/shift override. Dedicated 200-unit solid left boundary initially disabled and enabled by section entry, separate from checkpoint. Fire produces no shell and remains eligible for spirit entry even with fall-spirit option disabled; fall option remains respected. Live transition not play-tested.");
+            File.WriteAllText(Result,"PASS: 1-7 imported camera matches screenshot local (68.34,5.84) -> world (116.04,7.94), fixed size6 below local Y6.5; player-centered size5 at/above local Y6.5. Boundary threshold checked at 6.49,6.5,6.74. Dedicated 200-unit solid left boundary initially disabled and enabled by section entry, separate from checkpoint. Fire produces no shell and remains eligible for spirit entry even with fall-spirit option disabled; fall option remains respected. Section1-7 shell-free spirit entry preserves exact death position; other sections retain checkpoint entry. Live transition not play-tested.");
         }
         catch(Exception e){File.WriteAllText(Result,"FAIL: "+e);}
         finally{if(preview.IsValid())EditorSceneManager.ClosePreviewScene(preview);}
@@ -88,7 +116,9 @@ internal static class CodexSection17Verification
             view.cameraMode = StageViewController.ViewMode.Fixed;
             view.orthographicSize = 6;
             view.shiftCameraAtPlayerX = false;
-            view.followBelowHeight = false; view.followAtOrAboveHeight = false;
+            view.followBelowHeight = false; view.followAtOrAboveHeight = true;
+            view.followHeight = 6.5f; view.followOrthographicSize = 5f;
+            view.useHeightCameraCenter = false;
             view.leftExitBarrier = box; view.tightenLeftExitBarrierAfterEntry = true;
             EditorUtility.SetDirty(camera);
             EditorSceneManager.MarkSceneDirty(scene);
