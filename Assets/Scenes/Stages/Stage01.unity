@@ -1438,6 +1438,7 @@ Transform:
   - {fileID: 1473170083}
   - {fileID: 1954151883}
   - {fileID: 3296900022}
+  - {fileID: 3296900042}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &38529977
@@ -60173,6 +60174,7 @@ MonoBehaviour:
     followBelowHeight: 0
     followAtOrAboveHeight: 1
     followHeight: 9.02117
+    followHeightMarker: {fileID: 3296900042}
     followOrthographicSize: 5
     useHeightCameraCenter: 0
     heightCameraCenter: {x: 0, y: 0}
@@ -62673,6 +62675,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3da209fbbe1f781409379f68c1e9175d, type: 3}
+--- !u!1 &3296900041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3296900042}
+  m_Layer: 0
+  m_Name: Camera Follow Height - 1-8
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3296900042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3296900041}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.848, y: 2.02117, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 38529976}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
