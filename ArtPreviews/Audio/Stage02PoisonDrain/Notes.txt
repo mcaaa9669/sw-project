@@ -1,0 +1,1 @@
+PREVIEW ONLY: no game audio assets, scenes or event hookups changed. Original 02_jump.wav and stage02_poison_enter.wav inspected. Candidates use quiet filtered layers of those sources with synthesized rounded bubbles and smooth band-limited flow. Comparison: jump at0.38, poison entry at0.65, A,B,C. No lever click included. PCM16 mono44100Hz.
