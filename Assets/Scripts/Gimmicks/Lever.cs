@@ -140,7 +140,7 @@ public class Lever : MonoBehaviour
             SHELLSFX5AutoWiring.SynchronizeLeverState(this);
         }
         if (changed && !UsesLocalInteractionSound)
-            SHELLStage02Feedback.LeverChanged(this, targetRenderer, pulled);
+            SHELLStage02Feedback.PlayLeverSound(this, pulled);
     }
 
     internal void SetPulledWithoutEvents(bool pulled)

@@ -1,0 +1,12 @@
+{
+  "A_Poison_DrawDown_Soft.wav": {
+    "duration": 1.35,
+    "peak_dbfs": -12.5,
+    "rms_dbfs": -23.0
+  },
+  "B_Poison_Viscous_Gloop_Soft.wav": {
+    "duration": 1.5,
+    "peak_dbfs": -12.22,
+    "rms_dbfs": -23.0
+  }
+}

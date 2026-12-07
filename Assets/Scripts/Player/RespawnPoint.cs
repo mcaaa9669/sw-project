@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 // 플레이어가 지나가면 부활 위치를 이 지점으로 갱신하는 체크포인트
 [RequireComponent(typeof(Collider2D))]
@@ -17,6 +18,8 @@ public class RespawnPoint : MonoBehaviour
     [SerializeField] Sprite inactiveSprite;
     [SerializeField] Sprite activeSprite;
     private bool activated;
+
+    [SerializeField] UnityEvent onFirstReached;
 
     public event Action<PlayerController> Reached;
 
@@ -70,6 +73,7 @@ public class RespawnPoint : MonoBehaviour
                 SHELLJungyoonVFXRuntime.PlayCheckpointPulse(marker != null ? marker.bounds.center : transform.position);
                 if (gameObject.scene.name == "Stage01")
                     SHELLSFX8.PlayCheckpoint();
+                onFirstReached?.Invoke();
             }
 
             Reached?.Invoke(player);

@@ -14,6 +14,7 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
     [SerializeField] bool hideWhenEmpty = true;             // 바닥까지 다 빠지면 독 오브젝트 끄기
 
     [SerializeField] bool lowerInSpiritWorld;
+    [SerializeField] AudioClip drainStartSound;
 
     public bool IsDrained => done;
 
@@ -55,6 +56,8 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
         // 독 바닥 ~ 목표 높이를 0~1 비율(fill)로 변환
         float height = water.size.y * water.transform.lossyScale.y;
         targetFill = Mathf.Clamp01((targetLevel.position.y - water.BottomPos) / height);
+        if (drainStartSound != null && targetFill < water.fill)
+            SHELLSoundAuto.PlayEffect(drainStartSound);
         lowering = true;
         bubbleDelay = 0f;
     }
@@ -81,7 +84,7 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
             lowering = false;
             done = true;
             if (stage02Feedback && water.fill < previousFill)
-                SHELLStage02Feedback.DrainFinished(this, SurfaceCenter, drainAudio);
+                SHELLStage02Feedback.DrainFinished(this, SurfaceCenter, drainAudio, drainStartSound == null);
             if (drainAudio != null) drainAudio.Stop();
 
             if (hideWhenEmpty && targetFill <= 0f)
@@ -93,7 +96,8 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
     {
         Transform surface = water.transform;
         Vector3 center = SurfaceCenter;
-        SHELLStage02Feedback.UpdateDrainLoop(this, ref drainAudio, center, flowing);
+        if (drainStartSound == null)
+            SHELLStage02Feedback.UpdateDrainLoop(this, ref drainAudio, center, flowing);
         if (!flowing) return;
 
         bubbleDelay -= Time.deltaTime;
