@@ -41,12 +41,9 @@ public static class SHELLStage02Feedback
         Cue("stage02_rock_rattle", edge, 0.34f);
     }
 
-    public static void LeverChanged(Lever lever, SpriteRenderer plate, bool on)
+    public static void PlayLeverSound(Lever lever, bool on)
     {
         if (!AppliesTo(lever)) return;
-        Vector3 center = plate != null ? plate.bounds.center : lever.transform.position;
-        Burst(lever, on ? "LeverOn" : "LeverOff", center, 0.55f);
-        // The common lever watcher skips Stage02; play the shared clips here once.
         if (on) SHELLSFX8.PlayLeverOn();
         else SHELLSFX8.PlayLeverOff();
     }
@@ -97,12 +94,12 @@ public static class SHELLStage02Feedback
         return wave != null;
     }
 
-    public static void DrainFinished(PoisonLower drain, Vector3 position, AudioSource loop)
+    public static void DrainFinished(PoisonLower drain, Vector3 position, AudioSource loop, bool playSound = true)
     {
         GameObject finish = Burst(drain, "DrainFinish", position, 0.79f);
         if (finish != null && loop != null && loop.isPlaying && loop.clip != null)
             finish.AddComponent<SHELLStage02DrainTail>().FadeFrom(loop);
-        Cue("stage02_drain_finish", position, 0.29f);
+        if (playSound) Cue("stage02_drain_finish", position, 0.29f);
     }
 
     public static void UpdateDrainLoop(PoisonLower drain, ref AudioSource source, Vector3 position, bool running)

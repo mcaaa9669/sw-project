@@ -24,8 +24,9 @@ public class WeightButton : MonoBehaviour
     [Tooltip("�з��� ����� �� ��ư�� �ö������� ��ٸ��� �ð�. ������ ��� �� �� �������� �ʰ� ��")]
     [SerializeField] private float releaseDelay = 0.1f;
     [SerializeField] private AudioClip pressFollowupSound;
+    [SerializeField] private AudioClip pressCueSound;
 
-    internal AudioClip PressFollowupSound => pressFollowupSound;
+    internal bool OverridesPressureSound => pressFollowupSound != null || pressCueSound != null;
     [SerializeField] private bool holdShellOnPlate;
     [SerializeField] private bool soulOnly;
     [FormerlySerializedAs("effectsOnlyInSpiritWorld")]
@@ -108,6 +109,8 @@ public class WeightButton : MonoBehaviour
             SHELLGimmickVFX.PlayButtonPress(targetRenderer, transform);
             if (pressFollowupSound != null)
                 SHELLSoundAuto.PlayEffect(pressFollowupSound);
+            if (pressCueSound != null)
+                SHELLSoundAuto.PlayEffect(pressCueSound);
             SHELLGimmickVFX.InvokeWithPlatformReveal(onPressed, this, targetRenderer);
         }
         else if (!shouldBePressed && IsPressed)

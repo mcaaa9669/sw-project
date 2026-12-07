@@ -23,6 +23,8 @@ public sealed class StageViewController : MonoBehaviour
         public bool followBelowHeight;
         public bool followAtOrAboveHeight;
         public float followHeight;
+        [Tooltip("Optional scene marker defining the follow threshold in world space.")]
+        public Transform followHeightMarker;
         [Min(0.01f)] public float followOrthographicSize = 5f;
         [Tooltip("Move to Height Camera Center instead of following the player when the height condition is met.")]
         public bool useHeightCameraCenter;
@@ -229,9 +231,11 @@ public sealed class StageViewController : MonoBehaviour
         if (player == null)
             return false;
 
-        float height = player.localPosition.y;
-        return (view.followBelowHeight && height < view.followHeight) ||
-            (view.followAtOrAboveHeight && height >= view.followHeight);
+        Transform marker = view.followHeightMarker;
+        float height = marker != null ? player.position.y : player.localPosition.y;
+        float threshold = marker != null ? marker.position.y : view.followHeight;
+        return (view.followBelowHeight && height < threshold) ||
+            (view.followAtOrAboveHeight && height >= threshold);
     }
 
     private void BeginTransition()
