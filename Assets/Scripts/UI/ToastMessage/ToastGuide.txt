@@ -80,6 +80,10 @@
                        1장 : 정지 이미지
                        2장 이상 : 순서대로 반복 (애니메이션)
   Frames Per Second  아이콘 애니메이션 속도 (초당 장수, 모든 아이콘 공통 박자)
+  Show Background    끄면 반투명 배경 박스 없이 아이콘/글자만 (벽 낙서 같은 그림 힌트용, 투명 배경 PNG 권장)
+  Icon Height        이 토스트만 아이콘 높이 변경 (UI 픽셀, 1920x1080 기준, 너비는 그림 비율대로)
+                     0이면 패널 기본값 (Guide 64, Hint/Talk 48)
+  ※ Show Background / Icon Height는 그 토스트가 뜰 때만 적용 → 같은 패널을 쓰는 다른 토스트는 기본 모양 그대로
 
  [위치]
   Anchor             Screen : 패널이 배치된 화면 위치에 고정
@@ -94,15 +98,23 @@
                      (끄면 Show()를 이벤트로 호출해야만 뜸)
   Show Once          한 번만 표시 (끄면 들어올 때마다)
   Show Delay         영역 안에서 몇 초 머물러야 뜰지 (그 전에 나가면 취소)
+  Soul Only          영혼 상태로 영역 안에 있을 때만 뜸 (영역 안에서 영혼이 돼도 뜸)
+                     영혼 상태가 끝나면(부활/재시작) 사라짐. Show()를 이벤트로 불러도 이 조건을 따름
+                     예) Stage01 의 Toast_1-6_PortalSoul, (1) : 영혼 세계에서만 보이는 포탈 안내
 
  [사라지는 조건]  여러 개 동시 선택 가능, 먼저 만족하는 쪽으로 사라짐
   Dismiss When       Timer    : Duration 초 후
                      ExitArea : 플레이어가 영역을 벗어나면 (죽어도 해당)
                      KeyPress : Dismiss Keys 중 하나를 누르면
-                     Nothing  : 자동으로 안 사라짐 → Hide() 직접 호출 필요
+                     Nothing  : 자동으로 안 사라짐 → Hide() 또는 DismissAfter(초) 직접 호출 필요
+  DismissAfter(초)   이벤트에서 호출: 그 초 뒤에 지우고 다시는 안 띄움 (처음 호출만 유효)
   Duration           Timer 시간 (초)
   Dismiss Keys       KeyPress에 쓸 키 목록
   Min Visible Time   최소 표시 시간. 뜨자마자 꺼지는 것 방지 (기본 0.5초)
+  Dismiss On Lever   레버를 넣으면, 그 레버를 처음 켤 때 Delay 초 뒤 사라지고 다시 안 뜸
+  Dismiss On Lever Delay   (레버 이벤트에 따로 연결할 필요 없음. 기본 3초)
+                     예) Stage01 의 Toast_1-5_LeverArrow : 1-5 입구에 들어오면 계속 표시,
+                         Dismiss On Lever = 1-5 레버 → 처음 당기고 3초 뒤 사라짐
 
  ※ 시간 기준
     - Show Delay, Duration은 게임 시간 → 일시정지 / 대사창 중에는 멈춤

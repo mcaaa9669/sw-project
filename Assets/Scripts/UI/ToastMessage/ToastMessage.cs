@@ -39,6 +39,7 @@ public class ToastMessage : MonoBehaviour
     [SerializeField] Camera worldCamera;        // 오브젝트 위치를 화면 좌표로 바꿀 카메라 (비우면 Camera.main)
 
     object owner;               // 지금 떠 있는 토스트를 띄운 주인
+    Image background;           // 패널의 배경 박스 (Panel 오브젝트의 Image). 토스트마다 끌 수 있음
     Coroutine fading;
     Canvas canvas;
     Vector2 screenAnchoredPos;  // 화면 고정 모드일 때의 원래 위치
@@ -48,6 +49,8 @@ public class ToastMessage : MonoBehaviour
     readonly List<Image> iconImages = new List<Image>();   // [0]은 iconImage, 나머지는 필요할 때 복제
     float framesPerSecond;
     float frameTime;            // 프레임 애니메이션 경과 시간
+    float defaultIconHeight;    // 프리팹에 설정된 아이콘 높이 (Icon의 Layout Element Preferred Height)
+    float iconHeight;           // 이번 토스트의 아이콘 높이 (0이면 기본값)
 
     void Awake()
     {
@@ -59,7 +62,12 @@ public class ToastMessage : MonoBehaviour
             return;
         }
         if (panel == null) panel = canvasGroup.transform as RectTransform;
-        if (iconImage != null) iconImages.Add(iconImage);
+        panel.TryGetComponent(out background);
+        if (iconImage != null)
+        {
+            iconImages.Add(iconImage);
+            if (iconImage.TryGetComponent(out LayoutElement layout)) defaultIconHeight = layout.preferredHeight;
+        }
 
         canvas = GetComponentInParent<Canvas>();
         if (canvas != null) canvas = canvas.rootCanvas;
@@ -88,12 +96,16 @@ public class ToastMessage : MonoBehaviour
 
     // 각 아이콘의 frames를 fps 속도로 반복 재생. target이 있으면 그 오브젝트 위(target 위치 + offset)를 따라다니며 표시
     // screenOffset: 화면 고정일 때 패널 기본 위치에서 얼마나 옮길지 (UI 픽셀, 1920x1080 기준)
+    // showBackground: false면 배경 박스 없이 아이콘/글자만 (벽 낙서 같은 그림 힌트용)
+    // customIconHeight: 이 토스트만 아이콘 높이를 바꿀 때 (UI 픽셀). 0이면 프리팹 기본값
     public void Show(object requester, ToastIcon[] newIcons, float fps, string message, Transform target, Vector3 offset,
-                     Vector2 screenOffset = default)
+                     Vector2 screenOffset = default, bool showBackground = true, float customIconHeight = 0f)
     {
         if (!enabled) return;
 
         owner = requester;
+        if (background != null) background.enabled = showBackground;
+        iconHeight = customIconHeight > 0f ? customIconHeight : defaultIconHeight;
         followTarget = target;
         worldOffset = offset;
 
@@ -149,6 +161,7 @@ public class ToastMessage : MonoBehaviour
         {
             Sprite first = i < count ? FirstFrame(icons[i]) : null;
             iconImages[i].gameObject.SetActive(first != null);
+            if (iconHeight > 0f && iconImages[i].TryGetComponent(out LayoutElement layout)) layout.preferredHeight = iconHeight;
             if (first != null) SetIconSprite(iconImages[i], first);
             anyIcon |= first != null;
         }
