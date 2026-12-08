@@ -18,6 +18,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     [Range(0.75f, 24f)] float straightLength = 7.75f;
     [SerializeField] float speed = 1.2f;
     [SerializeField] bool solidBody;
+    [SerializeField] bool startWithSpikesRetracted;
     [SerializeField, Tooltip("Tilemap below the belt where released shells can reattach when spikes extend.")]
     TilemapCollider2D releasedShellFloor;
     [SerializeField, Range(1f, 1.5f), Tooltip("Local height of shells caught on this belt. On its side, this becomes extra width.")]
@@ -287,6 +288,12 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
 
         if (!tread || !roller || !toothPrefab)
             return;
+
+        if (!forPlay || !builtForPlay)
+        {
+            retractSpikes = startWithSpikesRetracted;
+            retraction = retractSpikes ? 1f : 0f;
+        }
 
         builtLength = Length;
         builtHorizontalScale = HorizontalScale;
