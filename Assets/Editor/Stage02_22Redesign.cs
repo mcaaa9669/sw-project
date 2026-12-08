@@ -92,6 +92,7 @@ public static class Stage02_22Redesign
         PoisonLower pitDrain = SetupSecondDrain(room);
         if (pitDrain == null) return;
         SetupCeilingLever(room, group, pitDrain);
+        SetupPitFloor(room, group, pitDrain);
         RaiseElevator(room);
         SetupLoopPlatforms(room, group);
 
@@ -204,6 +205,89 @@ public static class Stage02_22Redesign
         ClearPersistent(comp.onActivated);
         UnityEventTools.AddVoidPersistentListener(comp.onActivated, new UnityAction(pitDrain.Lower));
         RecordAll(lever);
+    }
+
+    // ===== 구덩이 투명 바닥 =====
+    // 구덩이 입구(바닥 윗면 -15)를 막는 보이지 않는 충돌 판. 천장 레버의 2차 배수가 끝나면 꺼짐(DisableWhenDrained)
+    // → 물이 다 빠지기 전에는 구덩이로 떨어질 수 없음
+    const string PitFloorName = "2-2 Pit Invisible Floor";
+    const float PitFloorTop = -15f, PitFloorThickness = 0.5f;
+
+    [MenuItem("Tools/Stage02/2-2 구덩이 투명 바닥 추가 (Stage02-2_gb)")]
+    static void AddPitFloorMenu()
+    {
+        if (!EditorUtility.DisplayDialog("2-2 구덩이 투명 바닥 추가",
+                "Stage02-2_gb의 구덩이 입구에 투명 바닥을 놓고, 천장 레버 배수가 끝나면 사라지게 연결한 뒤 씬을 저장합니다.\n계속할까요?",
+                "적용", "취소"))
+            return;
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
+        Scene scene = SceneManager.GetActiveScene();
+        if (scene.path != ScenePath)
+            scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+
+        Transform room = FindRoot(scene, "2-2 (1)");
+        Transform group = room != null ? room.Find(GroupName) : null;
+        if (group == null) { Fail("'2-2 (1)/2-2 Redesign (gb)'가 없습니다. 먼저 '2-2 재배치 적용'을 실행하세요."); return; }
+        if (group.Find(PitFloorName) != null) { Fail("투명 바닥이 이미 있습니다."); return; }
+
+        PoisonLower pitDrain = null;
+        Transform poisonT = room.Find("Poison");
+        if (poisonT != null)
+        {
+            foreach (PoisonLower pl in poisonT.GetComponents<PoisonLower>())
+            {
+                var t = new SerializedObject(pl).FindProperty("targetLevel").objectReferenceValue as Transform;
+                if (t != null && t.name == "PoisonTarget Pit (Full Drain)") pitDrain = pl;
+            }
+        }
+        if (pitDrain == null) { Fail("구덩이 2차 배수(PoisonTarget Pit (Full Drain)을 쓰는 PoisonLower)를 찾지 못했습니다."); return; }
+
+        if (!SetupPitFloor(room, group, pitDrain)) return;
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("[2-2 재배치] 구덩이 투명 바닥 추가 완료 (Stage02-2_gb 저장됨)");
+    }
+
+    static bool SetupPitFloor(Transform room, Transform group, PoisonLower pitDrain)
+    {
+        // 구덩이 가로 범위: 바닥 그림 두 장(FallingBoard Left/Right) 사이. 없으면 칸 기준 x22~26
+        float minX = PitMinX, maxX = PitMaxX + 1f;
+        Transform left = room.Find("FallingBoard (Left)");
+        Transform right = room.Find("FallingBoard (Right)");
+        if (left != null && right != null)
+        {
+            minX = left.position.x + left.lossyScale.x * 0.5f;
+            maxX = right.position.x - right.lossyScale.x * 0.5f;
+        }
+        if (maxX - minX < 0.5f) { Fail($"구덩이 범위가 이상합니다 (x {minX:0.##} ~ {maxX:0.##})."); return false; }
+
+        // 양옆 바닥에 0.05씩 걸쳐서 틈 없이 막음
+        minX -= 0.05f; maxX += 0.05f;
+
+        Tilemap ground = Get<Tilemap>(room, "Grid/2-2 grid/Ground");
+        var floor = new GameObject(PitFloorName);
+        floor.transform.SetParent(group, false);
+        floor.transform.position = new Vector3((minX + maxX) * 0.5f, PitFloorTop - PitFloorThickness * 0.5f, 0f);
+        if (ground != null)
+        {
+            floor.layer = ground.gameObject.layer;
+            floor.tag = ground.gameObject.tag;
+        }
+        Undo.RegisterCreatedObjectUndo(floor, "2-2 pit floor");
+
+        var box = floor.AddComponent<BoxCollider2D>();
+        box.size = new Vector2(maxX - minX, PitFloorThickness);
+
+        var watcher = floor.AddComponent<DisableWhenDrained>();
+        var so = new SerializedObject(watcher);
+        so.FindProperty("drain").objectReferenceValue = pitDrain;
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        Debug.Log($"[2-2 재배치] 투명 바닥: x {minX:0.##} ~ {maxX:0.##}, y {PitFloorTop - PitFloorThickness:0.##} ~ {PitFloorTop:0.##}, 레이어 {LayerMask.LayerToName(floor.layer)}");
+        return true;
     }
 
     static void RaiseElevator(Transform room)
