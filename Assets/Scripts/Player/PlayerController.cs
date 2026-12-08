@@ -45,6 +45,8 @@ public class PlayerController : MonoBehaviour, IKillable
     float swimMoveMultiplier = 0.5f;
 
     public event System.Action DeathRespawned;
+    public DeathType LastDeathType { get; private set; } = DeathType.None;   // 마지막으로 죽은 원인 (부활 후 안내 토스트 등에서 사용)
+    public event System.Action<DeathType> Died;     // 사망이 확정된 순간 (영혼세계 진입/바로 부활 모두). 받는 쪽은 한 프레임 뒤에 처리할 것
 
     Rigidbody2D rb;
     Collider2D col;           // 추가: 끄면 낭떠러지 사망은 영혼세계 없이 바로 부활
@@ -424,7 +426,6 @@ public class PlayerController : MonoBehaviour, IKillable
             ? (inputX == 0f || wallBlocked ? 0f : Mathf.Abs(targetSpeed))
             : Mathf.Abs(rb.linearVelocity.x - (carryByDisplacement && !jumping ? 0f : groundVelocity.x));
         animator.SetFloat(SpeedHash, animationSpeed);
-        animator.SetBool(GroundedHash, grounded);
         // 독 코루틴이 도는 동안 = 중독 상태 (사망하거나 Die()에서 정지되면 false)
         animator.SetBool(PoisonedHash, poisonRoutine != null);
 
@@ -947,6 +948,8 @@ public class PlayerController : MonoBehaviour, IKillable
         // Only the first death after crossing the 1-1 intro fall trigger is eligible.
         introSpikePlacementPending = false;
         isDead = true;
+        LastDeathType = deathType;
+        Died?.Invoke(deathType);
         SHELLJungyoonVFXRuntime.PlayDeath(this, deathType);
 
         if (poisonRoutine != null)

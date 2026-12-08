@@ -17,9 +17,9 @@
 
   [화면 쪽]  ToastCanvas 프리팹  (Prefabs/UI)
              → 씬마다 딱 하나만 배치
-     ├ GuidePanel  (Channel: Guide)  화면 하단 조작 안내
-     ├ HintPanel   (Channel: Hint)   힌트
-     └ TalkPanel   (Channel: Talk)   NPC 말풍선
+     ├ GuidePanel  (Channel: Guide)  조작 안내 (화면 중앙에서 위로 205, 글자 36, 아이콘 64)
+     ├ HintPanel   (Channel: Hint)   힌트 (글자 30, 아이콘 48)
+     └ TalkPanel   (Channel: Talk)   NPC 말풍선 (글자 30, 아이콘 48)
 
   [맵 쪽]    ToastObject 프리팹  (Prefabs/UI)
              → 안내를 띄우고 싶은 곳마다 배치 후 인스펙터에서 설정
@@ -86,6 +86,8 @@
                      World  : Follow Target 머리 위를 따라다님
   Follow Target      World일 때 따라갈 대상 (비우면 ToastObject 자신)
   World Offset       대상 위치에서 얼마나 띄울지 (보통 y만 조절)
+  Screen Offset      Screen일 때 패널 기본 위치에서 이동 (UI 픽셀, 1920x1080 기준, 음수 y = 아래)
+                     이 토스트만 위치를 바꾸고 싶을 때 (패널 자체 위치는 모든 토스트 공통)
 
  [표시 조건]
   Show On Enter      플레이어가 영역에 들어오면 표시
@@ -144,6 +146,36 @@
       (띄우는 순간 이미 영역 밖이면 바로 사라짐)
    예) Stage01_g 의 Toast_Move : 오프닝 나레이션이 끝나면 표시, 시작 지점을 벗어나면 사라짐
 
+ [죽었다가 부활한 뒤 안내 띄우기]  (ToastOnRespawn.cs)
+   1) ToastObject 배치 → Show On Enter 해제
+   2) 빈 GameObject에 ToastOnRespawn 추가 → Toast 칸에 그 ToastObject
+   3) Arm On Start : 켜면 씬 시작부터 죽음을 셈
+                     끄면 Arm()이 호출된 뒤부터 셈 (대사 On Finished → ToastOnRespawn.Arm)
+   4) Required Respawn Point : 넣으면 그 지점에서 부활할 때만 표시 (= 그 구간에서 죽었을 때)
+   5) Death Types : 넣으면 그 원인으로 죽었을 때만 표시 (예: saw, poison, Spike)
+   ※ 조건에 안 맞는 죽음은 무시하고 다음 죽음을 기다린다
+   ※ 체크포인트 부활만 잡힘. 영혼세계로 들어가는 죽음(1-3부터)은 해당 안 됨
+   예) Stage01 의 1-2Hint_OnDeath : Arm On Start, Point 1-1에서 부활 + saw로 죽었을 때 톱니 힌트
+
+ [죽는 순간 / 영혼세계 진입 / 현실 복귀 때 실행하기]  (GameEventHook.cs)
+   영혼세계로 들어가는 죽음(1-3부터)은 ToastOnRespawn으로 안 잡히므로 이걸 쓴다
+   1) 빈 GameObject에 GameEventHook 추가
+   2) Moment : PlayerDied(죽는 순간) / SoulWorldEntered(영혼세계 진입) / ReturnedToReality(현실 복귀)
+                DeathLimitReached(죽어서 사망 제한에 딱 도달 = HUD "DEATHS : 3 / 3", 다음에 죽으면 게임오버)
+   3) 조건 : Required Respawn Point (그 구간에서만), Death Types (PlayerDied일 때 원인)
+             조건에 안 맞으면 무시하고 다음 번을 기다림
+   4) Delay : 몇 초 뒤 실행 / Once Per Session : 재시도해도 다시 안 함
+   5) On Triggered 에 DialoguePlayer.Play 또는 ToastTrigger.Show 연결
+   ※ 구간 체크포인트 : 1-2 = Point 1-1, 1-3 = Point 1-2, 1-4 = Point 1-3
+   예) Stage01
+       Hook_1-3_SoulEnter  : 1-3 영혼세계 첫 진입 → Dialogue_SoulEnter → Toast_1-3_SoulWorld
+       Hook_1-3_SoulReturn : 1-3 첫 현실 복귀 → Dialogue_SoulReturn → Toast_1-3_SoulGauge
+       Hook_1-4_FirstDeath : 1-4 첫 죽음 → Toast_1-4_RealOnly
+       Hook_DeathLimit_Restart : 어느 구간이든 처음 사망 제한에 도달 → 부활 후 Toast_Restart_R
+                                 (플레이어 머리 위 "[ R ]키를 눌러 빠른 재시작", R 누르거나 6초 뒤 사라짐)
+   예) Stage01 의 1-1Hint_OnFirstDeath : First Fall 대사가 끝난 뒤(인트로 낙하 제외)
+       1-1에서 처음 죽고 1-1 체크포인트에서 부활하면 1-1Hint 표시
+
 
 --------------------------------------------------------------
  6. 코드에서 쓰기
@@ -170,24 +202,42 @@
   Canvas
    - Render Mode : Screen Space - Overlay
    - Canvas Scaler : Scale With Screen Size, 1920 x 1080
-   - Sort Order : 대사창(DialogueBoxCanvas)보다 낮게
+   - Sort Order : -1  (대사창·HUD 0보다 아래, 인트로 컷씬 -10보다 위)
 
   각 패널 (GuidePanel / HintPanel / TalkPanel)
-   - 컴포넌트 : Canvas Group, Image(배경), Horizontal Layout Group,
+   - 컴포넌트 : Canvas Group, Image(배경), Layout Group,
                 Content Size Fitter, ToastMessage
+   - 배경 Image : Source Image = Art/UI/ToastRoundedBox (둥근 모서리), Image Type = Sliced
+                  Color로 색/투명도 조절 (기본 검정 a 0.6)
+                  모서리 둥글기 : Pixels Per Unit Multiplier (클수록 덜 둥글게, 작을수록 더 둥글게)
    - ToastMessage : Channel 지정
                     Canvas Group / Panel  → 패널 자기 자신
-                    Icon Image            → 자식 Icon
+                    Icon Image            → Icon (첫 번째 아이콘)
                     Message Text          → 자식 Message
    - Content Size Fitter : Horizontal / Vertical = Preferred Size
-   - Horizontal Layout Group : Child Control Size 체크, Force Expand 해제
+   - Layout Group : Child Control Size 체크, Force Expand 해제
    - 오브젝트 위에 뜨는 패널(Hint, Talk) : Pivot (0.5, 0)
    - 패널은 반드시 Canvas의 "자식"이어야 함 (World 모드에서 움직이기 위해)
 
+  레이아웃 (스크립트에 고정된 것 없음, 계층 구조로 결정)
+   GuidePanel  [Vertical Layout Group]  아이콘 줄 위, 글자 아래
+     ├ IconRow  [Horizontal Layout Group]  아이콘들이 가로로 나란히
+     │   └ Icon   (아이콘이 여러 개면 이 옆에 복제됨)
+     └ Message  (가운데 정렬)
+   HintPanel / TalkPanel  [Horizontal Layout Group]  아이콘 왼쪽, 글자 오른쪽
+     ├ Icon
+     └ Message
+   - 아이콘 복제본은 항상 Icon과 같은 부모 안, Icon 바로 뒤에 붙는다
+   - Icon의 부모가 패널이 아니면(IconRow 등) 아이콘이 0개일 때 그 부모째로 숨겨진다
+   - 위아래 순서 바꾸기 : 패널의 자식 순서(Hierarchy)를 바꾸면 됨
+   - 가로/세로 바꾸기 : Layout Group 컴포넌트를 Remove 후 다른 종류로 Add (값 다시 입력)
+
   자식
-   - Icon    : Image, Preserve Aspect 체크, Layout Element 48 x 48
+   - Icon    : Image, Preserve Aspect 체크, Layout Element (Guide 높이 64, Hint/Talk 높이 48)
+               높이만 고정, 너비는 스프라이트 비율대로 자동 (Space 192x64 → 192 x 64로 표시)
+               → 아이콘 크기를 바꾸려면 Layout Element의 Preferred Height만 바꾸면 됨
    - Message : TextMeshPro, 폰트 = 12롯데마트행복BOLD SDF_tmp (한글)
-   - 둘 다 Raycast Target 해제
+   - 패널 배경 포함 전부 Raycast Target 해제
 
   ※ 같은 Channel 패널이 씬에 두 개 있으면 경고가 뜨고 나중 것만 쓰인다.
 

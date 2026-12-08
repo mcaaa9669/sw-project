@@ -87,7 +87,9 @@ public class ToastMessage : MonoBehaviour
     }
 
     // 각 아이콘의 frames를 fps 속도로 반복 재생. target이 있으면 그 오브젝트 위(target 위치 + offset)를 따라다니며 표시
-    public void Show(object requester, ToastIcon[] newIcons, float fps, string message, Transform target, Vector3 offset)
+    // screenOffset: 화면 고정일 때 패널 기본 위치에서 얼마나 옮길지 (UI 픽셀, 1920x1080 기준)
+    public void Show(object requester, ToastIcon[] newIcons, float fps, string message, Transform target, Vector3 offset,
+                     Vector2 screenOffset = default)
     {
         if (!enabled) return;
 
@@ -104,7 +106,7 @@ public class ToastMessage : MonoBehaviour
         if (followTarget != null && !(panel.parent is RectTransform))
             Debug.LogWarning("[ToastMessage] 오브젝트 위 모드를 쓰려면 Panel이 Canvas의 자식이어야 합니다.", this);
 
-        if (followTarget == null) panel.anchoredPosition = screenAnchoredPos;
+        if (followTarget == null) panel.anchoredPosition = screenAnchoredPos + screenOffset;
         else FollowTarget();    // 첫 프레임부터 제자리에 나오도록 바로 위치 갱신
 
         FadeTo(1f);
@@ -142,12 +144,27 @@ public class ToastMessage : MonoBehaviour
             iconImages.Add(clone);
         }
 
+        bool anyIcon = false;
         for (int i = 0; i < iconImages.Count; i++)
         {
             Sprite first = i < count ? FirstFrame(icons[i]) : null;
             iconImages[i].gameObject.SetActive(first != null);
-            if (first != null) iconImages[i].sprite = first;
+            if (first != null) SetIconSprite(iconImages[i], first);
+            anyIcon |= first != null;
         }
+
+        // 아이콘을 별도 줄(예: IconRow)에 묶어 둔 레이아웃이면, 아이콘이 없을 때 그 줄째로 숨겨 빈 간격이 안 생기게 함
+        Transform row = iconImage.transform.parent;
+        if (row != panel && row != canvasGroup.transform) row.gameObject.SetActive(anyIcon);
+    }
+
+    // 아이콘 높이(Layout Element의 Preferred Height)는 고정, 너비는 스프라이트 비율대로 (예: Space 192x64 → 높이 64면 너비 192)
+    static void SetIconSprite(Image image, Sprite sprite)
+    {
+        image.sprite = sprite;
+        if (!image.TryGetComponent(out LayoutElement layout) || layout.preferredHeight <= 0f) return;
+        Rect rect = sprite.rect;
+        layout.preferredWidth = rect.height > 0f ? layout.preferredHeight * rect.width / rect.height : layout.preferredHeight;
     }
 
     static Sprite FirstFrame(ToastIcon icon) =>
@@ -165,7 +182,7 @@ public class ToastMessage : MonoBehaviour
             Sprite[] frames = icons[i]?.frames;
             if (frames == null || frames.Length < 2) continue;
             Sprite sprite = frames[step % frames.Length];
-            if (sprite != null) iconImages[i].sprite = sprite;
+            if (sprite != null && iconImages[i].sprite != sprite) SetIconSprite(iconImages[i], sprite);
         }
     }
 

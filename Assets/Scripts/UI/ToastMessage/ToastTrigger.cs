@@ -28,6 +28,7 @@ public class ToastTrigger : MonoBehaviour
     [SerializeField] ToastAnchor anchor = ToastAnchor.Screen;
     [SerializeField] Transform followTarget;                    // World: 따라갈 대상 (비우면 이 오브젝트)
     [SerializeField] Vector3 worldOffset = new Vector3(0f, 1f, 0f);
+    [SerializeField] Vector2 screenOffset;                      // Screen: 패널 기본 위치에서 이동 (UI 픽셀, 음수 y = 아래로)
 
     [Header("표시 조건")]
     [SerializeField] bool showOnEnter = true;                   // 끄면 Show()를 이벤트로만 호출
@@ -119,7 +120,7 @@ public class ToastTrigger : MonoBehaviour
         Transform target = anchor == ToastAnchor.World
             ? (followTarget != null ? followTarget : transform)
             : null;                            // null이면 화면 고정
-        toast.Show(this, icons, framesPerSecond, message, target, worldOffset);
+        toast.Show(this, icons, framesPerSecond, message, target, worldOffset, screenOffset);
 
         shown = true;
         visible = true;
