@@ -83,7 +83,7 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             if (!platformSources.TryGetValue(platform, out source) || source == null || source.clip == null)
                 continue;
 
-            bool moving = platform.isActiveAndEnabled &&
+            bool moving = !platform.MuteMotionSound && platform.isActiveAndEnabled &&
                           platform.Velocity.sqrMagnitude > 0.0016f && Time.timeScale > 0f;
             float targetVolume = moving ? 0.27f : 0f;
             if (moving && SHELLStage02Feedback.AppliesTo(platform))
@@ -116,7 +116,7 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
 
         foreach (MovingPlatform platform in FindObjectsByType<MovingPlatform>(FindObjectsSortMode.None))
         {
-            if (platformSources.ContainsKey(platform)) continue;
+            if (platform.MuteMotionSound || platformSources.ContainsKey(platform)) continue;
             AudioSource source = platform.gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.loop = true;

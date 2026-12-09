@@ -1,0 +1,15 @@
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\bin\Debug\net9.0\TransferPoseRegression.exe
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\bin\Debug\net9.0\TransferPoseRegression.deps.json
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\bin\Debug\net9.0\TransferPoseRegression.runtimeconfig.json
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\bin\Debug\net9.0\TransferPoseRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\bin\Debug\net9.0\TransferPoseRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\TransferPoseRegression.GeneratedMSBuildEditorConfig.editorconfig
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\TransferPoseRegression.AssemblyInfoInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\TransferPoseRegression.AssemblyInfo.cs
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\TransferPoseRegression.csproj.CoreCompileInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\TransferPoseRegression.sourcelink.json
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\TransferPoseRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\refint\TransferPoseRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\TransferPoseRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\TransferPoseRegression.genruntimeconfig.cache
+D:\Unity Projects\shell\ArtPreviews\Stage24Fixes\TransferPoseRegression\obj\Debug\net9.0\ref\TransferPoseRegression.dll

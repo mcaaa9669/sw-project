@@ -25,6 +25,17 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
     [SerializeField] PoisonLower requiredDrain;
     [SerializeField] Collider2D blockingSpiritBox;
 
+    [SerializeField] AudioClip blockedSound;
+    [SerializeField, Range(0f, 1f)] float blockedSoundVolume = 0.8f;
+    AudioSource blockedSoundSource;
+
+    internal bool TryPlayBlockedSound()
+    {
+        if (blockedSound == null) return false;
+        SHELLSFX8.PlayAttached(this, blockedSound, blockedSoundVolume, ref blockedSoundSource);
+        return true;
+    }
+
     MovingPlatform platform;
     bool pressureControlled;
     bool pressureHeld;

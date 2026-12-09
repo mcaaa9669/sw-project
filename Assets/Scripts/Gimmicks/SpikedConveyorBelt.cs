@@ -25,6 +25,9 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     SpikedConveyorBelt catchShellsFrom;
     [SerializeField, Min(0f), Tooltip("How far below this belt a released shell can be caught.")]
     float catchShellsDistance = 3f;
+    [SerializeField, Tooltip("붙은 Shell은 회차점에서도 잡힐 때의 자세를 유지합니다. 필요한 씬 인스턴스에서만 켜세요.")]
+    bool preserveCaughtShellPose;
+    internal bool PreserveCaughtShellPose => preserveCaughtShellPose;
     [SerializeField, Tooltip("Tilemap below the belt where released shells can reattach when spikes extend.")]
     TilemapCollider2D releasedShellFloor;
     [SerializeField, Range(1f, 1.5f), Tooltip("Local height of shells caught on this belt. On its side, this becomes extra width.")]
