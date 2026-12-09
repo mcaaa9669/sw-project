@@ -3,7 +3,7 @@
 # 대사창 한 페이지는 2줄(줄당 약 30자)까지. 길면 같은 @cut 아래에서 줄을 나눈다.
 # 이미지: Assets/Art/CutScene 의 V101_origin.png ... V107_funeral.png (MainIntro의 Cut Images 목록에 넣기)
 # 스타일·프롬프트: Docs/IntroArt/v1-mural-style.md, Docs/IntroArt/cuts/v1_cuts.md
-#@music intro_v1
+@music shell-intro-A-120bpm
 
 @cut V101_origin
 태초에 이 땅에 빛과 어둠이 있었다.

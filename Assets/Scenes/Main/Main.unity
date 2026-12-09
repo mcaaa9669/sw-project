@@ -298,7 +298,8 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 31e05cd63f4c6b04a8a5b7e42f316156, type: 3}
   - {fileID: 2800000, guid: 71b97ed7c303df84eb72f8aa9eb04abc, type: 3}
   - {fileID: 2800000, guid: 0feaf948c1435274ead9927129548b2d, type: 3}
-  musicClips: []
+  musicClips:
+  - {fileID: 8300000, guid: 647c470d97b04fb7bacd0eadc3e3754f, type: 3}
   cutSettings:
     layout: 0
     frameSize: {x: 1152, y: 648}
@@ -309,7 +310,7 @@ MonoBehaviour:
   firstCutHold: 0.6
   lastLineAutoAdvanceDelay: 1
   allowSkip: 1
-  musicVolume: 0.35
+  musicVolume: 0.19
 --- !u!1 &875971760
 GameObject:
   m_ObjectHideFlags: 0
