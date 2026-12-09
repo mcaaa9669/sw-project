@@ -9,6 +9,7 @@ public class Hazard : MonoBehaviour
     [SerializeField] private Transform shellSeat;
     [Tooltip("켜면 시체(shell)가 닿았을 때 시체가 사라지고, 살아 있는 플레이어는 이 사망 종류로 죽어 바로 영혼세계로 넘어감 (불 등)")]
     [SerializeField] private bool burnShells;
+    [SerializeField] private bool killPlayerWhenBurningShell = true;
 
     public void SetLethal(bool active)
     {
@@ -46,6 +47,8 @@ public class Hazard : MonoBehaviour
             return false;
 
         Destroy(shell.gameObject);
+        if (!killPlayerWhenBurningShell)
+            return true;
 
         PlayerController player = FindFirstObjectByType<PlayerController>();
         if (player != null && !player.IsDead && !player.IsSoul)

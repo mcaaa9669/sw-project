@@ -34,8 +34,14 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     public bool AreSpikesRetracting => retractSpikes;
     public bool HasSolidBody => solidBody;
     // Shells on this belt may overlap the belt they were caught from (the belts sit close together).
-    internal bool IgnoresForShellPose(Transform other) =>
-        other.IsChildOf(transform) || (catchShellsFrom != null && other.IsChildOf(catchShellsFrom.transform));
+    internal bool IgnoresForShellPose(Transform other)
+    {
+        if (other.IsChildOf(transform))
+            return true;
+
+        SpikedConveyorBelt otherBelt = other.GetComponentInParent<SpikedConveyorBelt>();
+        return otherBelt != null && (otherBelt == catchShellsFrom || otherBelt.catchShellsFrom == this);
+    }
     [SerializeField] Sprite tread;
     [SerializeField] Sprite roller;
     [SerializeField] SpriteRenderer toothPrefab;

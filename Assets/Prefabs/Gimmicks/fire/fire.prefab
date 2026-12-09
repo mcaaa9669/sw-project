@@ -133,6 +133,8 @@ MonoBehaviour:
   stickShellToSaw: 0
   stickShellToSpike: 0
   shellSeat: {fileID: 0}
+  burnShells: 1
+  killPlayerWhenBurningShell: 0
 --- !u!70 &8668940403830958711
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
