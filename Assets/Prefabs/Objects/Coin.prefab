@@ -90,8 +90,8 @@ MonoBehaviour:
   bobSpeed: 2.2
   collectDuration: 0.35
   collectRise: 0.6
-  collectSound: {fileID: 0}
-  collectVolume: 0.8
+  collectSound: {fileID: 8300000, guid: db846736434846a3818e60a3ad5ea452, type: 3}
+  collectVolume: 1
 --- !u!1 &4310000000000000011
 GameObject:
   m_ObjectHideFlags: 0
