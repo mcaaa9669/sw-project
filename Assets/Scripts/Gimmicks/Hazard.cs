@@ -47,12 +47,18 @@ public class Hazard : MonoBehaviour
         if (shell == null)
             return false;
 
-        Destroy(shell.gameObject);
-        if (!killPlayerWhenBurningShell)
-            return true;
+        // Destroy is deferred until end of frame: one shell may hit several fire colliders.
+        if (!shell.TryBeginBurning()) return true;
 
-        PlayerController player = FindFirstObjectByType<PlayerController>();
-        if (player != null && !player.IsDead && !player.IsSoul)
+        PlayerController player = killPlayerWhenBurningShell
+            ? FindFirstObjectByType<PlayerController>() : null;
+        bool killsPlayer = player != null && !player.IsDead && !player.IsSoul;
+        if (shell.gameObject.scene.name == "Stage02" && !killsPlayer)
+            SHELLSoundAuto.PlayDeath();
+
+        Destroy(shell.gameObject);
+        // Player.Kill already supplies the same death cue when both die together.
+        if (killsPlayer)
             player.Kill(deathType);
         return true;
     }

@@ -5,39 +5,12 @@ using UnityEngine.Tilemaps;
 
 public static class SHELLGimmickVFX
 {
-    private const string ButtonPath = "SHELL_JungyoonVFX/FX_ButtonPress";
     private const string PlatformPath = "SHELL_JungyoonVFX/FX_PlatformReveal";
-    private static GameObject buttonPrefab;
     private static GameObject platformPrefab;
 
     public static void PlayButtonPress(SpriteRenderer button, Transform fallback)
     {
-        if (fallback != null && fallback.TryGetComponent(out WeightButton weight) && weight.SuppressVisualEffects)
-            return;
-        Transform anchor = button != null ? button.transform : fallback;
-        // Some plates use both pressure scripts on the same visible button.
-        if (anchor.Find("FX_ButtonPress(Clone)") != null)
-            return;
-
-        if (buttonPrefab == null)
-            buttonPrefab = Resources.Load<GameObject>(ButtonPath);
-        if (buttonPrefab == null || !buttonPrefab.activeSelf ||
-            !buttonPrefab.TryGetComponent(out SHELLVFXFramePlayer settings) || !settings.CanPlay)
-            return;
-
-        Bounds bounds = button != null ? button.bounds : new Bounds(anchor.position, Vector3.one * 0.6f);
-        Vector3 origin = bounds.center + Vector3.up * (bounds.extents.y * 0.3f);
-        GameObject pulse = Object.Instantiate(buttonPrefab, origin, Quaternion.identity);
-        float scale = Mathf.Clamp(bounds.size.x * 0.55f, 0.25f, 0.62f);
-        pulse.transform.localScale = new Vector3(scale, scale * 0.64f, 1f);
-        pulse.transform.SetParent(anchor, true);
-
-        if (button != null)
-        {
-            SpriteRenderer renderer = pulse.GetComponent<SpriteRenderer>();
-            renderer.sortingLayerID = button.sortingLayerID;
-            renderer.sortingOrder = button.sortingOrder + 2;
-        }
+        // Button press sprites and sounds remain; no extra press burst is generated.
     }
 
     public static void InvokeWithPlatformReveal(UnityEvent signal, Component source, SpriteRenderer plate)
@@ -45,7 +18,8 @@ public static class SHELLGimmickVFX
         if (signal == null)
             return;
 
-        if (source != null && source.TryGetComponent(out WeightButton weight) && weight.SuppressVisualEffects)
+        if (source is PressureButton or WeightButton ||
+            (source != null && source.TryGetComponent(out WeightButton weight) && weight.SuppressVisualEffects))
         {
             signal.Invoke();
             return;
