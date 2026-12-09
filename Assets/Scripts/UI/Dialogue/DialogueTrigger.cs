@@ -30,8 +30,9 @@ public sealed class DialogueTrigger : MonoBehaviour
 
     static readonly HashSet<string> played = new();
 
+    // 플레이 시작 때, 그리고 타이틀에서 새 게임/이어하기로 들어갈 때(TitleSaveMenu.EnterGame) 비운다.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetPlayed() => played.Clear();
+    public static void ResetPlayed() => played.Clear();
 
     bool used;
 

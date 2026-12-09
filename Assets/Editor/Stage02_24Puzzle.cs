@@ -199,11 +199,59 @@ public static class Stage02_24Puzzle
         Debug.Log($"[2-4] 불 {n}개에 시체 태우기 켬 (Stages/Stage02 저장됨)");
     }
 
+    // ===== 2-3: lever_this로 fire (1) 켜고 끄기 =====
+    // 지금 열려 있는 씬에서 이름으로 찾음 (저장 안 한 오브젝트도 됨). 레버를 당기면 불의 지금 상태가 반대로, 되돌리면 원래대로
+    [MenuItem("Tools/Stage02/[Stages] 2-3 lever_this → fire (1) 켜고 끄기", false, 8)]
+    static void LinkLeverThisToFire1()
+    {
+        Scene scene = SceneManager.GetActiveScene();
+        GameObject leverGo = FindByName(scene, "lever_this");
+        GameObject fire = FindByName(scene, "fire (1)") ?? FindByName(scene, "fire(1)");
+        Lever lever = leverGo != null ? leverGo.GetComponentInChildren<Lever>(true) : null;
+        if (lever == null || fire == null)
+        {
+            Debug.LogError($"[2-3] 찾기 실패: lever_this(Lever)={lever != null}, fire (1)={fire != null} (씬: {scene.name})");
+            return;
+        }
+
+        bool startsOn = fire.activeSelf;
+        Undo.RecordObject(lever, "lever_this → fire (1)");
+        RemoveListeners(lever.onActivated, fire);
+        RemoveListeners(lever.onDeactivated, fire);
+        UnityEventTools.AddBoolPersistentListener(lever.onActivated, fire.SetActive, !startsOn);
+        UnityEventTools.AddBoolPersistentListener(lever.onDeactivated, fire.SetActive, startsOn);
+        if (PrefabUtility.IsPartOfPrefabInstance(lever))
+            PrefabUtility.RecordPrefabInstancePropertyModifications(lever);
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        Selection.activeGameObject = leverGo;
+        Debug.Log($"[2-3] lever_this → fire (1) 연결: 처음 불 {(startsOn ? "ON" : "OFF")}, 당기면 {(startsOn ? "OFF" : "ON")}. Ctrl+S로 저장하세요.", leverGo);
+    }
+
+    static GameObject FindByName(Scene scene, string name)
+    {
+        foreach (GameObject r in scene.GetRootGameObjects())
+            foreach (Transform t in r.GetComponentsInChildren<Transform>(true))
+                if (string.Equals(t.name, name, System.StringComparison.OrdinalIgnoreCase))
+                    return t.gameObject;
+        return null;
+    }
+
+    // 같은 대상에 걸린 기존 연결은 지우고 다시 넣음 (메뉴를 여러 번 실행해도 중복 안 됨)
+    static void RemoveListeners(UnityEventBase evt, Object target)
+    {
+        for (int i = evt.GetPersistentEventCount() - 1; i >= 0; i--)
+            if (evt.GetPersistentTarget(i) == target)
+                UnityEventTools.RemovePersistentListener(evt, i);
+    }
+
     // ===== 임시 따라가기 카메라 =====
     // (1) 시작 리스폰 또는 (4) 클리어 리스폰이 현재 리스폰 포인트인 동안 카메라가 플레이어를 화면 중앙에 둠
     const string FollowCameraName = "2-4 Follow Camera (임시)";
+    static readonly Vector2 FixedCameraCenter = new Vector2(45.67f, -10.59f);
+    const float FixedCameraSize = 7.2f;
 
-    [MenuItem("Tools/Stage02/[Stages] 2-4 임시 따라가기 카메라", false, 5)]
+    [MenuItem("Tools/Stage02/[Stages] 2-4 카메라 (고정 45.67, -10.59)", false, 5)]
     static void AddFollowCameraMenu()
     {
         Scene scene = SceneManager.GetActiveScene();
@@ -223,7 +271,7 @@ public static class Stage02_24Puzzle
         if (!SetupFollowCamera(scene, group)) return;
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-        Debug.Log("[2-4] 임시 따라가기 카메라 추가 (Stages/Stage02 저장됨)");
+        Debug.Log("[2-4] 카메라 고정 (45.67, -10.59), 크기 7.2 (Stages/Stage02 저장됨)");
     }
 
     static bool SetupFollowCamera(Scene scene, Transform group)
@@ -260,6 +308,9 @@ public static class Stage02_24Puzzle
             so.FindProperty("targetCamera").objectReferenceValue = cam;
             so.FindProperty("player").objectReferenceValue = player;
             so.FindProperty("checkpoint").objectReferenceValue = p;
+            so.FindProperty("fixedPosition").boolValue = true;                  // 2-4: 방 전체가 보이는 위치에 고정
+            so.FindProperty("fixedCenter").vector2Value = FixedCameraCenter;
+            so.FindProperty("orthographicSize").floatValue = FixedCameraSize;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
         return true;
