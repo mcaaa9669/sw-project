@@ -91,7 +91,7 @@ MonoBehaviour:
   collectDuration: 0.35
   collectRise: 0.6
   collectSound: {fileID: 8300000, guid: db846736434846a3818e60a3ad5ea452, type: 3}
-  collectVolume: 1
+  collectVolume: 0.36
 --- !u!1 &4310000000000000011
 GameObject:
   m_ObjectHideFlags: 0

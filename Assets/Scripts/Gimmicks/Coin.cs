@@ -26,7 +26,7 @@ public sealed class Coin : MonoBehaviour
     [SerializeField, Min(0f)] float collectDuration = 0.35f;
     [SerializeField, Min(0f)] float collectRise = 0.6f;
     [SerializeField] AudioClip collectSound;
-    [SerializeField, Range(0f, 1f)] float collectVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] float collectVolume = 0.36f;
 
     public string Id => string.IsNullOrWhiteSpace(coinId) ? $"{gameObject.scene.name}/{name}" : coinId.Trim();
 
@@ -79,7 +79,19 @@ public sealed class Coin : MonoBehaviour
         collected = true;
         SaveSession.CollectCoin(Id);
         if (collectSound != null)
-            AudioSource.PlayClipAtPoint(collectSound, transform.position, collectVolume);
+        {
+            // Collection feedback stays audible regardless of camera/listener distance.
+            // A separate source survives the coin disappearing after its animation.
+            var soundObject = new GameObject("Coin Collect Sound");
+            var source = soundObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            source.dopplerLevel = 0f;
+            source.volume = collectVolume * ShellAudioSettings.Effects;
+            source.clip = collectSound;
+            source.Play();
+            Destroy(soundObject, collectSound.length + 0.1f);
+        }
         StartCoroutine(CollectEffect());
     }
 

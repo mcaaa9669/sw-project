@@ -201,9 +201,9 @@ public sealed class MainIntro : MonoBehaviour
     {
         for (float t = 0f; t < MusicFadeInDuration && music != null && !leaving; t += Time.unscaledDeltaTime)
         {
-            music.volume = Mathf.Lerp(0f, musicVolume, t / MusicFadeInDuration);
+            music.volume = Mathf.Lerp(0f, musicVolume * ShellAudioSettings.Music, t / MusicFadeInDuration);
             yield return null;
         }
-        if (music != null && !leaving) music.volume = musicVolume;
+        if (music != null && !leaving) music.volume = musicVolume * ShellAudioSettings.Music;
     }
 }
