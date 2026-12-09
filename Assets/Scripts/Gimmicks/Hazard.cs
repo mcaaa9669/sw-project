@@ -7,8 +7,10 @@ public class Hazard : MonoBehaviour
     [SerializeField] private bool stickShellToSaw;
     [SerializeField] private bool stickShellToSpike;
     [SerializeField] private Transform shellSeat;
-    [Tooltip("켜면 시체(shell)가 닿았을 때 시체만 사라짐 (불 등)")]
+    [Tooltip("켜면 시체(shell)가 닿았을 때 시체가 사라짐 (불 등)")]
     [SerializeField] private bool burnShells;
+    [Tooltip("켜면 시체가 탈 때 살아 있는 플레이어도 이 사망 종류로 죽음. 끄면 시체만 사라짐 (fire 프리팹은 꺼져 있음)")]
+    [SerializeField] private bool killPlayerWhenBurningShell = true;
 
     public void SetLethal(bool active)
     {
@@ -33,7 +35,7 @@ public class Hazard : MonoBehaviour
         TryKill(collision.collider, collision.contactCount > 0 ? collision.GetContact(0).point : null);
     }
 
-    // 시체가 닿으면 시체만 없앰 (플레이어는 영향 없음. 플레이어가 직접 닿으면 TryKill로 시체 없이 죽음)
+    // 시체가 닿으면 시체를 없애고, 살아 있는 플레이어를 같은 사망 종류로 죽임 (불 → 시체 없이 바로 영혼세계)
     bool TryBurnShell(Collider2D other)
     {
         if (!burnShells || !isActive || other == null)
@@ -46,6 +48,12 @@ public class Hazard : MonoBehaviour
             return false;
 
         Destroy(shell.gameObject);
+        if (!killPlayerWhenBurningShell)
+            return true;
+
+        PlayerController player = FindFirstObjectByType<PlayerController>();
+        if (player != null && !player.IsDead && !player.IsSoul)
+            player.Kill(deathType);
         return true;
     }
 
