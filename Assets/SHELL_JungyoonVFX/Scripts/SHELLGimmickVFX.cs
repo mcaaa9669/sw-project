@@ -12,6 +12,8 @@ public static class SHELLGimmickVFX
 
     public static void PlayButtonPress(SpriteRenderer button, Transform fallback)
     {
+        if (fallback != null && fallback.TryGetComponent(out WeightButton weight) && weight.SuppressVisualEffects)
+            return;
         Transform anchor = button != null ? button.transform : fallback;
         // Some plates use both pressure scripts on the same visible button.
         if (anchor.Find("FX_ButtonPress(Clone)") != null)
@@ -42,6 +44,12 @@ public static class SHELLGimmickVFX
     {
         if (signal == null)
             return;
+
+        if (source != null && source.TryGetComponent(out WeightButton weight) && weight.SuppressVisualEffects)
+        {
+            signal.Invoke();
+            return;
+        }
 
         // Capture visibility before the original callbacks, then check their final result.
         List<GameObject> hiddenTargets = null;

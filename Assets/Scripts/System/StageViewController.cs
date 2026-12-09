@@ -40,6 +40,8 @@ public sealed class StageViewController : MonoBehaviour
         public RespawnPoint startWhenPastCheckpoint;
         [Tooltip("Fixed entry point used when continuing this section from a save.")]
         public RespawnPoint saveEntry;
+        [Tooltip("Drains to restore silently before respawning into a saved section.")]
+        public PoisonLower[] drainedOnResume = Array.Empty<PoisonLower>();
         public BoxCollider2D leftExitBarrier;
         public bool tightenLeftExitBarrierAfterEntry;
         public GameObject disableOnEntry;
@@ -143,6 +145,7 @@ public sealed class StageViewController : MonoBehaviour
             if (view.name != section || view.saveEntry == null)
                 continue;
 
+            RestoreSavedSectionState(view);
             Vector3 entry = view.saveEntry.RespawnPosition;
             entry.z = player.position.z;
             controller.Revive(entry);
@@ -154,6 +157,13 @@ public sealed class StageViewController : MonoBehaviour
 
         Debug.LogWarning($"저장된 구간을 찾을 수 없어 기본 위치에서 시작합니다: {section}", this);
         return false;
+    }
+
+    private static void RestoreSavedSectionState(View view)
+    {
+        if (view.drainedOnResume == null) return;
+        foreach (PoisonLower drain in view.drainedOnResume)
+            if (drain != null) drain.RestoreDrainedState();
     }
 
     public void SetView(int index)

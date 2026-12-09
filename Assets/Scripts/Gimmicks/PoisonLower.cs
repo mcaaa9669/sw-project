@@ -20,6 +20,11 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
     [Tooltip("켜면 레버 배수(Lower)가 끝난 뒤에만 버튼이 작동")]
     [SerializeField] bool holdEmptyOnlyAfterDrain = true;
 
+    [SerializeField] bool drainCompletely;
+    [SerializeField] bool replaceOtherDrainStages;
+    [SerializeField] bool suppressVisualEffects;
+    internal bool SuppressVisualEffects => suppressVisualEffects;
+
     public bool IsDrained => done;
 
     PixelWater water;
@@ -80,11 +85,31 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
     }
 
     // 버튼에서 호출
+    // Restore completed drainage before a saved-section respawn, without transition sounds.
+    public void RestoreDrainedState()
+    {
+        if (water == null) water = GetComponentInChildren<PixelWater>(true);
+        if (water == null || (targetLevel == null && !drainCompletely)) return;
+        float height = water.size.y * water.transform.lossyScale.y;
+        if (height <= 0f) return;
+
+        targetFill = drainCompletely ? 0f : Mathf.Clamp01((targetLevel.position.y - water.BottomPos) / height);
+        water.fill = targetFill;
+        water.Refresh();
+        lowering = false;
+        done = true;
+        restFill = targetFill;
+        holdUsed = false;
+        holdRequested = false;
+        if (drainAudio != null) drainAudio.Stop();
+        if (hideWhenEmpty && targetFill <= 0f) gameObject.SetActive(false);
+    }
+
     public void Lower()
     {
         if (done || lowering || water == null) return;
 
-        if (targetLevel == null)
+        if (targetLevel == null && !drainCompletely)
         {
             Debug.LogWarning($"[PoisonLower] {name}: Target Level이 비어 있습니다.");
             return;
@@ -92,11 +117,28 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
 
         // 독 바닥 ~ 목표 높이를 0~1 비율(fill)로 변환
         float height = water.size.y * water.transform.lossyScale.y;
-        targetFill = Mathf.Clamp01((targetLevel.position.y - water.BottomPos) / height);
+        targetFill = drainCompletely ? 0f : Mathf.Clamp01((targetLevel.position.y - water.BottomPos) / height);
+        if (replaceOtherDrainStages) SuspendOtherDrainStages();
         if (drainStartSound != null && targetFill < water.fill)
             SHELLSoundAuto.PlayEffect(drainStartSound);
         lowering = true;
         bubbleDelay = 0f;
+    }
+
+    // Final drainage takes ownership of the shared pool, including any held refill.
+    void SuspendOtherDrainStages()
+    {
+        foreach (PoisonLower other in GetComponents<PoisonLower>())
+        {
+            if (other == this || other.water != water) continue;
+            other.lowering = false;
+            other.holdUsed = false;
+            other.holdRequested = false;
+            other.targetFill = targetFill;
+            other.restFill = targetFill;
+            other.done = true;
+            if (other.drainAudio != null) other.drainAudio.Stop();
+        }
     }
 
     void Update()
@@ -137,7 +179,7 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
         Vector3 center = SurfaceCenter;
         if (drainStartSound == null)
             SHELLStage02Feedback.UpdateDrainLoop(this, ref drainAudio, center, flowing);
-        if (!flowing) return;
+        if (!flowing || suppressVisualEffects) return;
 
         bubbleDelay -= Time.deltaTime;
         if (bubbleDelay > 0f) return;

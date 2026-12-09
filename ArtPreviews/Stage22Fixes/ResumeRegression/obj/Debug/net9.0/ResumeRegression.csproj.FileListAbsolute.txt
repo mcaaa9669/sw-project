@@ -1,0 +1,15 @@
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\ResumeRegression.GeneratedMSBuildEditorConfig.editorconfig
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\ResumeRegression.AssemblyInfoInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\ResumeRegression.AssemblyInfo.cs
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\ResumeRegression.csproj.CoreCompileInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\ResumeRegression.sourcelink.json
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\bin\Debug\net9.0\ResumeRegression.exe
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\bin\Debug\net9.0\ResumeRegression.deps.json
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\bin\Debug\net9.0\ResumeRegression.runtimeconfig.json
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\bin\Debug\net9.0\ResumeRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\bin\Debug\net9.0\ResumeRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\ResumeRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\refint\ResumeRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\ResumeRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\ResumeRegression.genruntimeconfig.cache
+D:\Unity Projects\shell\ArtPreviews\Stage22Fixes\ResumeRegression\obj\Debug\net9.0\ref\ResumeRegression.dll
