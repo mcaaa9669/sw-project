@@ -19,9 +19,8 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     [SerializeField] float speed = 1.2f;
     [SerializeField] bool solidBody;
     [SerializeField, Tooltip("Start with spikes retracted (OFF). Call SetSpikesRetracted(false) to extend them.")]
+    [UnityEngine.Serialization.FormerlySerializedAs("startWithSpikesRetracted")]
     bool startSpikesRetracted;
-    [SerializeField, Tooltip("Same as Start Spikes Retracted (kept for scenes that already use it).")]
-    bool startWithSpikesRetracted;
     [SerializeField, Tooltip("While this belt's spikes are extended, shells released from this belt (e.g. a belt below whose spikes were turned off) attach to this belt's underside spikes.")]
     SpikedConveyorBelt catchShellsFrom;
     [SerializeField, Min(0f), Tooltip("How far below this belt a released shell can be caught.")]
@@ -34,9 +33,6 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     public float AttachedShellHeightScale => attachedShellHeightScale;
     public bool AreSpikesRetracting => retractSpikes;
     public bool HasSolidBody => solidBody;
-    // Shells on this belt may overlap the belt they were caught from (the belts sit close together).
-    internal bool IgnoresForShellPose(Transform other) =>
-        other.IsChildOf(transform) || (catchShellsFrom != null && other.IsChildOf(catchShellsFrom.transform));
     [SerializeField] Sprite tread;
     [SerializeField] Sprite roller;
     [SerializeField] SpriteRenderer toothPrefab;
@@ -80,8 +76,8 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     {
         if (!Application.IsPlaying(gameObject))
             return;
-        retractSpikes = startWithSpikesRetracted || startSpikesRetracted;
-        retraction = retractSpikes ? 1f : 0f;
+        retractSpikes = startSpikesRetracted;
+        retraction = startSpikesRetracted ? 1f : 0f;
     }
 
     void OnEnable()
@@ -345,7 +341,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
 
         if (!forPlay || !builtForPlay)
         {
-            retractSpikes = startWithSpikesRetracted || startSpikesRetracted;
+            retractSpikes = startSpikesRetracted;
             retraction = retractSpikes ? 1f : 0f;
         }
 
