@@ -1,0 +1,22 @@
+{
+  "A_Soft_Bubble_Drain.wav": {
+    "seconds": 1.65,
+    "peak_dbfs": -7.62,
+    "rms_dbfs": -23.0
+  },
+  "B_Round_Thick_Gurgle.wav": {
+    "seconds": 1.5,
+    "peak_dbfs": -8.71,
+    "rms_dbfs": -23.0
+  },
+  "C_Light_Magic_Bubbles.wav": {
+    "seconds": 1.75,
+    "peak_dbfs": -8.64,
+    "rms_dbfs": -23.0
+  },
+  "Compare_Jump_PoisonEnter_A_B_C.wav": {
+    "seconds": 8.05,
+    "peak_dbfs": -7.62,
+    "rms_dbfs": -24.15
+  }
+}

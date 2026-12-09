@@ -1,0 +1,15 @@
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\bin\Debug\net9.0\RestartRegression.exe
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\bin\Debug\net9.0\RestartRegression.deps.json
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\bin\Debug\net9.0\RestartRegression.runtimeconfig.json
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\bin\Debug\net9.0\RestartRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\bin\Debug\net9.0\RestartRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\RestartRegression.GeneratedMSBuildEditorConfig.editorconfig
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\RestartRegression.AssemblyInfoInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\RestartRegression.AssemblyInfo.cs
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\RestartRegression.csproj.CoreCompileInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\RestartRegression.sourcelink.json
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\RestartRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\refint\RestartRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\RestartRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\RestartRegression.genruntimeconfig.cache
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\RestartRegression\obj\Debug\net9.0\ref\RestartRegression.dll

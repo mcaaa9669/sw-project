@@ -23,7 +23,7 @@ internal static class SHELLStage02Signals
 
     internal static List<Connection> Capture(Component source, UnityEvent signal)
     {
-        if (!SHELLStage02Feedback.AppliesTo(source))
+        if (source is Lever || !SHELLStage02Feedback.AppliesTo(source))
             return null;
 
         List<Connection> connections = null;

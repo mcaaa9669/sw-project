@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -16,6 +17,10 @@ public class LightsOutBoard : MonoBehaviour
     [SerializeField] AudioClip torchOnSound;
     [SerializeField] AudioClip torchOffSound;
     [SerializeField] AudioClip solvedSound;
+    [SerializeField] AudioClip progressDoSound;
+    [SerializeField] AudioClip progressReSound;
+    [SerializeField] AudioClip progressMiSound;
+    [SerializeField] AudioClip progressFaSound;
 
     [Header("시작 상태")]
     [Tooltip("1 = 켜짐, 0 = 꺼짐. 줄은 / 로 구분. 예) 3x3: 010/111/010")]
@@ -33,6 +38,7 @@ public class LightsOutBoard : MonoBehaviour
     bool[] lights;
     bool[] leverPositions;
     bool solved;
+    AudioSource progressAudioSource;
 
     public bool IsSolved => solved;
 
@@ -60,6 +66,7 @@ public class LightsOutBoard : MonoBehaviour
     // 다시 시작 버튼 등에 연결 가능
     public void ResetBoard()
     {
+        StopAllCoroutines();
         solved = false;
         lights = new bool[columns * rows];
 
@@ -110,6 +117,40 @@ public class LightsOutBoard : MonoBehaviour
             SHELLGimmickVFX.InvokeWithPlatformReveal(onSolved, this, null);
             SHELLSoundAuto.PlayEffect(solvedSound);   // 숨겨진 발판이 켜지면 등장 이펙트 자동 재생
         }
+        else if (!solved)
+        {
+            PlayProgressSound(CountLitTorches());
+        }
+    }
+
+    int CountLitTorches()
+    {
+        int count = 0;
+        foreach (bool lit in lights)
+            if (lit) count++;
+        return count;
+    }
+
+    void PlayProgressSound(int litCount)
+    {
+        AudioClip cue = litCount switch
+        {
+            >= 6 => progressFaSound,
+            5 => progressMiSound,
+            4 => progressReSound,
+            >= 2 => progressDoSound,
+            _ => null
+        };
+
+        if (cue != null)
+            StartCoroutine(PlayProgressCue(cue));
+    }
+
+    IEnumerator PlayProgressCue(AudioClip cue)
+    {
+        yield return new WaitForSeconds(0.16f);
+        if (!solved)
+            SHELLSFX8.PlayAttached(this, cue, 1f, ref progressAudioSource);
     }
 
     void Toggle(int index)

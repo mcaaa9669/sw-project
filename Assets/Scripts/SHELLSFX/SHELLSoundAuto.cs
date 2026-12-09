@@ -149,7 +149,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
         foreach (WeightButton button in FindObjectsByType<WeightButton>(FindObjectsSortMode.None))
         {
             int id = button.GetInstanceID();
-            if (button.PressFollowupSound == null && !boundWeightButtons.Contains(id) && button.onPressed != null)
+            if (!button.OverridesPressureSound && !boundWeightButtons.Contains(id) && button.onPressed != null)
             {
                 button.onPressed.AddListener(() => Play("08_button_pressure", 0.68f));
                 boundWeightButtons.Add(id);

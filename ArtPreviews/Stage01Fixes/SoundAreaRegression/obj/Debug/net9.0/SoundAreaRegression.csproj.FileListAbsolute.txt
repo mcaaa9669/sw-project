@@ -1,0 +1,15 @@
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\SoundAreaRegression.GeneratedMSBuildEditorConfig.editorconfig
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\SoundAreaRegression.AssemblyInfoInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\SoundAreaRegression.AssemblyInfo.cs
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\SoundAreaRegression.csproj.CoreCompileInputs.cache
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\SoundAreaRegression.sourcelink.json
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\bin\Debug\net9.0\SoundAreaRegression.exe
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\bin\Debug\net9.0\SoundAreaRegression.deps.json
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\bin\Debug\net9.0\SoundAreaRegression.runtimeconfig.json
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\bin\Debug\net9.0\SoundAreaRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\bin\Debug\net9.0\SoundAreaRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\SoundAreaRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\refint\SoundAreaRegression.dll
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\SoundAreaRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\SoundAreaRegression.genruntimeconfig.cache
+D:\Unity Projects\shell\ArtPreviews\Stage01Fixes\SoundAreaRegression\obj\Debug\net9.0\ref\SoundAreaRegression.dll
