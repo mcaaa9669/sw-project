@@ -1,0 +1,1 @@
+<Project><Target Name="IncludeStage24" BeforeTargets="CoreCompile"><ItemGroup><Compile Include="$(MSBuildProjectDirectory)/Assets/Scripts/Gimmicks/Stage24TilemapLever.cs" Condition="!$([System.String]::Copy('@(Compile)').Contains('Stage24TilemapLever.cs'))" /></ItemGroup></Target></Project>

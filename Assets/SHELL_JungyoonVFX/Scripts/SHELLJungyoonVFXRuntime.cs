@@ -240,7 +240,19 @@ public sealed class SHELLJungyoonVFXRuntime : MonoBehaviour
         if (victim == null || victim.gameObject.scene.name != "Stage01")
             return;
 
-        SpriteRenderer body = victim.GetComponent<SpriteRenderer>();
+        PlayDeathBurst(victim, type);
+    }
+
+    public static void PlayShellBurn(Shell victim)
+    {
+        if (victim == null || victim.gameObject.scene.name != "Stage02") return;
+        PlayDeathBurst(victim, DeathType.Fire);
+    }
+
+    static void PlayDeathBurst(Component victim, DeathType type)
+    {
+        SpriteRenderer body = victim.GetComponent<SpriteRenderer>()
+            ?? victim.GetComponentInChildren<SpriteRenderer>();
         Vector3 center = body != null ? body.bounds.center : victim.transform.position;
         // The reused dust frames are bottom-weighted; raise their origin to surround the body.
         center += Vector3.up * 0.55f;

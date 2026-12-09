@@ -32,6 +32,10 @@ public class GravityFlipper : MonoBehaviour
     [Tooltip("영혼 상태에서도 작동. 끄면 현실(살아 있는 상태)에서만 작동")]
     [SerializeField] bool allowSoul = true;
 
+    [SerializeField] AudioClip activationSound;
+    [SerializeField, Range(0f, 1f)] float activationSoundVolume = 0.8f;
+    AudioSource activationSource;
+
     readonly Dictionary<PlayerController, float> lastApplyTime = new();
     // 트리거 안에 있는 플레이어 (플레이어 콜라이더가 여러 개일 수 있어 개수로 셈)
     readonly Dictionary<PlayerController, int> playersInside = new();
@@ -119,7 +123,10 @@ public class GravityFlipper : MonoBehaviour
             _ => !player.IsGravityFlipped,
         };
 
+        bool changed = player.IsGravityFlipped != flipped;
         player.SetGravityFlipped(flipped);
+        if (changed && activationSound != null)
+            SHELLSFX8.PlayAttached(this, activationSound, activationSoundVolume, ref activationSource);
         Debug.Log($"[중력 반전] {player.name} 반전={flipped} (모드={mode}, 키={activationKey})", this);
     }
 }

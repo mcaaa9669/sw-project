@@ -7,6 +7,14 @@ using System.Collections.Generic;
 [DefaultExecutionOrder(-90)]
 public class Shell : MonoBehaviour
 {
+    bool burning;
+    internal bool TryBeginBurning()
+    {
+        if (burning) return false;
+        burning = true;
+        return true;
+    }
+
     Rigidbody2D rb;
     Transform conveyorSeat;
     SpikedConveyorBelt conveyor;

@@ -1,0 +1,8 @@
+<Project>
+  <Target Name="IncludeNewFireStateSources" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Compile Include="D:\Unity Projects\shell\Assets\Scripts\Gimmicks\FireStateSound.cs" Condition="!$([System.String]::Copy('@(Compile)').Contains('FireStateSound.cs'))" />
+      <Compile Include="D:\Unity Projects\shell\Assets\Scripts\Gimmicks\FireStateSoundWatcher.cs" Condition="!$([System.String]::Copy('@(Compile)').Contains('FireStateSoundWatcher.cs'))" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -46,9 +46,10 @@ internal static class SHELLStage02Signals
     {
         SinkingWall wall => !wall.SuppressFeedback &&
             (method is nameof(SinkingWall.Sink) or nameof(SinkingWall.Rise) or nameof(SinkingWall.RetractUp)),
-        PoisonLower drain => !drain.SuppressVisualEffects && method == nameof(PoisonLower.Lower),
+        PoisonLower => false, // No extra signal trail for drainage.
         RockPlatform => method is nameof(RockPlatform.BeginPressure) or nameof(RockPlatform.EndPressure),
-        MovingPlatform => method is nameof(MovingPlatform.StartMoving) or nameof(MovingPlatform.StopMoving),
+        MovingPlatform platform => !platform.SuppressMotionVisualEffects &&
+            (method is nameof(MovingPlatform.StartMoving) or nameof(MovingPlatform.StopMoving)),
         LaserSignal => method is nameof(LaserSignal.StartDevices) or nameof(LaserSignal.StopDevices),
         _ => false
     };
