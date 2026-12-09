@@ -53,8 +53,11 @@ public class Hazard : MonoBehaviour
         PlayerController player = killPlayerWhenBurningShell
             ? FindFirstObjectByType<PlayerController>() : null;
         bool killsPlayer = player != null && !player.IsDead && !player.IsSoul;
-        if (shell.gameObject.scene.name == "Stage02" && !killsPlayer)
-            SHELLSoundAuto.PlayDeath();
+        if (shell.gameObject.scene.name == "Stage02")
+        {
+            SHELLJungyoonVFXRuntime.PlayShellBurn(shell);
+            if (!killsPlayer) SHELLSoundAuto.PlayDeath();
+        }
 
         Destroy(shell.gameObject);
         // Player.Kill already supplies the same death cue when both die together.
