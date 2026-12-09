@@ -67009,7 +67009,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
       propertyPath: message
-      value: "[ T ] \uD0A4\uB97C \uB20C\uB7EC \uC0AC\uC6A9"
+      value: "[ F ] \uD0A4\uB97C \uB20C\uB7EC \uC0AC\uC6A9"
       objectReference: {fileID: 0}
     - target: {fileID: 4718203956120384514, guid: 5c217b00e1b04b4eb79a42499414ed0d, type: 3}
       propertyPath: showOnce

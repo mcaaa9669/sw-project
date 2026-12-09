@@ -21,7 +21,12 @@ public class Lever : MonoBehaviour
     [SerializeField] Sprite offSprite;
     [SerializeField] Sprite onSprite;
     [SerializeField] bool soulOnly;
-    [SerializeField] bool toggleWithT;
+    // 이름은 예전 T키 시절 그대로 둔다 (바꾸면 씬에 저장된 값이 풀림). 실제 키는 InteractKey(F)
+    [SerializeField, Tooltip("켜면 닿기만 해서는 안 움직이고, 근처에서 상호작용 키(F)를 눌러 켜고 끈다")]
+    bool toggleWithT;
+
+    // 상호작용 키: 포탈과 같은 F로 통일
+    public const Key InteractKey = TeleportPortal.InteractKey;
     [SerializeField] bool activateOnlyOnce;
 
     public UnityEvent onActivated;
@@ -74,7 +79,8 @@ public class Lever : MonoBehaviour
 
     void Update()
     {
-        if (toggleWithT && Keyboard.current?.tKey.wasPressedThisFrame == true)
+        var kb = Keyboard.current;
+        if (toggleWithT && kb != null && kb[InteractKey].wasPressedThisFrame)
             TryToggleNearby();
     }
 
