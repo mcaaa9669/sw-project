@@ -62,6 +62,11 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     bool rockDrive;
     bool chargePrimed;
     Vector2 feedbackDirection;
+    [SerializeField, Tooltip("이 발판의 이동 효과음만 끕니다. 이동과 시각 효과는 유지됩니다.")]
+    bool muteMotionSound;
+    internal bool MuteMotionSound => muteMotionSound;
+    [SerializeField] bool suppressMotionVisualEffects;
+    internal bool SuppressMotionVisualEffects => suppressMotionVisualEffects;
     internal bool FeedbackMoving => moving;
     internal Vector2 FeedbackDirection => feedbackDirection;
     Renderer feedbackRenderer;
