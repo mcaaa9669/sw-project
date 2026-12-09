@@ -14,6 +14,9 @@ public class CheckpointFollowCamera : MonoBehaviour
     [SerializeField, Min(0f)] float orthographicSize = 0f;
     [Tooltip("따라가는 부드러움 (클수록 빨리 붙음, 0이면 즉시)")]
     [SerializeField, Min(0f)] float followSharpness = 12f;
+    [Tooltip("켜면 플레이어를 따라가지 않고 Fixed Center 위치에 카메라를 고정")]
+    [SerializeField] bool fixedPosition;
+    [SerializeField] Vector2 fixedCenter;
 
     bool following;
     Vector2 current;
@@ -37,7 +40,7 @@ public class CheckpointFollowCamera : MonoBehaviour
 
         // StageViewController가 매 프레임 카메라를 제자리로 돌려놓으므로, 보간 기준은 직접 기억한 위치를 씀
         Transform cam = targetCamera.transform;
-        Vector2 goal = player.transform.position;
+        Vector2 goal = fixedPosition ? fixedCenter : (Vector2)player.transform.position;
         if (!following || followSharpness <= 0f)
             current = goal;
         else
