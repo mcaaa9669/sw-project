@@ -639,6 +639,10 @@ public class TitleSaveMenu : MonoBehaviour
         }
 
         SetBusy(true, "");
+        // 같은 실행 안에서 다시 시작해도 대사·이벤트가 처음처럼 나오도록 "이미 봄" 기록을 비운다.
+        // (재시도·게임오버 재도전은 이 경로를 지나지 않으므로 기존처럼 다시 안 나온다)
+        DialogueTrigger.ResetPlayed();
+        GameEventHook.ResetFired();
         SaveSession.Select(save);
         SaveSession.PrepareResume(save);
         SceneManager.LoadScene(entryScene ?? save.stage);
