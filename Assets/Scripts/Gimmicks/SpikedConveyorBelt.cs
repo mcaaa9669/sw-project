@@ -237,6 +237,20 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
 
     bool TryAttachToNearestStraightTooth(Shell shell, Vector2 center, Vector2 side)
     {
+        Transform closestTooth = FindNearestStraightTooth(center, side);
+        return closestTooth != null && shell.TryReattachToConveyor(this, closestTooth);
+    }
+
+    // Spikes are fully out (not retracting and not still emerging).
+    public bool AreSpikesFullyExtended => !retractSpikes && retraction == 0f;
+
+    // The straight-run tooth facing `side` (transform.up = top run) closest to `center` along the belt.
+    // Its first child is the seat where a carried object sits. Null before the belt is built for play.
+    public Transform FindNearestStraightTooth(Vector2 center, Vector2 side)
+    {
+        if (links == null)
+            return null;
+
         Transform closestTooth = null;
         float closestDistance = float.PositiveInfinity;
         foreach (Transform tooth in links)
@@ -252,7 +266,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
             }
         }
 
-        return closestTooth != null && shell.TryReattachToConveyor(this, closestTooth);
+        return closestTooth;
     }
 
     void SetSpikeTriggers(bool enabled)

@@ -117,3 +117,7 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ss]ceneDepend
 
 
+# Secrets (environment files)
+.env
+.env.*
+!.env.example

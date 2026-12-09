@@ -145,8 +145,9 @@ public class SoulWorldController : MonoBehaviour
 
     private void Update()
     {
-        // 일시정지 중에는 타이머와 E키 복귀를 멈춤
-        if (!isSoulWorld || Time.timeScale == 0f)
+        // 일시정지 중이나 대사창이 열려 있는 동안에는 타이머와 E키 복귀를 멈춤
+        // (대사창의 Pause Game을 꺼 둔 씬에서도 대사를 읽는 동안 영혼 시간이 줄지 않게)
+        if (!isSoulWorld || Time.timeScale == 0f || IsDialogueOpen())
             return;
 
         // 남은 시간 감소
@@ -169,6 +170,26 @@ public class SoulWorldController : MonoBehaviour
         {
             RequestReturn();
         }
+    }
+
+    private DialogueBox dialogueBox;
+    private bool dialogueBoxSearched;
+
+    private bool IsDialogueOpen()
+    {
+        if (!dialogueBoxSearched)
+        {
+            dialogueBoxSearched = true;
+            foreach (var box in FindObjectsByType<DialogueBox>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (box.gameObject.scene != gameObject.scene)
+                    continue;
+
+                dialogueBox = box;
+                break;
+            }
+        }
+        return dialogueBox != null && dialogueBox.IsOpen;
     }
 
     // 현실세계 복귀 요청
