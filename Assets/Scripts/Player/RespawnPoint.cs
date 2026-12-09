@@ -24,6 +24,7 @@ public class RespawnPoint : MonoBehaviour
     public event Action<PlayerController> Reached;
 
     public int Order => order;
+    public bool IsActivated => activated;
     public Vector3 RespawnPosition => respawnLocation != null ? respawnLocation.position : transform.position;
 
     void Reset()

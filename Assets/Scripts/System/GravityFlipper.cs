@@ -29,6 +29,8 @@ public class GravityFlipper : MonoBehaviour
     [SerializeField] Key activationKey = Key.None;
     [Tooltip("같은 플레이어가 연달아 뒤집히지 않게 하는 간격(초)")]
     [SerializeField, Min(0f)] float cooldown = 0.3f;
+    [Tooltip("영혼 상태에서도 작동. 끄면 현실(살아 있는 상태)에서만 작동")]
+    [SerializeField] bool allowSoul = true;
 
     readonly Dictionary<PlayerController, float> lastApplyTime = new();
     // 트리거 안에 있는 플레이어 (플레이어 콜라이더가 여러 개일 수 있어 개수로 셈)
@@ -104,6 +106,7 @@ public class GravityFlipper : MonoBehaviour
     {
         if (player == null || !isActiveAndEnabled) return;
         if (player.IsDead && !player.IsSoul) return;
+        if (player.IsSoul && !allowSoul) return;
 
         if (lastApplyTime.TryGetValue(player, out float last) && Time.time - last < cooldown)
             return;

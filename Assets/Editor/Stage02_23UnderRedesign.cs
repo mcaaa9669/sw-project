@@ -25,7 +25,10 @@ using Cainos.InteractivePixelWater;
 // 다시 실행해도 됨: 새로 만든 오브젝트 묶음(2-3 Under Redesign)은 지우고 다시 만듦.
 public static class Stage02_23UnderRedesign
 {
-    const string ScenePath = "Assets/Scenes/Test/Stage02_YE.unity";
+    const string YeScenePath = "Assets/Scenes/Test/Stage02_YE.unity";
+    const string StagesScenePath = "Assets/Scenes/Stages/Stage02.unity";
+    // 각 메뉴가 작업할 씬 (기본 Stage02_YE, "Stages/Stage02로 옮기기" 메뉴 실행 중에만 Stages/Stage02)
+    static string ScenePath = YeScenePath;
     const string GravitySwitchPath = "Assets/Prefabs/Objects/GravitySwitch.prefab";
     const string PortalPath = "Assets/Prefabs/Objects/Portal.prefab";
     const string PoisonPath = "Assets/Prefabs/Gimmicks/Poison.prefab";
@@ -58,14 +61,25 @@ public static class Stage02_23UnderRedesign
         if (scene.path != ScenePath)
             scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
 
+        if (ApplyCore(scene) == null) return;
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        AssetDatabase.SaveAssets();
+        Debug.Log("[2-3 Under] 재설계 적용 완료 (Stage02_YE 저장됨)");
+    }
+
+    // 재설계 본체: 만든 오브젝트 묶음(group)을 돌려줌. 실패하면 null
+    static Transform ApplyCore(Scene scene)
+    {
         Transform under = FindRoot(scene, UnderRootName);
         if (under == null)
         {
             Debug.LogError($"[2-3 Under] '{UnderRootName}' 오브젝트를 찾지 못했습니다.");
-            return;
+            return null;
         }
 
-        GameObject gravitySwitchPrefab = CreateGravitySwitchPrefab();
+        CreateGravitySwitchPrefab();
 
         DisableOldPuzzle(scene, under);
         EditTerrain(under);
@@ -107,11 +121,65 @@ public static class Stage02_23UnderRedesign
         SetupWeightButton(group, p1);
 
         SetupHiddenExit(scene, group);
+        FixUnderGroundCollision(under);
+        SetupFollowCamera(scene, group);      // 묶음을 새로 만들면 카메라도 같이 사라지므로 다시 만듦
+        return group;
+    }
 
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
-        AssetDatabase.SaveAssets();
-        Debug.Log("[2-3 Under] 재설계 적용 완료 (Stage02_YE 저장됨)");
+    // 2-3 UnderGround: 트리거면 바닥을 뚫고 떨어지므로 단단한 Ground 레이어로. P1도 Ground 레이어로
+    static void FixUnderGroundCollision(Transform under)
+    {
+        int ground = LayerMask.NameToLayer("Ground");
+        foreach (string path in new[] { "Grid/2-3 UnderGround", "Grid/Moving F/Moving Platform 1" })
+        {
+            Transform t = under.Find(path);
+            if (t == null) continue;
+            Undo.RecordObject(t.gameObject, "2-3 Under collision");
+            if (ground >= 0) t.gameObject.layer = ground;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(t.gameObject);
+            if (t.TryGetComponent(out TilemapCollider2D col))
+            {
+                Undo.RecordObject(col, "2-3 Under collision");
+                col.isTrigger = false;
+            }
+        }
+    }
+
+    // ===== Stages/Stage02로 옮기기 =====
+    // Stage02_YE에서 한 2-3 하부 작업 전체를 Stages/Stage02 씬에 같은 방식으로 다시 만듦
+    // (씬 사이 복사는 연결이 끊기므로, 대상 씬 안에서 오브젝트를 새로 만들고 이벤트·참조를 그 씬 것으로 연결)
+    //   재설계(지형·포털·레이저·수조·레버·W·P1) + 입구 중력 포털 + 히든 출구 + 2-2 독 밑 통로 + 임시 카메라
+    [MenuItem("Tools/Stage02/[Stages] 2-3 Under 전체를 Stages/Stage02로 옮기기", false, 0)]
+    static void MoveToStagesStage02()
+    {
+        if (!EditorUtility.DisplayDialog("2-3 Under → Stages/Stage02",
+                "Stage02_YE에서 한 2-3 하부 작업을 Assets/Scenes/Stages/Stage02.unity에 적용하고 저장합니다.\n" +
+                "기존 2-3 하부 퍼즐 오브젝트는 비활성화만 합니다. 계속할까요?", "적용", "취소"))
+            return;
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
+        ScenePath = StagesScenePath;
+        try
+        {
+            Scene scene = SceneManager.GetActiveScene();
+            if (scene.path != ScenePath)
+                scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+
+            Transform group = ApplyCore(scene);
+            if (group == null) return;
+            bool passage = Open22HiddenPassageCore(scene);
+            bool camera = group.Find(FollowCameraName) != null;
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[2-3 Under] Stages/Stage02 적용 완료 (2-2 통로 {(passage ? "O" : "X")}, 임시 카메라 {(camera ? "O" : "X")})");
+        }
+        finally
+        {
+            ScenePath = YeScenePath;
+        }
     }
 
     // ===== 중력 장치 프리팹 =====
@@ -155,9 +223,20 @@ public static class Stage02_23UnderRedesign
         Deactivate(under.Find("Grid/2-3 Soul Ground"));
 
         foreach (string rootName in new[] { "Portals", "Lever_Stage02", "Spilkes" })
+        {
             foreach (GameObject root in scene.GetRootGameObjects())
                 if (root.name == rootName && Room.Contains((Vector2)root.transform.position))
                     Deactivate(root.transform);
+            // Stages/Stage02에서는 2-3 Under 아래에 들어 있음
+            foreach (Transform child in under)
+                if (child.name == rootName && Room.Contains((Vector2)child.transform.position))
+                    Deactivate(child);
+        }
+
+        // 2-3 Under 바로 아래의 예전 리스폰(새 리스폰은 묶음 안에 따로 만듦)
+        foreach (Transform child in under)
+            if (child.name != GroupName && child.GetComponent<RespawnPoint>() != null)
+                Deactivate(child);
     }
 
     static void Deactivate(Transform t)
@@ -344,6 +423,142 @@ public static class Stage02_23UnderRedesign
         return platform;
     }
 
+    // ===== 현실 포털 → 제자리 중력 반전 =====
+    // Real Portal, Real Portal (1): 이동 없이 현실에서 F를 누르면 그 자리에서 중력만 반전 (Toggle, 영혼은 작동 안 함)
+    // 지금 열려 있는 Stages/Stage02 씬에서 바로 고치고 저장 (씬 파일을 밖에서 고치지 않으므로 덮어쓰기 문제 없음)
+    [MenuItem("Tools/Stage02/[Stages] Real Portal 2개를 제자리 중력 반전으로", false, 1)]
+    static void RealPortalsToGravityFlipOnly()
+    {
+        Scene scene = SceneManager.GetActiveScene();
+        if (scene.path != StagesScenePath)
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            scene = EditorSceneManager.OpenScene(StagesScenePath, OpenSceneMode.Single);
+        }
+
+        Transform under = FindRoot(scene, UnderRootName);
+        Transform group = under != null ? under.Find(GroupName) : null;
+        if (group == null)
+        {
+            Debug.LogError($"[Real Portal] '{UnderRootName}/{GroupName}'이 없습니다.");
+            return;
+        }
+
+        int done = 0;
+        foreach (string n in new[] { "Real Portal", "Real Portal (1)" })
+        {
+            Transform t = group.Find(n);
+            if (t == null) { Debug.LogWarning($"[Real Portal] '{n}'을 찾지 못했습니다."); continue; }
+
+            if (t.TryGetComponent(out TeleportPortal tp))
+            {
+                Undo.RecordObject(tp, "Real portal flip only");
+                tp.enabled = false;                                   // 이동 끔
+                PrefabUtility.RecordPrefabInstancePropertyModifications(tp);
+            }
+            var gf = t.GetComponent<GravityFlipper>();
+            if (gf == null) gf = Undo.AddComponent<GravityFlipper>(t.gameObject);
+            var so = new SerializedObject(gf);
+            so.FindProperty("mode").intValue = 0;                     // Toggle: 누를 때마다 반대로
+            so.FindProperty("applyOnTrigger").boolValue = true;
+            so.FindProperty("activationKey").intValue = (int)Key.F;
+            so.FindProperty("cooldown").floatValue = 0.3f;
+            so.FindProperty("allowSoul").boolValue = false;           // 현실에서만
+            so.ApplyModifiedProperties();
+            PrefabUtility.RecordPrefabInstancePropertyModifications(gf);
+            done++;
+        }
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log($"[Real Portal] {done}개를 제자리 중력 반전으로 바꿈 (Stages/Stage02 저장됨)");
+    }
+
+    // ===== 히든 출구 끄기 =====
+    // 지금 열려 있는 Stages/Stage02에서 '2-3 Hidden Exit (→ 2-3 Start)' 오브젝트를 비활성화 (삭제 안 함, 다시 켜면 복구)
+    [MenuItem("Tools/Stage02/[Stages] 히든 출구 순간이동 끄기", false, 2)]
+    static void DisableHiddenExitInStages()
+    {
+        Scene scene = SceneManager.GetActiveScene();
+        if (scene.path != StagesScenePath)
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            scene = EditorSceneManager.OpenScene(StagesScenePath, OpenSceneMode.Single);
+        }
+
+        Transform under = FindRoot(scene, UnderRootName);
+        Transform exit = under != null ? under.Find(GroupName + "/" + HiddenExitName) : null;
+        if (exit == null)
+        {
+            Debug.LogError($"[출구] '{HiddenExitName}'을 찾지 못했습니다.");
+            return;
+        }
+
+        Undo.RecordObject(exit.gameObject, "Disable hidden exit");
+        exit.gameObject.SetActive(false);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("[출구] 히든 출구 순간이동을 껐습니다 (Stages/Stage02 저장됨)");
+    }
+
+    // ===== 2-2 독: 레버 → 바닥 높이까지, 빨간 버튼 누르는 동안 → 완전히 비움 =====
+    // 레버 배수 목표를 원래 값(웅덩이 바닥 바로 아래, 구멍 속에만 독이 남음)으로 되돌리고
+    // 2-2 빨간 버튼(2-2 (1)/Button) onPressed/onReleased에 PoisonLower.BeginHoldEmpty/EndHoldEmpty 연결
+    // (버튼의 기존 연결 RockPlatform.BeginPressure/EndPressure는 그대로 둠)
+    [MenuItem("Tools/Stage02/[Stages] 2-2 독: 레버는 바닥까지, 빨간 버튼 누르는 동안 비우기", false, 3)]
+    static void Setup22PoisonButtonHold()
+    {
+        Scene scene = SceneManager.GetActiveScene();
+        if (scene.path != StagesScenePath)
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            scene = EditorSceneManager.OpenScene(StagesScenePath, OpenSceneMode.Single);
+        }
+
+        Transform room22 = FindRoot(scene, "2-2 (1)");
+        Transform poisonT = room22 != null ? room22.Find("Poison") : null;
+        Transform buttonT = room22 != null ? room22.Find("Button") : null;
+        PoisonLower drain = poisonT != null ? poisonT.GetComponent<PoisonLower>() : null;
+        PressureButton button = buttonT != null ? buttonT.GetComponentInChildren<PressureButton>(true) : null;
+        if (drain == null || button == null)
+        {
+            Debug.LogError($"[2-2 독] 찾기 실패: Poison(PoisonLower)={drain != null}, Button(PressureButton)={button != null}");
+            return;
+        }
+
+        // 1) 레버 배수 목표: 원래 값(독 오브젝트 기준 로컬 y 1.05 ≈ 월드 -15.15, 바닥 -15 바로 아래)
+        var so = new SerializedObject(drain);
+        var target = so.FindProperty("targetLevel").objectReferenceValue as Transform;
+        if (target != null)
+        {
+            Undo.RecordObject(target, "2-2 poison level");
+            Vector3 lp = target.localPosition;
+            target.localPosition = new Vector3(lp.x, 1.05f, lp.z);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(target);
+        }
+        so.FindProperty("holdEmptyOnlyAfterDrain").boolValue = true;
+        so.ApplyModifiedProperties();
+        PrefabUtility.RecordPrefabInstancePropertyModifications(drain);
+
+        // 2) 빨간 버튼 연결 (이미 있으면 다시 넣지 않음)
+        Undo.RecordObject(button, "2-2 poison button");
+        AddListenerOnce(button.onPressed, drain, nameof(PoisonLower.BeginHoldEmpty), drain.BeginHoldEmpty);
+        AddListenerOnce(button.onReleased, drain, nameof(PoisonLower.EndHoldEmpty), drain.EndHoldEmpty);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(button);
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log($"[2-2 독] 레버 목표 y={(target != null ? target.position.y : float.NaN):0.00}, 빨간 버튼 비우기 연결 완료 (Stages/Stage02 저장됨)");
+    }
+
+    static void AddListenerOnce(UnityEvent evt, Object target, string method, UnityAction call)
+    {
+        for (int i = 0; i < evt.GetPersistentEventCount(); i++)
+            if (evt.GetPersistentTarget(i) == target && evt.GetPersistentMethodName(i) == method)
+                return;
+        UnityEventTools.AddPersistentListener(evt, call);
+    }
+
     // ===== 입구 중력 포털 =====
     // 입구 앞 포털(37.1, -39.2)에서 F → 선반 밑면 바로 아래 포털(36.8, -32.7)로 이동하며 중력 반전
     // 도착하자마자 위로 떨어져 선반 밑면(-32)에 거꾸로 섬. 도착 포털은 보이기만 하는 장식(이동·반전 꺼둠)
@@ -412,7 +627,16 @@ public static class Stage02_23UnderRedesign
 
         Transform under = FindRoot(scene, UnderRootName);
         Transform group = under != null ? under.Find(GroupName) : null;
-        Transform respawn = group != null ? group.Find("2-3 Under Respawn") : null;
+        if (group == null || !SetupFollowCamera(scene, group)) return;
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("[2-3 Under] 임시 카메라 추가 완료");
+    }
+
+    static bool SetupFollowCamera(Scene scene, Transform group)
+    {
+        Transform respawn = group.Find("2-3 Under Respawn");
         RespawnPoint point = respawn != null ? respawn.GetComponent<RespawnPoint>() : null;
         Camera cam = null;
         foreach (GameObject root in scene.GetRootGameObjects())
@@ -423,7 +647,7 @@ public static class Stage02_23UnderRedesign
         if (point == null || cam == null || player == null)
         {
             Debug.LogError($"[2-3 Under] 카메라 설정 실패: 리스폰={point != null}, 카메라={cam != null}, 플레이어={player != null}");
-            return;
+            return false;
         }
 
         Transform old = group.Find(FollowCameraName);
@@ -437,10 +661,8 @@ public static class Stage02_23UnderRedesign
         so.FindProperty("checkpoint").objectReferenceValue = point;
         so.ApplyModifiedPropertiesWithoutUndo();
         Undo.RegisterCreatedObjectUndo(go, "2-3 Under follow camera");
-
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
-        Debug.Log($"[2-3 Under] 임시 카메라 추가 완료: {cam.name} / {player.name} / {point.name}");
+        Debug.Log($"[2-3 Under] 임시 카메라: {cam.name} / {player.name} / {point.name}");
+        return true;
     }
 
     // ===== 히든 스테이지 출구 =====
@@ -523,6 +745,15 @@ public static class Stage02_23UnderRedesign
         if (scene.path != ScenePath)
             scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
 
+        if (!Open22HiddenPassageCore(scene)) return;
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("[2-2 히든] 독 밑 통로 열기 완료");
+    }
+
+    static bool Open22HiddenPassageCore(Scene scene)
+    {
         Transform room22 = FindRoot(scene, "2-2 (1)");
         Transform board = room22 != null ? room22.Find("FallingBoard") : null;
         Transform poisonT = room22 != null ? room22.Find("Poison") : null;
@@ -530,7 +761,7 @@ public static class Stage02_23UnderRedesign
         if (board == null || drain == null)
         {
             Debug.LogError("[2-2 히든] '2-2 (1)/FallingBoard' 또는 '2-2 (1)/Poison'(PoisonLower)을 찾지 못했습니다.");
-            return;
+            return false;
         }
 
         // 1) 바닥 충돌을 구멍 양옆 두 개로 나눔
@@ -548,15 +779,12 @@ public static class Stage02_23UnderRedesign
         if (target == null)
         {
             Debug.LogError("[2-2 히든] 2-2 독의 PoisonLower Target Level이 비어 있습니다.");
-            return;
+            return false;
         }
         Undo.RecordObject(target, "2-2 hidden passage");
         target.position = new Vector3(target.position.x, FullDrainY, target.position.z);
         PrefabUtility.RecordPrefabInstancePropertyModifications(target);
-
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
-        Debug.Log("[2-2 히든] 독 밑 통로 열기 완료 (Stage02_YE 저장됨)");
+        return true;
     }
 
     static void AddBoardPart(Transform board, float minX, float maxX)

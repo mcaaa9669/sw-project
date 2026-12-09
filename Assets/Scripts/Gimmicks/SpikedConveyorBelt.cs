@@ -18,6 +18,13 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     [Range(0.75f, 24f)] float straightLength = 7.75f;
     [SerializeField] float speed = 1.2f;
     [SerializeField] bool solidBody;
+    [SerializeField, Tooltip("Start with spikes retracted (OFF). Call SetSpikesRetracted(false) to extend them.")]
+    [UnityEngine.Serialization.FormerlySerializedAs("startWithSpikesRetracted")]
+    bool startSpikesRetracted;
+    [SerializeField, Tooltip("While this belt's spikes are extended, shells released from this belt (e.g. a belt below whose spikes were turned off) attach to this belt's underside spikes.")]
+    SpikedConveyorBelt catchShellsFrom;
+    [SerializeField, Min(0f), Tooltip("How far below this belt a released shell can be caught.")]
+    float catchShellsDistance = 3f;
     [SerializeField, Tooltip("Tilemap below the belt where released shells can reattach when spikes extend.")]
     TilemapCollider2D releasedShellFloor;
     [SerializeField, Range(1f, 1.5f), Tooltip("Local height of shells caught on this belt. On its side, this becomes extra width.")]
@@ -64,6 +71,14 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     float HorizontalScale => Mathf.Max(0.001f, Mathf.Abs(transform.localScale.x));
     float Length => Mathf.Clamp(straightLength * HorizontalScale, 0.75f, 24f);
     float LoopLength => 2f * (builtLength + Mathf.PI * RollerRadius);
+
+    void Awake()
+    {
+        if (!Application.IsPlaying(gameObject))
+            return;
+        retractSpikes = startSpikesRetracted;
+        retraction = startSpikesRetracted ? 1f : 0f;
+    }
 
     void OnEnable()
     {
@@ -114,6 +129,28 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
             PositionLinks();
         if (retraction < previousRetraction)
             CheckEmergingSpikeContacts();
+        if (catchShellsFrom != null && !retractSpikes && retraction == 0f)
+            CatchShellsFromBelow();
+    }
+
+    // Shells released from catchShellsFrom (spikes turned off) jump onto this belt's underside spikes.
+    void CatchShellsFromBelow()
+    {
+        foreach (Shell shell in FindObjectsByType<Shell>(FindObjectsSortMode.None))
+        {
+            if (!shell.WasReleasedFrom(catchShellsFrom) || !shell.TryGetComponent(out BoxCollider2D body) ||
+                !body.enabled || !body.attachedRigidbody.simulated)
+                continue;
+
+            Vector2 center = body.bounds.center;
+            Vector2 offset = center - (Vector2)transform.position;
+            float along = Vector2.Dot(offset, transform.right);
+            float above = Vector2.Dot(offset, transform.up);
+            if (Mathf.Abs(along) > builtLength * 0.5f || above >= 0f || above < -catchShellsDistance)
+                continue;
+
+            TryAttachToNearestStraightTooth(shell, center, -transform.up, catchShellsFrom);
+        }
     }
 
     public void SetDirectionReversed(bool value)
@@ -234,10 +271,10 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
             tilemap.HasTile(tilemap.WorldToCell(hit.point - Vector2.up * 0.04f));
     }
 
-    bool TryAttachToNearestStraightTooth(Shell shell, Vector2 center, Vector2 side)
+    bool TryAttachToNearestStraightTooth(Shell shell, Vector2 center, Vector2 side, SpikedConveyorBelt releasedFrom = null)
     {
         Transform closestTooth = FindNearestStraightTooth(center, side);
-        return closestTooth != null && shell.TryReattachToConveyor(this, closestTooth);
+        return closestTooth != null && shell.TryReattachToConveyor(this, closestTooth, releasedFrom);
     }
 
     // Spikes are fully out (not retracting and not still emerging).
@@ -301,6 +338,12 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
 
         if (!tread || !roller || !toothPrefab)
             return;
+
+        if (!forPlay || !builtForPlay)
+        {
+            retractSpikes = startSpikesRetracted;
+            retraction = retractSpikes ? 1f : 0f;
+        }
 
         builtLength = Length;
         builtHorizontalScale = HorizontalScale;
