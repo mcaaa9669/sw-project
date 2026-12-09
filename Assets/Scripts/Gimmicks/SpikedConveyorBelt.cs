@@ -19,6 +19,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     [SerializeField] float speed = 1.2f;
     [SerializeField] bool solidBody;
     [SerializeField, Tooltip("Start with spikes retracted (OFF). Call SetSpikesRetracted(false) to extend them.")]
+    [UnityEngine.Serialization.FormerlySerializedAs("startWithSpikesRetracted")]
     bool startSpikesRetracted;
     [SerializeField, Tooltip("While this belt's spikes are extended, shells released from this belt (e.g. a belt below whose spikes were turned off) attach to this belt's underside spikes.")]
     SpikedConveyorBelt catchShellsFrom;
@@ -273,7 +274,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     bool TryAttachToNearestStraightTooth(Shell shell, Vector2 center, Vector2 side, SpikedConveyorBelt releasedFrom = null)
     {
         Transform closestTooth = FindNearestStraightTooth(center, side);
-        return closestTooth != null && shell.TryReattachToConveyor(this, closestTooth);
+        return closestTooth != null && shell.TryReattachToConveyor(this, closestTooth, releasedFrom);
     }
 
     // Spikes are fully out (not retracting and not still emerging).
@@ -340,7 +341,7 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
 
         if (!forPlay || !builtForPlay)
         {
-            retractSpikes = startWithSpikesRetracted;
+            retractSpikes = startSpikesRetracted;
             retraction = retractSpikes ? 1f : 0f;
         }
 
