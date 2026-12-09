@@ -18,6 +18,21 @@ public class GameHUD : MonoBehaviour
     [SerializeField] private GameObject soulTimerGroup;
     [SerializeField] private Image timerFill;
 
+    // VFX #1: When soul time is nearly over, pulse the existing timer fill.
+    // VFX #2: Briefly highlight the existing death counter when it increases.
+    // Both use current HUD components: no new assets, canvas, or gameplay rules.
+    private const float CriticalSoulFraction = 0.25f;
+    private const float DeathFlashSeconds = 0.46f;
+    private static readonly Color CriticalSoulTint = new Color(1f, 0.36f, 0.31f, 1f);
+    private static readonly Color DeathFlashTint = new Color(1f, 0.49f, 0.38f, 1f);
+    private Color originalTimerColor;
+    private Color originalDeathColor;
+    private Vector3 originalDeathScale;
+    private bool criticalSoulTime;
+    private bool receivedDeathCount;
+    private int previousDeathCount;
+    private float deathFlashStartedAt = -1f;
+
     public void SetStage(string section, bool showDeaths)
     {
         if (stageBadge != null && stageText != null)
@@ -44,18 +59,33 @@ public class GameHUD : MonoBehaviour
     {
         displayedMaxDeaths = Mathf.Max(1, maxDeaths);
         deathText.text = $"DEATHS : {count} / {displayedMaxDeaths}";
+        // Only pulse for an actual increase (not initial setup or section reset).
+        if (receivedDeathCount && count > previousDeathCount)
+            deathFlashStartedAt = Time.unscaledTime;
+        previousDeathCount = count;
+        receivedDeathCount = true;
     }
 
     // 남은 시간에 따라 게이지 갱신
     public void SetSoulTime(float remaining, float maxTime)
     {
-        timerFill.fillAmount = maxTime > 0f ? Mathf.Clamp01(remaining / maxTime) : 0f;
+        float fraction = maxTime > 0f ? Mathf.Clamp01(remaining / maxTime) : 0f;
+        timerFill.fillAmount = fraction;
+        criticalSoulTime = maxTime > 0f && remaining > 0f && fraction <= CriticalSoulFraction;
+        if (!criticalSoulTime)
+            timerFill.color = originalTimerColor;
     }
 
     // 영혼세계 타이머 표시 및 숨김
     public void ShowSoulTimer(bool show)
     {
         soulTimerGroup.SetActive(show);
+        if (!show)
+        {
+            criticalSoulTime = false;
+            if (timerFill != null)
+                timerFill.color = originalTimerColor;
+        }
     }
 
     private void Start()
@@ -139,8 +169,43 @@ public class GameHUD : MonoBehaviour
         label.raycastTarget = false;
     }
 
+    private void Update()
+    {
+        if (criticalSoulTime && timerFill != null && soulTimerGroup != null &&
+            soulTimerGroup.activeInHierarchy)
+        {
+            // Pulse the existing cyan/white fill toward warm coral; keep the fill amount intact.
+            float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 8.5f);
+            timerFill.color = Color.Lerp(originalTimerColor, CriticalSoulTint,
+                Mathf.Lerp(0.38f, 0.84f, wave));
+        }
+
+        if (deathFlashStartedAt >= 0f && deathText != null)
+        {
+            float progress = (Time.unscaledTime - deathFlashStartedAt) / DeathFlashSeconds;
+            if (progress >= 1f)
+            {
+                deathText.color = originalDeathColor;
+                deathText.rectTransform.localScale = originalDeathScale;
+                deathFlashStartedAt = -1f;
+            }
+            else
+            {
+                float fade = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(progress));
+                deathText.color = Color.Lerp(originalDeathColor, DeathFlashTint, fade);
+                deathText.rectTransform.localScale = originalDeathScale * (1f + 0.08f * fade);
+            }
+        }
+    }
+
     private void Awake()
     {
+        if (timerFill != null) originalTimerColor = timerFill.color;
+        if (deathText != null)
+        {
+            originalDeathColor = deathText.color;
+            originalDeathScale = deathText.rectTransform.localScale;
+        }
         string sceneName = gameObject.scene.name;
         if (sceneName.StartsWith("Stage") && int.TryParse(sceneName.Substring(5), out int stageNumber))
             SetStage(stageNumber.ToString(), true);
