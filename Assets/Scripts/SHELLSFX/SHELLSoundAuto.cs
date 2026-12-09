@@ -87,6 +87,7 @@ public sealed class SHELLSoundAuto : MonoBehaviour
     {
         var (clipName, gain) = scene.name switch
         {
+            "Title" => ("shell-title-between-worlds", 0.20f),
             "Stage02" => ("stage02_bright_cavern", 0.52f),
             _ when UsesStage01Audio(scene) => ("stage01_forest_light_step", 0.80f),
             _ => (null, 0f)
