@@ -26,6 +26,8 @@ public sealed class StageExit : MonoBehaviour
     [SerializeField, Tooltip("개수 옆에 띄울 코인 그림. 비우면 'COIN 3 / 10'처럼 글자로만 표시한다.")]
     Sprite coinIcon;
     [SerializeField] TMP_FontAsset coinFont;
+    [SerializeField, Min(0), Tooltip("'3 / N'의 N. 이 출구까지 나온 코인 수 (예: Stage01 출구 8). 0이면 게임 전체 수(CoinSummary.TotalCoins)")]
+    int coinTotal = 0;
     [SerializeField, Min(0f), Tooltip("코인 수가 커지며 나타나는 시간(초)")]
     float coinSummaryFade = 0.5f;
     [SerializeField, Min(0f), Tooltip("코인 수를 멈춰서 보여 주는 시간(초)")]
@@ -77,7 +79,7 @@ public sealed class StageExit : MonoBehaviour
         DontDestroyOnLoad(fade.gameObject);
         var sceneFade = fade.gameObject.AddComponent<SceneFade>();
         if (showCoinSummary)
-            sceneFade.SetCoinSummary(coinIcon, coinFont, coinSummaryFade, coinSummaryDuration, coinSummaryFadeOut);
+            sceneFade.SetCoinSummary(coinIcon, coinFont, coinTotal, coinSummaryFade, coinSummaryDuration, coinSummaryFadeOut);
         sceneFade.Begin(fade, target, fadeDuration);
     }
 
@@ -86,15 +88,17 @@ public sealed class StageExit : MonoBehaviour
         bool showCoins;
         Sprite coinIcon;
         TMP_FontAsset coinFont;
+        int coinTotal;
         float coinFade;
         float coinHold;
         float coinFadeOut;
 
-        public void SetCoinSummary(Sprite icon, TMP_FontAsset font, float fade, float hold, float fadeOut)
+        public void SetCoinSummary(Sprite icon, TMP_FontAsset font, int total, float fade, float hold, float fadeOut)
         {
             showCoins = true;
             coinIcon = icon;
             coinFont = font;
+            coinTotal = total;
             coinFade = fade;
             coinHold = hold;
             coinFadeOut = fadeOut;
@@ -107,7 +111,7 @@ public sealed class StageExit : MonoBehaviour
         {
             yield return UIFade.Fade(group, 0f, 1f, duration);
             if (showCoins)
-                yield return CoinSummary.Appear(group, coinIcon, coinFont, coinFade, coinHold);
+                yield return CoinSummary.Appear(group, coinIcon, coinFont, coinFade, coinHold, coinTotal);
             yield return SceneManager.LoadSceneAsync(scene);
             // 코인 수는 검은 화면의 자식이라 함께 사라지며, 그 사이 다음 씬의 컷씬이 시작된다.
             yield return UIFade.Fade(group, 1f, 0f, showCoins ? coinFadeOut : duration);

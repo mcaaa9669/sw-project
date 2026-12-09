@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -50,6 +51,7 @@ public sealed class MainIntro : MonoBehaviour
 
         // 대사창(정렬 순서 0)보다 뒤에 그려지도록 음수 정렬 순서로 컷 레이어를 만든다.
         cutscene = IntroCutscene.Create(transform, -10, cutSettings, cutImages);
+        if (allowSkip) CreateSkipHint();
         StartMusic(DialogueParser.FindDirective(story.text, "music"));
 
         Coroutine storyRoutine = StartCoroutine(PlayStory(DialogueParser.Parse(story.text)));
@@ -77,6 +79,27 @@ public sealed class MainIntro : MonoBehaviour
 
         yield return dialogueBox.Play(lines, lastLineAutoAdvanceDelay, line => cutscene.Show(line.cut));
         storyFinished = true;
+    }
+
+    // 검은 화면 오른쪽 아래에 'ESC: 스킵' 안내를 띄운다. 컷 레이어에 붙여서 씬을 넘어갈 때 함께 사라진다.
+    void CreateSkipHint()
+    {
+        var hint = new GameObject("Skip Hint", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+        hint.transform.SetParent(cutscene.transform, false);
+
+        var sample = dialogueBox.GetComponentInChildren<TMP_Text>(true);
+        if (sample != null) hint.font = sample.font;   // 한글이 들어 있는 대사창 글꼴을 그대로 쓴다
+
+        hint.text = "ESC: 스킵";
+        hint.fontSize = 26f;
+        hint.color = new Color(1f, 1f, 1f, 0.45f);
+        hint.alignment = TextAlignmentOptions.BottomRight;
+        hint.raycastTarget = false;
+
+        var rect = hint.rectTransform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
+        rect.anchoredPosition = new Vector2(-36f, 24f);
+        rect.sizeDelta = new Vector2(300f, 40f);
     }
 
     static bool SkipPressed()

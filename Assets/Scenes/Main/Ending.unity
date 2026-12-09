@@ -286,7 +286,9 @@ MonoBehaviour:
   dialogueBox: {fileID: 710000003}
   story: {fileID: 4900000, guid: 4a750d2a45534288ab595d7f33d15a52, type: 3}
   nextScene: Title
-  cutImages: []
+  cutImages:
+  - {fileID: 2800000, guid: 263cdfcd08be54a48b8738d0a59833f8, type: 3}
+  - {fileID: 2800000, guid: f4a3ce8b8a456614b96cbe98ed9f3d00, type: 3}
   musicClips: []
   cutSettings:
     layout: 0
