@@ -1014,14 +1014,16 @@ public class PlayerController : MonoBehaviour, IKillable
 
     Vector3 GetShelllessSoulStartPosition(DeathType deathType)
     {
-        if (gameObject.scene.name == "Stage01")
+        if (gameObject.scene.name is "Stage01" or "Stage02")
         {
             foreach (GameObject root in gameObject.scene.GetRootGameObjects())
             foreach (StageViewController view in root.GetComponentsInChildren<StageViewController>())
             {
                 if (view.ControlsPlayer(this) &&
-                    (view.CurrentSection == "1-7" ||
-                     (view.CurrentSection == "1-8" && deathType == DeathType.Fire)))
+                    ((gameObject.scene.name == "Stage01" &&
+                      (view.CurrentSection == "1-7" ||
+                       (view.CurrentSection == "1-8" && deathType == DeathType.Fire))) ||
+                     (gameObject.scene.name == "Stage02" && view.CurrentSection == "2-2")))
                     return transform.position;
             }
         }

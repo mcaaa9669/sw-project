@@ -32,7 +32,9 @@ public static class SHELLStage02Feedback
         bool flip = starting ? direction.y < -0.4f : direction.y > 0.4f;
         if (!platform.SuppressMotionVisualEffects)
             Burst(platform, effect, edge, rock ? 0.9f : 0.74f, tint, flip, tilt);
-        if (!platform.MuteMotionSound)
+        bool customStartSound = starting && rock &&
+            platform.TryGetComponent(out RockPlatform lift) && lift.HasActivationSound;
+        if (!platform.MuteMotionSound && !customStartSound)
             Cue(sound, edge, rock ? 0.42f : 0.38f);
     }
 

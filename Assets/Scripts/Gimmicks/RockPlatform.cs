@@ -28,6 +28,17 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
     [SerializeField] AudioClip blockedSound;
     [SerializeField, Range(0f, 1f)] float blockedSoundVolume = 0.8f;
     AudioSource blockedSoundSource;
+    [SerializeField] AudioClip activationSound;
+    [SerializeField, Range(0f, 1f)] float activationSoundVolume = 0.8f;
+    AudioSource activationSoundSource;
+    internal bool HasActivationSound => activationSound != null;
+
+    void PlayActivationSound()
+    {
+        if (activationSound == null) return;
+        if (blockedSoundSource != null) blockedSoundSource.Stop();
+        SHELLSFX8.PlayAttached(this, activationSound, activationSoundVolume, ref activationSoundSource);
+    }
 
     internal bool TryPlayBlockedSound()
     {
@@ -107,6 +118,7 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
                     rb.position = pressureRattleCenter;
                 state = State.Moving;
                 platform.StartMoving();
+                PlayActivationSound();
             }
             return;
         }
@@ -141,6 +153,7 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
             state = State.Moving;
             rb.position = platform.StartPosition;
             platform.StartMoving();
+            PlayActivationSound();
             return;
         }
 

@@ -91,6 +91,8 @@ namespace Cainos.InteractivePixelWater
         [Space]
         [FoldoutGroup("FX")] public bool surfaceParticleEnabled;                                             //whether to enable the particle system that sync its emit area to the surface of the water
         [FoldoutGroup("FX")] public List<ParticleConfig> surfaceParticleConfigs;
+        [FoldoutGroup("FX")] public bool surfaceParticlesFollowWaterline;
+        [FoldoutGroup("FX")] public float surfaceParticleHeightOffset = 0.03f;
         [Space]
         [FoldoutGroup("FX")] public bool inWaterParticleEnabled;                                              //whether to enable the particle system that sync its emit area to the water area
         [FoldoutGroup("FX")] public List<ParticleConfig> inWaterParticleConfigs;
@@ -513,7 +515,18 @@ namespace Cainos.InteractivePixelWater
                 c.particleSystem.transform.localPosition = Vector3.zero;
 
                 var sm = c.particleSystem.shape;
-                sm.position = new Vector3(0.0f, TopPosLocal, 0.1f);
+                if (surfaceParticlesFollowWaterline)
+                {
+                    // Follow the changing surface with the emitter, not just new particle births.
+                    // Local simulation keeps existing bubbles on the same waterline during drainage.
+                    c.particleSystem.transform.position = transform.TransformPoint(
+                        new Vector3(0f, TopPosLocal + surfaceParticleHeightOffset, 0f));
+                    var main = c.particleSystem.main;
+                    main.simulationSpace = ParticleSystemSimulationSpace.Local;
+                    sm.position = new Vector3(0f, 0f, 0.1f);
+                }
+                else
+                    sm.position = new Vector3(0.0f, TopPosLocal, 0.1f);
                 sm.scale = new Vector3(size.x, 0.05f, 0.05f);
             }
 
