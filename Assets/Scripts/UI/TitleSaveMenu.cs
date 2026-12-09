@@ -20,6 +20,7 @@ public class TitleSaveMenu : MonoBehaviour
     const int VisibleRows = 3;
     const float RowHeight = 120f;
     const float FooterHeight = 62f;
+    const float DeleteNoticeHeight = 42f;
     const float PanelWidth = 920f;
     const float PanelHeight = 502f;
     const float DeleteActionWidth = 280f;
@@ -229,7 +230,7 @@ public class TitleSaveMenu : MonoBehaviour
         RenderList();
     }
 
-    void RenderList()
+    void RenderList(string deleteNotice = "")
     {
         var list = new GameObject("SaveList", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(CanvasGroup));
         panel = (RectTransform)list.transform;
@@ -252,7 +253,8 @@ public class TitleSaveMenu : MonoBehaviour
 
         if (saves.Length > 0)
         {
-            var content = CreateSaveScroll();
+            float reservedHeight = string.IsNullOrEmpty(deleteNotice) ? 0f : DeleteNoticeHeight + RowSpacing;
+            var content = CreateSaveScroll(reservedHeight);
             foreach (GameSave save in saves)
             {
                 string stageName = save.stage switch
@@ -310,6 +312,12 @@ public class TitleSaveMenu : MonoBehaviour
         {
             AddFooterOption(footer.transform, "삭제", DeleteActionWidth, () => SetDeleteMode(true));
         }
+
+        if (!string.IsNullOrEmpty(deleteNotice))
+        {
+            var notice = CreateLabel(deleteNotice, panel, status, 28f);
+            notice.gameObject.AddComponent<LayoutElement>().preferredHeight = DeleteNoticeHeight;
+        }
     }
 
     void OnRectTransformDimensionsChange() => FitSavePanel();
@@ -335,7 +343,7 @@ public class TitleSaveMenu : MonoBehaviour
         panel.localScale = Vector3.one * scale;
     }
 
-    RectTransform CreateSaveScroll()
+    RectTransform CreateSaveScroll(float reservedHeight)
     {
         var viewport = new GameObject("SaveViewport", typeof(RectTransform), typeof(Image),
             typeof(RectMask2D), typeof(ScrollRect), typeof(LayoutElement));
@@ -358,7 +366,9 @@ public class TitleSaveMenu : MonoBehaviour
         layout.childForceExpandHeight = false;
         int visibleRows = Mathf.Min(saves.Length, VisibleRows);
         var viewportLayout = viewport.GetComponent<LayoutElement>();
-        viewportLayout.preferredHeight = visibleRows * RowHeight + (visibleRows - 1) * RowSpacing;
+        float fullHeight = VisibleRows * RowHeight + (VisibleRows - 1) * RowSpacing;
+        float contentHeight = visibleRows * RowHeight + (visibleRows - 1) * RowSpacing;
+        viewportLayout.preferredHeight = Mathf.Min(contentHeight, fullHeight - reservedHeight);
         viewportLayout.minHeight = viewportLayout.preferredHeight;
 
         var scroll = saveScroll = viewport.GetComponent<ScrollRect>();
@@ -468,10 +478,10 @@ public class TitleSaveMenu : MonoBehaviour
         RebuildList(saveScroll != null ? saveScroll.verticalNormalizedPosition : 1f);
     }
 
-    void RebuildList(float scrollPosition)
+    void RebuildList(float scrollPosition, string deleteNotice = "")
     {
         RemovePanel();
-        RenderList();
+        RenderList(deleteNotice);
         Canvas.ForceUpdateCanvases();
         if (saveScroll != null)
             saveScroll.verticalNormalizedPosition = scrollPosition;
@@ -542,9 +552,9 @@ public class TitleSaveMenu : MonoBehaviour
 
         saves = saves.Where(save => !removed.Contains(save.id)).ToArray();
         deleting = selected.Count > 0;
-        RebuildList(1f);
-        status.text = deleting ? $"삭제하지 못한 저장이 {selected.Count}개 있습니다."
+        string notice = deleting ? $"삭제하지 못한 저장이 {selected.Count}개 있습니다."
             : $"저장 {removed.Count}개를 삭제했습니다.";
+        RebuildList(1f, notice);
     }
 
     static Image AddImage(string name, Transform parent, Color color)
