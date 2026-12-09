@@ -15,6 +15,10 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
 
     [SerializeField] bool lowerInSpiritWorld;
 
+    [Header("버튼을 누르고 있는 동안 독 비우기 (BeginHoldEmpty / EndHoldEmpty)")]
+    [Tooltip("켜면 레버 배수(Lower)가 끝난 뒤에만 버튼이 작동")]
+    [SerializeField] bool holdEmptyOnlyAfterDrain = true;
+
     public bool IsDrained => done;
 
     PixelWater water;
@@ -29,6 +33,9 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
     AudioSource drainAudio;
     bool done;
     bool paused;
+    bool holdUsed;          // 버튼 기능을 한 번이라도 쓰면 켜짐 (안 쓰는 독은 기존 동작 그대로)
+    bool holdRequested;     // 버튼이 눌려 있음
+    float restFill = 1f;    // 버튼을 떼면 돌아갈 수위 (처음 수위 → 레버 배수 후엔 배수 목표)
 
     void Awake()
     {
@@ -38,7 +45,37 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
         {
             Debug.LogWarning($"[PoisonLower] {name}: 자식에서 PixelWater를 찾지 못했습니다.");
             enabled = false;
+            return;
         }
+        restFill = water.fill;
+    }
+
+    // 버튼 onPressed에 연결: 누르고 있는 동안 독을 완전히 비움
+    public void BeginHoldEmpty()
+    {
+        holdUsed = true;
+        holdRequested = true;
+    }
+
+    // 버튼 onReleased에 연결: 떼면 원래 수위(레버 배수 후라면 배수 목표)로 다시 참
+    public void EndHoldEmpty()
+    {
+        holdUsed = true;
+        holdRequested = false;
+    }
+
+    // 버튼 비우기: 레버 배수 중이 아닐 때 목표 수위로 천천히 맞춤
+    void UpdateHoldEmpty()
+    {
+        if (!holdUsed || water == null || (paused && !lowerInSpiritWorld)) return;
+
+        bool empty = holdRequested && (done || !holdEmptyOnlyAfterDrain);
+        float goal = empty ? 0f : restFill;
+        if (Mathf.Approximately(water.fill, goal)) return;
+
+        float height = water.size.y * water.transform.lossyScale.y;
+        water.fill = Mathf.MoveTowards(water.fill, goal, lowerSpeed / height * Time.deltaTime);
+        water.Refresh();
     }
 
     // 버튼에서 호출
@@ -64,6 +101,7 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
         if (!lowering || (paused && !lowerInSpiritWorld))
         {
             if (drainAudio != null && drainAudio.isPlaying) drainAudio.Stop();
+            if (!lowering) UpdateHoldEmpty();
             return;
         }
 
@@ -80,11 +118,12 @@ public class PoisonLower : MonoBehaviour, IWorldPausable
         {
             lowering = false;
             done = true;
+            restFill = targetFill;
             if (stage02Feedback && water.fill < previousFill)
                 SHELLStage02Feedback.DrainFinished(this, SurfaceCenter, drainAudio);
             if (drainAudio != null) drainAudio.Stop();
 
-            if (hideWhenEmpty && targetFill <= 0f)
+            if (hideWhenEmpty && targetFill <= 0f && !holdUsed)
                 gameObject.SetActive(false);
         }
     }
