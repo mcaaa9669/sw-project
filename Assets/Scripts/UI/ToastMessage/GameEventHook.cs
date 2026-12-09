@@ -42,8 +42,9 @@ public sealed class GameEventHook : MonoBehaviour
 
     static readonly HashSet<string> fired = new();
 
+    // 플레이 시작 때, 그리고 타이틀에서 새 게임/이어하기로 들어갈 때(TitleSaveMenu.EnterGame) 비운다.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetFired() => fired.Clear();
+    public static void ResetFired() => fired.Clear();
 
     string Key => gameObject.scene.name + "/" + name;
 
