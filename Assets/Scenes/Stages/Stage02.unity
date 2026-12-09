@@ -174665,14 +174665,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 157190139}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f504c50f2044976b4a46b0b8730f959, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stage24TilemapLever
-  lever: {fileID: 2200922402}
   initialGround: {fileID: 1840373524}
   alternateGround: {fileID: 2200922403}
+  additionalGround: {fileID: 1826135877}
+
 --- !u!114 &2200922402 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2317284671422845443, guid: 05ee6dc27b94402297b3a7e000df71d2, type: 3}

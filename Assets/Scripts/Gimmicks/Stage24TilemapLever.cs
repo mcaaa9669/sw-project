@@ -1,41 +1,32 @@
 using UnityEngine;
 
+// Scene-local ground visibility only. The spirit lever now controls belt direction.
+[DefaultExecutionOrder(10000)]
 public sealed class Stage24TilemapLever : MonoBehaviour
 {
-    [SerializeField] Lever lever;
     [SerializeField] GameObject initialGround;
     [SerializeField] GameObject alternateGround;
-    PlayerController player;
-    bool wasDead;
-    bool wasSoul;
-    void Start()
+    [SerializeField] GameObject additionalGround;
+
+    void OnEnable() => ShowGrounds();
+    void LateUpdate() => ShowGrounds();
+
+    // Retained for compatibility with old serialized events; neither hides ground.
+    public void Activate() => ShowGrounds();
+    public void Deactivate() => ShowGrounds();
+
+    void ShowGrounds()
     {
-        player = FindFirstObjectByType<PlayerController>();
-        ResetState();
-        wasDead = player != null && player.IsDead;
-        wasSoul = player != null && player.IsSoul;
+        Show(initialGround);
+        Show(alternateGround);
+        Show(additionalGround);
     }
-    void LateUpdate()
+
+    static void Show(GameObject ground)
     {
-        if (player == null) player = FindFirstObjectByType<PlayerController>();
-        if (player == null) return;
-        bool dead = player.IsDead;
-        // Returning from the spirit world also calls Revive. Keep the puzzle result
-        // across that return; only a direct death respawn resets this controller.
-        if (wasDead && !dead && !wasSoul) ResetState();
-        wasDead = dead;
-        wasSoul = player.IsSoul;
-    }
-    public void Activate() => SetGround(true);
-    public void Deactivate() => SetGround(false);
-    void ResetState()
-    {
-        if (lever != null) lever.SetPulledWithoutEvents(false);
-        SetGround(false);
-    }
-    void SetGround(bool activated)
-    {
-        if (initialGround != null) initialGround.SetActive(!activated);
-        if (alternateGround != null) alternateGround.SetActive(activated);
+        if (ground == null) return;
+        if (!ground.activeSelf) ground.SetActive(true);
+        foreach (var renderer in ground.GetComponents<Renderer>())
+            if (!renderer.enabled) renderer.enabled = true;
     }
 }
