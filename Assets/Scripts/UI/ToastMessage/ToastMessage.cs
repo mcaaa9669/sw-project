@@ -14,6 +14,12 @@ public enum ToastChannel
 public class ToastIcon
 {   // 아이콘 하나. 여러 개면 패널 안에 왼쪽부터 나란히 표시 (예: A키, D키)
     public Sprite[] frames;     // 1장이면 정지 이미지, 여러 장이면 순서대로 반복
+    [Tooltip("아이콘 회전 (도, 반시계 방향). 예: 위를 가리키는 화살표를 -90으로 두면 오른쪽")]
+    public float rotation;
+    [Tooltip("켜면 1-8 화살표(ArrowGlowPulse)처럼 서서히 깜빡이고 뒤에서 빛이 번짐")]
+    public bool glowPulse;
+    [Tooltip("Glow Pulse 빛 그림. 비우면 아이콘 그림을 그대로 사용")]
+    public Sprite glowSprite;
 }
 
 public class ToastMessage : MonoBehaviour
@@ -52,6 +58,14 @@ public class ToastMessage : MonoBehaviour
     float defaultIconHeight;    // 프리팹에 설정된 아이콘 높이 (Icon의 Layout Element Preferred Height)
     float iconHeight;           // 이번 토스트의 아이콘 높이 (0이면 기본값)
 
+    // Glow Pulse (ArrowGlowPulse와 같은 값: 1-8 화살표)
+    const float PulsePeriod = 1.6f, PulseMinAlpha = 0.25f, PulseMaxAlpha = 1f;
+    const float GlowScale = 1.35f, GlowMaxAlpha = 0.332f, GlowPulseScale = 0.1f;
+    static readonly Color GlowColor = new Color(0.5882353f, 0.94117653f, 0.9450981f, 1f);
+    readonly List<Image> glowImages = new List<Image>();   // iconImages[i] 뒤에 깔리는 빛 (필요할 때 생성)
+    Color iconBaseColor = Color.white;
+    float pulseTime;
+
     void Awake()
     {
         if (canvasGroup == null) canvasGroup = GetComponent<CanvasGroup>();
@@ -66,6 +80,7 @@ public class ToastMessage : MonoBehaviour
         if (iconImage != null)
         {
             iconImages.Add(iconImage);
+            iconBaseColor = iconImage.color;
             if (iconImage.TryGetComponent(out LayoutElement layout)) defaultIconHeight = layout.preferredHeight;
         }
 
@@ -112,6 +127,7 @@ public class ToastMessage : MonoBehaviour
         icons = newIcons;
         framesPerSecond = fps;
         frameTime = 0f;
+        pulseTime = 0f;
         SetupIcons();
         if (messageText != null) messageText.text = message;
 
@@ -139,6 +155,7 @@ public class ToastMessage : MonoBehaviour
         // 카메라가 움직인 뒤 위치를 맞추기 위해 LateUpdate에서 갱신
         if (followTarget != null && canvasGroup.alpha > 0f) FollowTarget();
         AnimateIcon();
+        PulseIcons();
     }
 
     // 아이콘 개수만큼 Image를 준비 (모자라면 iconImage를 복제해서 바로 옆에 붙임), 남는 건 숨김
@@ -163,6 +180,9 @@ public class ToastMessage : MonoBehaviour
             iconImages[i].gameObject.SetActive(first != null);
             if (iconHeight > 0f && iconImages[i].TryGetComponent(out LayoutElement layout)) layout.preferredHeight = iconHeight;
             if (first != null) SetIconSprite(iconImages[i], first);
+            iconImages[i].color = iconBaseColor;     // Glow Pulse로 바뀐 투명도 되돌림
+            SetupGlow(i, first != null && icons[i].glowPulse ? icons[i] : null);
+            iconImages[i].rectTransform.localEulerAngles = new Vector3(0f, 0f, i < count && icons[i] != null ? icons[i].rotation : 0f);   // 회전은 보이는 모양만 (레이아웃 크기는 그대로)
             anyIcon |= first != null;
         }
 
@@ -178,6 +198,63 @@ public class ToastMessage : MonoBehaviour
         if (!image.TryGetComponent(out LayoutElement layout) || layout.preferredHeight <= 0f) return;
         Rect rect = sprite.rect;
         layout.preferredWidth = rect.height > 0f ? layout.preferredHeight * rect.width / rect.height : layout.preferredHeight;
+    }
+
+    // i번째 아이콘 뒤의 빛. pulseIcon이 null이면 숨김
+    void SetupGlow(int i, ToastIcon pulseIcon)
+    {
+        while (glowImages.Count <= i) glowImages.Add(null);
+        Image glow = glowImages[i];
+        if (pulseIcon == null)
+        {
+            if (glow != null) glow.gameObject.SetActive(false);
+            return;
+        }
+        if (glow == null)
+        {   // 아이콘과 같은 부모에 두되 레이아웃에서는 빼고, 아이콘 바로 앞 형제로 → 아이콘 뒤에 그려짐
+            var go = new GameObject($"{iconImages[i].name} Glow", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+            go.transform.SetParent(iconImages[i].transform.parent, false);
+            go.GetComponent<LayoutElement>().ignoreLayout = true;
+            glow = go.GetComponent<Image>();
+            glow.raycastTarget = false;
+            glow.preserveAspect = true;
+            glowImages[i] = glow;
+        }
+        glow.transform.SetSiblingIndex(iconImages[i].transform.GetSiblingIndex());
+        glow.sprite = pulseIcon.glowSprite != null ? pulseIcon.glowSprite : FirstFrame(pulseIcon);
+        glow.gameObject.SetActive(true);
+    }
+
+    // ArrowGlowPulse와 같은 깜빡임: 아이콘 투명도 minAlpha~maxAlpha, 빛은 밝을 때 커지고 진해짐
+    void PulseIcons()
+    {
+        if (icons == null || canvasGroup.alpha <= 0f) return;
+        pulseTime += Time.unscaledDeltaTime;
+        float wave = 0.5f + 0.5f * Mathf.Cos(pulseTime * Mathf.PI * 2f / PulsePeriod);   // 1 → 0 → 1 반복
+
+        for (int i = 0; i < icons.Length && i < iconImages.Count && i < glowImages.Count; i++)
+        {
+            Image glow = glowImages[i];
+            if (glow == null || !glow.gameObject.activeSelf) continue;
+            Image icon = iconImages[i];
+
+            Color c = iconBaseColor;
+            c.a *= Mathf.Lerp(PulseMinAlpha, PulseMaxAlpha, wave);
+            icon.color = c;
+
+            RectTransform from = icon.rectTransform, to = glow.rectTransform;
+            to.anchorMin = from.anchorMin;
+            to.anchorMax = from.anchorMax;
+            to.pivot = from.pivot;
+            to.sizeDelta = from.rect.size;
+            to.anchoredPosition = from.anchoredPosition;
+            to.localRotation = from.localRotation;
+            to.localScale = Vector3.one * (GlowScale + GlowPulseScale * wave);
+
+            Color g = GlowColor;
+            g.a = GlowMaxAlpha * wave;
+            glow.color = g;
+        }
     }
 
     static Sprite FirstFrame(ToastIcon icon) =>
