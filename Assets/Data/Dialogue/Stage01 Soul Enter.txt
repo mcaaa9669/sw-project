@@ -1,0 +1,6 @@
+# Stage01 1-3: 영혼세계 첫 진입 때 한 번 나오는 대사
+# 재생: Hook_1-3_SoulEnter(GameEventHook) → Dialogue_SoulEnter
+
+[나비] 어? 됐다!
+[나비] 다시 영혼세계로 돌아왔어!
+[나비] 어라? 저기 못 보던 게 생겼는데?

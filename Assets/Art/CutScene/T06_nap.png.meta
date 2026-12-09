@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1e0b25051c7111c41b48c5053dff18bb
+guid: 5869906a0771f7043adf52da48df7e7e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3799628977793943380
-    second: V202_war_0
+      213: -8674959796309247075
+    second: T06_nap_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: V202_war_0
+      name: T06_nap_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 45740bb8c6efab430800000000000000
-      internalID: 3799628977793943380
+      spriteID: d9b3134f60a5c9780800000000000000
+      internalID: -8674959796309247075
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      V202_war_0: 3799628977793943380
+      T06_nap_0: -8674959796309247075
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

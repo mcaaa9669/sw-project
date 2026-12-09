@@ -286,7 +286,15 @@ MonoBehaviour:
   dialogueBox: {fileID: 710000003}
   story: {fileID: 4900000, guid: 4a750d2a45534288ab595d7f33d15a52, type: 3}
   nextScene: Title
-  cutImages: []
+  cutImages:
+  - {fileID: 2800000, guid: 263cdfcd08be54a48b8738d0a59833f8, type: 3}
+  - {fileID: 2800000, guid: f4a3ce8b8a456614b96cbe98ed9f3d00, type: 3}
+  - {fileID: 2800000, guid: b2648eb4f4f0a9944aee94f7d3d36293, type: 3}
+  - {fileID: 2800000, guid: 7e2495464f721774f843853ebd2c02db, type: 3}
+  - {fileID: 2800000, guid: cd079d1f1695cdd4cb0b25b2a64c2bd9, type: 3}
+  - {fileID: 2800000, guid: 2d187190768727540912bbfddbee9606, type: 3}
+  - {fileID: 2800000, guid: 45febc57cb509c643ac811c8f9db72db, type: 3}
+  - {fileID: 2800000, guid: 5869906a0771f7043adf52da48df7e7e, type: 3}
   musicClips: []
   cutSettings:
     layout: 0

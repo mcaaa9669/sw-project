@@ -23,41 +23,66 @@ public class ToastTrigger : MonoBehaviour
     [SerializeField, TextArea(1, 3)] string message;
     [SerializeField] ToastIcon[] icons;                         // 아이콘마다 Frames: 1장이면 정지, 여러 장이면 반복. 여러 개면 나란히 표시
     [SerializeField, Min(0)] float framesPerSecond = 3f;
+    [SerializeField, Tooltip("끄면 반투명 배경 박스 없이 아이콘/글자만 표시 (벽 낙서 같은 그림 힌트용)")]
+    bool showBackground = true;
+    [SerializeField, Min(0), Tooltip("이 토스트만 아이콘 높이 변경 (UI 픽셀, 1920x1080 기준). 0이면 패널 기본값 (Guide 64, Hint/Talk 48). 너비는 그림 비율대로")]
+    float iconHeight = 0f;
 
     [Header("위치")]
     [SerializeField] ToastAnchor anchor = ToastAnchor.Screen;
     [SerializeField] Transform followTarget;                    // World: 따라갈 대상 (비우면 이 오브젝트)
     [SerializeField] Vector3 worldOffset = new Vector3(0f, 1f, 0f);
+    [SerializeField] Vector2 screenOffset;                      // Screen: 패널 기본 위치에서 이동 (UI 픽셀, 음수 y = 아래로)
 
     [Header("표시 조건")]
     [SerializeField] bool showOnEnter = true;                   // 끄면 Show()를 이벤트로만 호출
     [SerializeField] bool showOnce = true;
     [SerializeField, Min(0)] float showDelay = 0f;
+    [SerializeField, Tooltip("켜면 플레이어가 영혼 상태로 영역 안에 있을 때만 뜸. 영역 안에서 영혼이 돼도 뜨고, 영혼 상태가 끝나면 사라짐")]
+    bool soulOnly;
 
     [Header("사라지는 조건 (복수 선택)")]
     [SerializeField] ToastDismiss dismissWhen = ToastDismiss.ExitArea;
     [SerializeField, Min(0)] float duration = 3f;               // Timer
     [SerializeField] Key[] dismissKeys;                         // KeyPress
     [SerializeField, Min(0)] float minVisibleTime = 0.5f;       // 뜨자마자 꺼지는 것 방지
+    [SerializeField, Tooltip("이 레버를 처음 켜면 Dismiss On Lever Delay 초 뒤 사라지고 다시 안 뜸 (레버 이벤트에 따로 연결할 필요 없음)")]
+    Lever dismissOnLever;
+    [SerializeField, Min(0)] float dismissOnLeverDelay = 3f;
 
     bool shown;             // 한 번이라도 띄웠는지 (showOnce용)
     bool visible;
     float elapsed;          // 표시된 뒤 흐른 시간 (일시정지/대사 중 timeScale 0이면 멈춤)
     float showTimer = -1f;  // 딜레이 카운트 (-1이면 대기 중 아님)
+    float hideTimer = -1f;  // DismissAfter 카운트 (-1이면 대기 중 아님)
+    bool retired;           // DismissAfter가 불린 뒤로는 다시 띄우지 않음
     int playerColliders;    // 영역 안에 들어와 있는 플레이어 콜라이더 수 (콜라이더가 여러 개여도 안전)
     bool hasArea;           // 영역 판정용 Collider2D가 있는지
+    PlayerController player;    // 영역에 들어온 플레이어 (soulOnly 판정용)
+    bool wasSoulInArea;         // 지난 프레임에 "영혼 상태로 영역 안"이었는지
+
+    bool SoulOk => !soulOnly || (player != null && player.IsSoul);
 
     void Awake()
     {
         hasArea = TryGetComponent(out Collider2D _);
     }
 
+    void OnEnable()
+    {
+        if (dismissOnLever != null) dismissOnLever.onActivated.AddListener(OnLeverActivated);
+    }
+
+    void OnLeverActivated() => DismissAfter(dismissOnLeverDelay);
+
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.GetComponentInParent<PlayerController>() == null) return;
+        PlayerController p = other.GetComponentInParent<PlayerController>();
+        if (p == null) return;
+        player = p;
         if (playerColliders++ > 0) return;     // 이미 안에 있음
 
-        if (!showOnEnter || visible || (showOnce && shown)) return;
+        if (!showOnEnter || visible || (showOnce && shown) || !SoulOk) return;
         showTimer = showDelay;
     }
 
@@ -73,6 +98,7 @@ public class ToastTrigger : MonoBehaviour
 
     void Update()
     {
+        if (soulOnly) UpdateSoulOnly();
         if (showTimer >= 0f)
         {
             showTimer -= Time.deltaTime;
@@ -80,6 +106,15 @@ public class ToastTrigger : MonoBehaviour
             {
                 showTimer = -1f;
                 Show();
+            }
+        }
+        if (hideTimer >= 0f)
+        {
+            hideTimer -= Time.deltaTime;
+            if (hideTimer <= 0f)
+            {
+                hideTimer = -1f;
+                if (visible) Hide();
             }
         }
         if (!visible) return;
@@ -99,8 +134,25 @@ public class ToastTrigger : MonoBehaviour
         else if (Has(ToastDismiss.ExitArea) && hasArea && playerColliders == 0) Hide();   // 이벤트로 띄웠는데 플레이어가 이미 영역 밖인 경우
     }
 
+    // 영역 안에서 영혼이 되면 띄우고, 영혼 상태가 끝나면(부활/재시작) 지움
+    void UpdateSoulOnly()
+    {
+        bool soul = player != null && player.IsSoul;
+        bool soulInArea = soul && playerColliders > 0;
+
+        if (soulInArea && !wasSoulInArea && showOnEnter && !visible && !(showOnce && shown) && showTimer < 0f)
+            showTimer = showDelay;
+        if (!soul)
+        {
+            showTimer = -1f;
+            if (visible) Hide();
+        }
+        wasSoulInArea = soulInArea;
+    }
+
     void OnDisable()
     {
+        if (dismissOnLever != null) dismissOnLever.onActivated.RemoveListener(OnLeverActivated);
         showTimer = -1f;
         playerColliders = 0;
         if (visible) Hide();
@@ -109,6 +161,8 @@ public class ToastTrigger : MonoBehaviour
     // public + 인자 없음 → UnityEvent(대사 onFinished, 레버 등)에서 바로 연결 가능
     public void Show()
     {
+        if (retired) return;
+        if (soulOnly && !(SoulOk && playerColliders > 0)) return;   // 영혼 상태로 영역 안에 있을 때만
         ToastMessage toast = ToastMessage.Get(channel);
         if (toast == null)
         {
@@ -119,7 +173,7 @@ public class ToastTrigger : MonoBehaviour
         Transform target = anchor == ToastAnchor.World
             ? (followTarget != null ? followTarget : transform)
             : null;                            // null이면 화면 고정
-        toast.Show(this, icons, framesPerSecond, message, target, worldOffset);
+        toast.Show(this, icons, framesPerSecond, message, target, worldOffset, screenOffset, showBackground, iconHeight);
 
         shown = true;
         visible = true;
@@ -131,6 +185,15 @@ public class ToastTrigger : MonoBehaviour
         ToastMessage toast = ToastMessage.Get(channel);
         if (toast != null) toast.Hide(this);
         visible = false;
+    }
+
+    // seconds초 뒤에 지우고, 그 뒤로는 다시 띄우지 않음. 처음 부른 것만 유효 (예: 레버 On Activated → DismissAfter(3))
+    public void DismissAfter(float seconds)
+    {
+        if (retired) return;
+        retired = true;
+        showTimer = -1f;
+        hideTimer = Mathf.Max(0f, seconds);
     }
 
     bool Has(ToastDismiss flag) => (dismissWhen & flag) != 0;
@@ -196,7 +259,7 @@ public class ToastTrigger : MonoBehaviour
 
     void OnValidate()
     {
-        if (dismissWhen == ToastDismiss.None)
+        if (dismissWhen == ToastDismiss.None && dismissOnLever == null)
             Debug.LogWarning($"[ToastTrigger] {name}: 사라지는 조건이 없습니다. Hide()를 직접 호출하지 않으면 계속 떠 있습니다.", this);
         if (Has(ToastDismiss.KeyPress) && (dismissKeys == null || dismissKeys.Length == 0))
             Debug.LogWarning($"[ToastTrigger] {name}: KeyPress 조건에 키가 지정되지 않았습니다.", this);

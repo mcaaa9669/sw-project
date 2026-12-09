@@ -60,6 +60,7 @@ public sealed class StageViewController : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private Transform background;
     [SerializeField] private GameObject soulVignette;
+    [SerializeField] private RespawnPoint suppressVignetteAfterCheckpoint;
     [SerializeField] private SoulWorldController soulWorldController;
     [SerializeField] private GameHUD gameHUD;
     [SerializeField] private Transform[] zoomScaledLayers = Array.Empty<Transform>();
@@ -291,6 +292,10 @@ public sealed class StageViewController : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (suppressVignetteAfterCheckpoint != null && suppressVignetteAfterCheckpoint.IsActivated &&
+            soulVignette != null && soulVignette.activeSelf)
+            soulVignette.SetActive(false);
+
         if (currentView < 0)
             return;
 

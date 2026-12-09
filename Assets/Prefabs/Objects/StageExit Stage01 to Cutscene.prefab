@@ -97,6 +97,7 @@ MonoBehaviour:
   showCoinSummary: 1
   coinIcon: {fileID: -6301429047446442448, guid: 0018169bfc5593641a0f69df83ab2f66, type: 3}
   coinFont: {fileID: 11400000, guid: fad64110f1d9ca84583c07a6dc535164, type: 2}
+  coinTotal: 8
   coinSummaryDuration: 1.2
   coinSummaryFade: 0.5
   coinSummaryFadeOut: 1
