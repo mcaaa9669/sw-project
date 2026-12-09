@@ -318,7 +318,7 @@ public class Shell : MonoBehaviour
             position.x = conveyorSeat.position.x + staticSpikeContactOffset.x;
             position.z = conveyorSeat.position.z + staticSpikeContactOffset.z;
         }
-        if (conveyor != null && conveyor.HasSolidBody && bodyCollider != null &&
+        if (conveyor != null && conveyor.HasSolidBody && !conveyor.ShellsIgnoreWalls && bodyCollider != null &&
             IsConveyorPoseBlocked(conveyor, position, rotation, scale))
             return false;
 
