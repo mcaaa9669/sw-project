@@ -7,8 +7,9 @@ public class Hazard : MonoBehaviour
     [SerializeField] private bool stickShellToSaw;
     [SerializeField] private bool stickShellToSpike;
     [SerializeField] private Transform shellSeat;
-    [Tooltip("켜면 시체(shell)가 닿았을 때 시체가 사라지고, 살아 있는 플레이어는 이 사망 종류로 죽어 바로 영혼세계로 넘어감 (불 등)")]
+    [Tooltip("켜면 시체(shell)가 닿았을 때 시체가 사라짐 (불 등)")]
     [SerializeField] private bool burnShells;
+    [Tooltip("켜면 시체가 탈 때 살아 있는 플레이어도 이 사망 종류로 죽음. 끄면 시체만 사라짐 (fire 프리팹은 꺼져 있음)")]
     [SerializeField] private bool killPlayerWhenBurningShell = true;
 
     public void SetLethal(bool active)

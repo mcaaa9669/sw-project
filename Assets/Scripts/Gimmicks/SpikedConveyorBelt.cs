@@ -29,10 +29,13 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     TilemapCollider2D releasedShellFloor;
     [SerializeField, Range(1f, 1.5f), Tooltip("Local height of shells caught on this belt. On its side, this becomes extra width.")]
     float attachedShellHeightScale = 1f;
+    [SerializeField, Tooltip("켜면 붙은 시체가 근처 바닥/벽에 겹쳐도 떨어지지 않고 롤러를 돌아 계속 따라감 (벨트 끝 바로 옆에 바닥이 있을 때)")]
+    bool shellsIgnoreWalls;
 
     public float AttachedShellHeightScale => attachedShellHeightScale;
     public bool AreSpikesRetracting => retractSpikes;
     public bool HasSolidBody => solidBody;
+    internal bool ShellsIgnoreWalls => shellsIgnoreWalls;
     // Shells on this belt may overlap the belt they were caught from (the belts sit close together).
     internal bool IgnoresForShellPose(Transform other)
     {
