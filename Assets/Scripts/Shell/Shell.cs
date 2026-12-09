@@ -121,9 +121,13 @@ public class Shell : MonoBehaviour
     internal bool IsOnConveyorTread =>
         releasedFromConveyor != null && releasedFromConveyor.IsOnTread(bodyCollider);
 
-    internal bool TryReattachToConveyor(SpikedConveyorBelt belt, Transform tooth)
+    internal bool WasReleasedFrom(SpikedConveyorBelt belt) =>
+        belt != null && !attachedToSpikeSeat && releasedFromConveyor == belt;
+
+    // releasedFrom: 다른 벨트에서 풀려난 shell을 이 벨트로 옮길 때 그 벨트 (null이면 같은 벨트에 다시 붙음)
+    internal bool TryReattachToConveyor(SpikedConveyorBelt belt, Transform tooth, SpikedConveyorBelt releasedFrom = null)
     {
-        if (!CanReattachTo(belt))
+        if (!(releasedFrom != null ? WasReleasedFrom(releasedFrom) : CanReattachTo(belt)))
             return false;
 
         Transform seat = tooth.GetChild(0);

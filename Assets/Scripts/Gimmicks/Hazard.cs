@@ -7,6 +7,8 @@ public class Hazard : MonoBehaviour
     [SerializeField] private bool stickShellToSaw;
     [SerializeField] private bool stickShellToSpike;
     [SerializeField] private Transform shellSeat;
+    [Tooltip("켜면 시체(shell)가 닿았을 때 시체가 사라지고, 살아 있는 플레이어는 이 사망 종류로 죽어 바로 영혼세계로 넘어감 (불 등)")]
+    [SerializeField] private bool burnShells;
 
     public void SetLethal(bool active)
     {
@@ -21,12 +23,34 @@ public class Hazard : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (TryBurnShell(other)) return;
         TryKill(other);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
+        if (TryBurnShell(collision.collider)) return;
         TryKill(collision.collider, collision.contactCount > 0 ? collision.GetContact(0).point : null);
+    }
+
+    // 시체가 닿으면 시체를 없애고, 살아 있는 플레이어를 같은 사망 종류로 죽임 (불 → 시체 없이 바로 영혼세계)
+    bool TryBurnShell(Collider2D other)
+    {
+        if (!burnShells || !isActive || other == null)
+            return false;
+
+        Shell shell = other.attachedRigidbody != null
+            ? other.attachedRigidbody.GetComponent<Shell>()
+            : other.GetComponentInParent<Shell>();
+        if (shell == null)
+            return false;
+
+        Destroy(shell.gameObject);
+
+        PlayerController player = FindFirstObjectByType<PlayerController>();
+        if (player != null && !player.IsDead && !player.IsSoul)
+            player.Kill(deathType);
+        return true;
     }
 
     internal void ResolveEmergingSpikeContact(Collider2D other)
