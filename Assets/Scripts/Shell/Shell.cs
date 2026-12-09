@@ -352,7 +352,7 @@ public class Shell : MonoBehaviour
             Physics2D.BoxCast(from, size, transform.eulerAngles.z, direction, filter,
                 conveyorMoveHits, travel.magnitude);
             foreach (RaycastHit2D hit in conveyorMoveHits)
-                if (!hit.collider.transform.IsChildOf(belt.transform) &&
+                if (!belt.IgnoresForShellPose(hit.collider.transform) &&
                     Vector2.Dot(hit.normal, direction) < -0.01f)
                     return true;
         }
@@ -360,7 +360,7 @@ public class Shell : MonoBehaviour
         // Check the destination too because the shell can rotate around the rollers.
         Physics2D.OverlapBox(to, size, rotation.eulerAngles.z, filter, conveyorPoseHits);
         foreach (Collider2D hit in conveyorPoseHits)
-            if (!hit.transform.IsChildOf(belt.transform))
+            if (!belt.IgnoresForShellPose(hit.transform))
                 return true;
         return false;
     }
