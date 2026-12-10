@@ -49,6 +49,7 @@ public sealed class StageViewController : MonoBehaviour
         [Tooltip("Drains to restore silently before respawning into a saved section.")]
         public PoisonLower[] drainedOnResume = Array.Empty<PoisonLower>();
         public BoxCollider2D leftExitBarrier;
+        public bool keepLeftExitBarrierPosition;
         public bool tightenLeftExitBarrierAfterEntry;
         public GameObject disableOnEntry;
         [Min(0.01f)] public float orthographicSize;
@@ -295,6 +296,11 @@ public sealed class StageViewController : MonoBehaviour
         BoxCollider2D barrier = view.leftExitBarrier;
         if (barrier == null)
             return;
+        if (view.keepLeftExitBarrierPosition)
+        {
+            barrier.enabled = true;
+            return;
+        }
 
         float size = view.orthographicSize > 0f ? view.orthographicSize : sceneSize;
         Vector2 center = GetStageCenter(view);

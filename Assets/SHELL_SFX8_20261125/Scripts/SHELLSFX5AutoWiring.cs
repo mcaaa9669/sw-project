@@ -122,7 +122,7 @@ public sealed class SHELLSFX5AutoWiring : MonoBehaviour
             source.loop = true;
             source.spatialBlend = 0f;
             source.volume = 0f;
-            bool rockDrive = SHELLStage02Feedback.AppliesTo(platform) && platform.GetComponent<RockPlatform>() != null;
+            bool rockDrive = SHELLStage02Feedback.AppliesTo(platform) && (platform.UseRockDriveSound || platform.GetComponent<RockPlatform>() != null);
             source.clip = (rockDrive ? Resources.Load<AudioClip>("SHELL_SFX/" + SHELLStage02Feedback.RockDrive) : null)
                 ?? SHELLSFX8.Clip(SHELLSFX8.PlatformMove);
             platformSources.Add(platform, source);
