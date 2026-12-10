@@ -265,6 +265,28 @@ public class Shell : MonoBehaviour
         }
     }
 
+    internal void ReleaseFromRetractingSpike(Transform seat)
+    {
+        if (!attachedToSpikeSeat || conveyor != null || conveyorSeat != seat)
+            return;
+        attachedToSpikeSeat = false;
+        conveyorSeat = null;
+        preserveTransferPose = false;
+        IsTurningOnConveyor = false;
+        ConveyorVelocity = Vector2.zero;
+        transform.SetParent(null, true);
+        if (bodyCollider != null) bodyCollider.isTrigger = false;
+        rb.freezeRotation = frozeRotationBeforeAttachment;
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        if (WorldStateManager.Instance != null)
+            WorldStateManager.Instance.ResumeReleasedShell(rb);
+        else
+            rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.WakeUp();
+    }
+
     void ReleaseFromFlippingPlatform()
     {
         // Once the spike face turns sideways/downward it can no longer hold a shell.

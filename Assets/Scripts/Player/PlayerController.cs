@@ -323,7 +323,12 @@ public class PlayerController : MonoBehaviour, IKillable
         // (세로 비교는 전부 g를 곱해 "플레이어 기준 위쪽"으로 계산)
         bool keptLoopSupport = carryByDisplacement && groundPlatform == previousPlatform &&
             velocity.y * g <= Mathf.Max(previousPlatformVerticalSpeed * g, groundVelocity.y * g) + 0.1f;
-        if (keptLoopSupport || (grounded && groundVelocity.y != 0f &&
+        // A vertical lift stopping at its endpoint must also remove the upward
+        // velocity it supplied last step. Faster player jumps remain independent.
+        bool keptLiftSupport = grounded && groundPlatform != null && !groundPlatform.IsLoop &&
+            groundPlatform == previousPlatform && !inPoison &&
+            velocity.y * g <= Mathf.Max(previousPlatformVerticalSpeed * g, groundVelocity.y * g) + 0.1f;
+        if (keptLoopSupport || keptLiftSupport || (grounded && groundVelocity.y != 0f &&
             velocity.y * g <= groundVelocity.y * g + 0.5f))
         {
             velocity.y = groundVelocity.y;

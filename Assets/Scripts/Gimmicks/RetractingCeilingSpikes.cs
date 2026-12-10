@@ -7,6 +7,9 @@ public sealed class RetractingCeilingSpikes : MonoBehaviour
     [SerializeField, Min(0.01f)] float travelTime = 0.22f;
     [SerializeField] bool startsExtended;
     [SerializeField] bool attachShells = true;
+    [SerializeField] bool hangShellsUpsideDown;
+    [SerializeField] bool releaseShellsOnRetraction;
+    Transform[] shellSeats;
     [SerializeField] RetractingCeilingSpikes oppositeSpikes;
 
     Vector3[] exposedPositions;
@@ -20,6 +23,7 @@ public sealed class RetractingCeilingSpikes : MonoBehaviour
     {
         extended = startsExtended;
         extension = startsExtended ? 1f : 0f;
+        shellSeats = new Transform[spikes.Length];
         exposedPositions = new Vector3[spikes.Length];
         renderers = new SpriteRenderer[spikes.Length];
         exposedSortingOrders = new int[spikes.Length];
@@ -35,6 +39,9 @@ public sealed class RetractingCeilingSpikes : MonoBehaviour
                 var seat = new GameObject("Shell Seat").transform;
                 seat.SetParent(spikes[i], false);
                 seat.localPosition = Vector3.up * 0.15f;
+                if (hangShellsUpsideDown)
+                    seat.rotation = Quaternion.Euler(0f, 0f, 180f);
+                shellSeats[i] = seat;
                 spikes[i].GetComponent<Hazard>().SetSpikeShellSeat(seat);
             }
         }
@@ -51,6 +58,14 @@ public sealed class RetractingCeilingSpikes : MonoBehaviour
 
     void SetTarget(bool value)
     {
+        // The hazard collider becomes inactive as soon as retraction starts.
+        // Release only shells held by this bank, before moving its attachment seats.
+        if (!value && extended && releaseShellsOnRetraction)
+        {
+            foreach (Shell shell in FindObjectsByType<Shell>(FindObjectsSortMode.None))
+                foreach (Transform seat in shellSeats)
+                    if (seat != null) shell.ReleaseFromRetractingSpike(seat);
+        }
         extended = value;
         ApplyPose();
     }
