@@ -64561,7 +64561,7 @@ MonoBehaviour:
     enableSoulWorld: 1
     soulWorldTimeOverride: 13
     startWhenPastCheckpoint: {fileID: 1722171926}
-    saveEntry: {fileID: 0}
+    saveEntry: {fileID: 1722171926}
     drainedOnResume: []
     leftExitBarrier: {fileID: 1391776319}
     keepLeftExitBarrierPosition: 0
