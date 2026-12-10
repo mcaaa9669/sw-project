@@ -377,7 +377,11 @@ public class TitleSaveMenu : MonoBehaviour
         scroll.horizontal = false;
         scroll.vertical = saves.Length > VisibleRows;
         scroll.movementType = ScrollRect.MovementType.Clamped;
-        scroll.scrollSensitivity = RowHeight;
+        // 휠 한 칸 = 한 줄. 입력 모듈이 휠 한 칸을 scrollDeltaPerTick(기본 6)으로 보내므로 그만큼 나눈다.
+        float perTick = EventSystem.current != null &&
+            EventSystem.current.currentInputModule is UnityEngine.InputSystem.UI.InputSystemUIInputModule module
+            ? module.scrollDeltaPerTick : 1f;
+        scroll.scrollSensitivity = (RowHeight + RowSpacing) / Mathf.Max(perTick, 0.0001f);
         if (scroll.vertical)
             AddScrollbar(scroll, contentRect);
         return contentRect;

@@ -63566,7 +63566,7 @@ MonoBehaviour:
     enableSoulWorld: 1
     soulWorldTimeOverride: 13
     startWhenPastCheckpoint: {fileID: 1722171926}
-    saveEntry: {fileID: 0}
+    saveEntry: {fileID: 1722171926}
     leftExitBarrier: {fileID: 1391776319}
     tightenLeftExitBarrierAfterEntry: 1
     disableOnEntry: {fileID: 0}
