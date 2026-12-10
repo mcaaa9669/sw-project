@@ -35,6 +35,18 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
     [SerializeField, Tooltip("켜면 붙은 시체가 근처 바닥/벽에 겹쳐도 떨어지지 않고 롤러를 돌아 계속 따라감 (벨트 끝 바로 옆에 바닥이 있을 때)")]
     bool shellsIgnoreWalls;
 
+    [Header("점프 관성")]
+    [SerializeField, Tooltip("켜면 이 벨트의 시체에서 점프할 때 시체가 움직이는 속도를 이어받음. 롤러를 도는 시체도 밟고 뛸 수 있음")]
+    bool inheritJumpMomentum;
+    [SerializeField, Range(0f, 1f), Tooltip("롤러를 도는 시체의 실제 접선 속도에 곱하는 배율 (실제 값은 약 15로 너무 큼)")]
+    float turnLaunchScale = 0.25f;
+    [SerializeField, Min(0f), Tooltip("롤러에서 받는 속도의 최대 크기")]
+    float maxTurnLaunchSpeed = 4f;
+
+    internal bool InheritJumpMomentum => inheritJumpMomentum;
+    internal float TurnLaunchScale => turnLaunchScale;
+    internal float MaxTurnLaunchSpeed => maxTurnLaunchSpeed;
+
     public float AttachedShellHeightScale => attachedShellHeightScale;
     public bool AreSpikesRetracting => retractSpikes;
     public bool HasSolidBody => solidBody;
