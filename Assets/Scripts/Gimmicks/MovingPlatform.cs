@@ -65,6 +65,11 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     [SerializeField, Tooltip("이 발판의 이동 효과음만 끕니다. 이동과 시각 효과는 유지됩니다.")]
     bool muteMotionSound;
     internal bool MuteMotionSound => muteMotionSound;
+    [SerializeField] bool useRockDriveSound;
+    internal bool UseRockDriveSound => useRockDriveSound;
+    [SerializeField] AudioClip activationSound;
+    [SerializeField, Range(0f, 1f)] float activationSoundVolume = 0.8f;
+    AudioSource activationSoundSource;
     [SerializeField] bool suppressMotionVisualEffects;
     internal bool SuppressMotionVisualEffects => suppressMotionVisualEffects;
     internal bool FeedbackMoving => moving;
@@ -160,7 +165,13 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     }
 
     // 레버 등에서 연결
-    public void StartMoving() => moving = true;
+    public void StartMoving()
+    {
+        bool starting = !moving;
+        moving = true;
+        if (starting && activationSound != null)
+            SHELLSFX8.PlayAttached(this, activationSound, activationSoundVolume, ref activationSoundSource);
+    }
     public void StopMoving() => moving = false;
 
     // 경로를 화면에 그릴 때 사용 (마커 위치, 월드 좌표)
