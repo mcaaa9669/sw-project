@@ -76,6 +76,9 @@ public class PlayerController : MonoBehaviour, IKillable
     Vector2 groundVelocity;     // 밟고 있는 이동 발판의 속도
     Vector2 lastGroundVelocity; // 직전 물리 프레임에 맞춰 준 발판 속도 (방향이 꺾일 때 비교용)
     bool onMovingPlatform;      // 이동 발판을 밟고 있는지
+    float launchCarryX;           // 점프 때 이어받은 수평 속도 (착지/벽에서 해제)
+    Vector2 turnLaunchVelocity;   // 롤러를 도는 시체를 밟은 순간의 속도 (배율 적용)
+    float turnLaunchTimer;        // 밟은 뒤 이 시간 안에 점프하면 위 속도를 받음
 
     // ===== 톱니에 붙은 시체 위에 고정 =====
     // 조작이 없으면 밟고 있는 시체의 "그 자리"에 발이 붙은 것처럼 같이 움직임
@@ -263,6 +266,12 @@ public class PlayerController : MonoBehaviour, IKillable
 
             wasFalling = false;
         }
+        // 올라가는 중(점프 직후 접촉)이 아니라 실제로 내려앉았을 때만 점프 관성 해제
+        if (grounded && (rb.linearVelocity.y - groundVelocity.y) * g <= 0.01f)
+        {
+            launchCarryX = 0f;
+            turnLaunchTimer = 0f;
+        }
         previousGroundedShell = groundedShell;
 
         bool inPoison = poisonSwim != null
@@ -300,6 +309,9 @@ public class PlayerController : MonoBehaviour, IKillable
         if (wallBlocked)
             targetSpeed = 0f;
 
+        if (launchCarryX != 0f && IsWallAhead(Mathf.Sign(launchCarryX)))
+            launchCarryX = 0f;
+
         if (wallBlocked != wasWallBlocked)
         {
             Debug.Log(
@@ -313,8 +325,10 @@ public class PlayerController : MonoBehaviour, IKillable
 
         Vector2 velocity = rb.linearVelocity;
         bool carryByDisplacement = groundPlatform != null && groundPlatform.IsLoop && !inPoison;
+        // 바닥: 발판 속도 / 공중: 컨베이어 시체에서 점프할 때 이어받은 속도
+        float carryX = carryByDisplacement ? 0f : (grounded ? groundVelocity.x : launchCarryX);
         if (!onBelt || inputX != 0f)
-            velocity.x = targetSpeed + (carryByDisplacement ? 0f : groundVelocity.x);
+            velocity.x = targetSpeed + carryX;
 
         // 이동 발판 위에서는 세로 속도를 발판에 맞춤 (덜그럭거림 방지)
         // 점프해서 발판보다 빠르게 올라가는 중이면 건드리지 않음
@@ -354,6 +368,7 @@ public class PlayerController : MonoBehaviour, IKillable
 
         // 바닥에 있으면 타이머를 채우고, 공중이면 줄임
         // 올라가는 중(점프 직후)의 접촉은 바닥으로 치지 않음 → 이단 점프 방지
+        turnLaunchTimer = Mathf.Max(0f, turnLaunchTimer - Time.fixedDeltaTime);
         float jumpSupportSpeed = groundVelocity.y;
         if (groundedShell != null && groundSawShell == null &&
             groundedShell.TryGetComponent(out Rigidbody2D shellBody))
@@ -382,7 +397,18 @@ public class PlayerController : MonoBehaviour, IKillable
             rideShell = null;
             rideGraceTimer = 0f;
 
-            velocity.y = jumpForce * g;
+            // 받을 속도: 롤러를 도는 시체 > 직선 구간 시체 > 없음
+            Vector2 launch = Vector2.zero;
+            if (turnLaunchTimer > 0f)
+                launch = turnLaunchVelocity;
+            else if (groundedShell != null && groundedShell.InheritsJumpMomentum)
+                launch = new Vector2(groundVelocity.x, 0f);
+            turnLaunchTimer = 0f;
+
+            launchCarryX = launch.x;
+            if (launch != Vector2.zero)
+                velocity.x = targetSpeed + launch.x;
+            velocity.y = jumpForce * g + launch.y;
             SHELLSoundAuto.PlayJump(spiritJump: isSoul && (gameObject.scene.name is "Stage01" or "Stage02"));
             jumpBufferTimer = 0f;
             coyoteTimer = 0f;   // 한 번 쓰면 바로 소모
@@ -543,7 +569,9 @@ public class PlayerController : MonoBehaviour, IKillable
 
             // On a solid belt the shell temporarily becomes a trigger near the roller.
             // Allow a jump from its upper face without restoring rotating contact forces.
-            bool canJumpDuringTurn = shell.IsTurningOnConveyor && shell.AllowsJumpDuringConveyorTurn;
+            // solidBody 벨트, 또는 점프 관성이 켜진 벨트는 도는 시체의 윗면에서 점프 허용
+            bool canJumpDuringTurn = shell.IsTurningOnConveyor &&
+                (shell.AllowsJumpDuringConveyorTurn || shell.InheritsJumpMomentum);
             if ((floor.isTrigger && !canJumpDuringTurn) ||
                 Mathf.Abs(floor.transform.up.y) < (canJumpDuringTurn ? 0.87f : 0.98f))
                 continue;
@@ -564,7 +592,15 @@ public class PlayerController : MonoBehaviour, IKillable
             float supportSpeed = shell.IsAttachedToConveyor ? shell.ConveyorVelocity.y
                 : body != null ? body.GetPointVelocity(surface).y : 0f;
             if ((rb.linearVelocity.y - supportSpeed) * gravity <= riseTolerance)
+            {
+                // 도는 시체를 밟은 순간의 발밑 속도를 기억 (코요테 시간 동안 유효)
+                if (shell.IsTurningOnConveyor && shell.InheritsJumpMomentum)
+                {
+                    turnLaunchVelocity = shell.GetTurnLaunchVelocity(surface);
+                    turnLaunchTimer = Mathf.Max(coyoteTime, 0.15f);
+                }
                 return true;
+            }
         }
 
         return false;
@@ -967,6 +1003,8 @@ public class PlayerController : MonoBehaviour, IKillable
         jumpRequested = false;
         jumpBufferTimer = 0f;
         coyoteTimer = 0f;
+        launchCarryX = 0f;
+        turnLaunchTimer = 0f;
 
         rb.linearVelocity = Vector2.zero;
 
@@ -1216,6 +1254,8 @@ public class PlayerController : MonoBehaviour, IKillable
         jumpRequested = false;
         jumpBufferTimer = 0f;
         coyoteTimer = 0f;
+        launchCarryX = 0f;
+        turnLaunchTimer = 0f;
 
         if (resetGravityOnRevive)
             SetGravityFlipped(false);
