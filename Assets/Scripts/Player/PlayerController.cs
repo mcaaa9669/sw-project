@@ -995,7 +995,6 @@ public class PlayerController : MonoBehaviour, IKillable
         }
         else if (canUseSoulWorld && ShouldEnterSoulWorldWithoutShell(deathType))
         {
-            // Keep shell-free deaths in section 1-7 at the actual death position.
             transform.position = GetShelllessSoulStartPosition(deathType);
             rb.linearVelocity = Vector2.zero;
             BecomeSoul(null);
@@ -1013,7 +1012,7 @@ public class PlayerController : MonoBehaviour, IKillable
         }
     }
 
-    // 시체(shell) 없이 리스폰 포인트에서 영혼으로 시작하는 사망 (낭떠러지, 화염)
+    // 셸을 남기지 않는 사망 유형 (낭떠러지, 화염)
     static bool IsNoShellDeath(DeathType deathType) =>
         deathType == DeathType.Fall || deathType == DeathType.Fire;
 
@@ -1028,7 +1027,9 @@ public class PlayerController : MonoBehaviour, IKillable
                     ((gameObject.scene.name == "Stage01" &&
                       (view.CurrentSection == "1-7" ||
                        (view.CurrentSection == "1-8" && deathType == DeathType.Fire))) ||
-                     (gameObject.scene.name == "Stage02" && view.CurrentSection == "2-2")))
+                     (gameObject.scene.name == "Stage02" &&
+                      (view.CurrentSection == "2-2" ||
+                       (view.CurrentSection == "2-3" && deathType == DeathType.Fire)))))
                     return transform.position;
             }
         }
