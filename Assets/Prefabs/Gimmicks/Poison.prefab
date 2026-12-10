@@ -124,6 +124,7 @@ MonoBehaviour:
   stickShellToSpike: 0
   shellSeat: {fileID: 0}
   burnShells: 0
+  killPlayerWhenBurningShell: 1
 --- !u!1001 &2763711574036998072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -291,3 +292,4 @@ MonoBehaviour:
   stickShellToSpike: 0
   shellSeat: {fileID: 0}
   burnShells: 0
+  killPlayerWhenBurningShell: 1

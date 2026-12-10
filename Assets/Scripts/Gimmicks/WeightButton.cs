@@ -26,6 +26,9 @@ public class WeightButton : MonoBehaviour
     [SerializeField] private AudioClip pressFollowupSound;
     [SerializeField] private AudioClip pressCueSound;
 
+    [SerializeField] bool suppressVisualEffects;
+    internal bool SuppressVisualEffects => suppressVisualEffects;
+
     internal bool OverridesPressureSound => pressFollowupSound != null || pressCueSound != null;
     [SerializeField] private bool holdShellOnPlate;
     [SerializeField] private bool soulOnly;
@@ -124,8 +127,7 @@ public class WeightButton : MonoBehaviour
         if (platformWhilePressed != null && platformWhilePressed.activeSelf != shouldBePressed)
         {
             platformWhilePressed.SetActive(shouldBePressed);
-            if (shouldBePressed)
-                SHELLGimmickVFX.PlayPlatformReveal(platformWhilePressed);
+            // Pressing a plate changes the target without adding reveal particles.
         }
     }
 

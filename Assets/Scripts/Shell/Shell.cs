@@ -7,6 +7,14 @@ using System.Collections.Generic;
 [DefaultExecutionOrder(-90)]
 public class Shell : MonoBehaviour
 {
+    bool burning;
+    internal bool TryBeginBurning()
+    {
+        if (burning) return false;
+        burning = true;
+        return true;
+    }
+
     Rigidbody2D rb;
     Transform conveyorSeat;
     SpikedConveyorBelt conveyor;
@@ -20,6 +28,8 @@ public class Shell : MonoBehaviour
     Vector3 staticSpikeContactOffset;
     bool frozeRotationBeforeAttachment;
     Vector3 scaleBeforeConveyor;
+    bool preserveTransferPose;
+    Quaternion transferRotation;
 
     public bool IsAttachedToConveyor => conveyor != null && conveyorSeat != null;
     internal bool AllowsJumpDuringConveyorTurn => IsAttachedToConveyor && conveyor.HasSolidBody;
@@ -133,8 +143,9 @@ public class Shell : MonoBehaviour
         Transform seat = tooth.GetChild(0);
         Vector3 attachedScale = transform.lossyScale;
         attachedScale.y *= belt.AttachedShellHeightScale;
-        Vector3 position = GetConveyorSeatPosition(seat, attachedScale);
-        if (bodyCollider != null && IsConveyorPoseBlocked(belt, position, seat.rotation, attachedScale))
+        Quaternion rotation = belt.PreserveCaughtShellPose ? transform.rotation : seat.rotation;
+        Vector3 position = GetConveyorSeatPosition(seat, attachedScale, rotation);
+        if (bodyCollider != null && IsConveyorPoseBlocked(belt, position, rotation, attachedScale))
             return false;
 
         OnSpikeDeath(tooth, seat);
@@ -215,6 +226,13 @@ public class Shell : MonoBehaviour
         }
 
         conveyor = spikeAnchor.GetComponentInParent<SpikedConveyorBelt>();
+        preserveTransferPose = conveyor != null && conveyor.PreserveCaughtShellPose;
+        transferRotation = transform.rotation;
+        if (preserveTransferPose)
+        {
+            transform.SetParent(null, true);
+            rb.freezeRotation = true;
+        }
         if (conveyor == null)
         {
             // Retracting spikes share a height seat, not a single horizontal death spot.
@@ -277,6 +295,7 @@ public class Shell : MonoBehaviour
         }
 
         attachedToSpikeSeat = false;
+        preserveTransferPose = false;
         conveyor = null;
         conveyorSeat = null;
         IsTurningOnConveyor = false;
@@ -309,9 +328,9 @@ public class Shell : MonoBehaviour
 
     bool TryFollowConveyorSeat()
     {
-        Quaternion rotation = conveyorSeat.rotation;
+        Quaternion rotation = preserveTransferPose ? transferRotation : conveyorSeat.rotation;
         Vector3 scale = transform.lossyScale;
-        Vector3 position = GetConveyorSeatPosition(conveyorSeat, scale);
+        Vector3 position = GetConveyorSeatPosition(conveyorSeat, scale, rotation);
         if (conveyor == null)
         {
             // Correct only height; follow spike movement without centering every shell.
@@ -323,16 +342,30 @@ public class Shell : MonoBehaviour
             return false;
 
         transform.SetPositionAndRotation(position, rotation);
+        if (preserveTransferPose)
+        {
+            rb.rotation = transferRotation.eulerAngles.z;
+            rb.angularVelocity = 0f;
+        }
         return true;
     }
 
-    Vector3 GetConveyorSeatPosition(Transform seat, Vector3 scale)
+    Vector3 GetConveyorSeatPosition(Transform seat, Vector3 scale, Quaternion rotation)
     {
         if (bodyCollider == null)
             return seat.position;
 
-        Vector2 underside = bodyCollider.offset - Vector2.up * (bodyCollider.size.y * 0.5f);
-        return seat.position - seat.rotation * Vector3.Scale(underside, scale);
+        if (!preserveTransferPose && rotation == seat.rotation)
+        {
+            Vector2 underside = bodyCollider.offset - Vector2.up * (bodyCollider.size.y * 0.5f);
+            return seat.position - rotation * Vector3.Scale(underside, scale);
+        }
+
+        Vector3 center = Vector3.Scale(bodyCollider.offset, scale);
+        Vector3 halfSize = Vector3.Scale(bodyCollider.size, scale) * 0.5f;
+        Vector3 normal = Quaternion.Inverse(rotation) * seat.up;
+        float radius = Mathf.Abs(normal.x * halfSize.x) + Mathf.Abs(normal.y * halfSize.y);
+        return seat.position + seat.up * radius - rotation * center;
     }
 
     bool IsConveyorPoseBlocked(SpikedConveyorBelt belt, Vector3 position, Quaternion rotation, Vector3 scale)

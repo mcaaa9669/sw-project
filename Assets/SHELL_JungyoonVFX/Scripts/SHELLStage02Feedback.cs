@@ -13,6 +13,7 @@ public static class SHELLStage02Feedback
 
     public static void PlatformCharge(MovingPlatform platform, bool rock)
     {
+        if (platform.SuppressMotionVisualEffects) return;
         Color tint = rock ? new Color(1f, 0.64f, 0.34f) : new Color(0.51f, 0.91f, 1f);
         GameObject glow = Burst(platform, "MotionCharge", Edge(platform, false), rock ? 0.9f : 0.74f, tint);
         if (glow != null)
@@ -29,16 +30,22 @@ public static class SHELLStage02Feedback
         float tilt = Mathf.Clamp(direction.x * (starting ? -16f : 16f), -16f, 16f);
         Color? tint = rock && !starting ? new Color(1f, 0.66f, 0.38f) : null;
         bool flip = starting ? direction.y < -0.4f : direction.y > 0.4f;
-        Burst(platform, effect, edge, rock ? 0.9f : 0.74f, tint, flip, tilt);
-        Cue(sound, edge, rock ? 0.42f : 0.38f);
+        if (!platform.SuppressMotionVisualEffects)
+            Burst(platform, effect, edge, rock ? 0.9f : 0.74f, tint, flip, tilt);
+        bool customStartSound = starting && rock &&
+            platform.TryGetComponent(out RockPlatform lift) && lift.HasActivationSound;
+        if (!platform.MuteMotionSound && !customStartSound)
+            Cue(sound, edge, rock ? 0.42f : 0.38f);
     }
 
     public static void RockRattle(RockPlatform rock)
     {
         if (!AppliesTo(rock)) return;
         Vector3 edge = Edge(rock, false);
-        Burst(rock, "RockPulse", edge, 0.50f);
-        Cue("stage02_rock_rattle", edge, 0.34f);
+        if (!rock.TryGetComponent(out MovingPlatform platform) || !platform.SuppressMotionVisualEffects)
+            Burst(rock, "RockPulse", edge, 0.50f);
+        if (!rock.TryPlayBlockedSound())
+            Cue("stage02_rock_rattle", edge, 0.34f);
     }
 
     public static void PlayLeverSound(Lever lever, bool on)
@@ -61,7 +68,7 @@ public static class SHELLStage02Feedback
 
     public static void DrainBubbles(PoisonLower drain, Vector3 position)
     {
-        Burst(drain, "DrainBubbles", position, 0.58f);
+        // Drainage has no additional burst particles; native water FX are unchanged.
     }
 
     public static void SpiritReveal(SpiritOnlyRock rock)
@@ -96,9 +103,7 @@ public static class SHELLStage02Feedback
 
     public static void DrainFinished(PoisonLower drain, Vector3 position, AudioSource loop, bool playSound = true)
     {
-        GameObject finish = Burst(drain, "DrainFinish", position, 0.79f);
-        if (finish != null && loop != null && loop.isPlaying && loop.clip != null)
-            finish.AddComponent<SHELLStage02DrainTail>().FadeFrom(loop);
+        // No drain-finish visual burst. Preserve the selected completion audio.
         if (playSound) Cue("stage02_drain_finish", position, 0.29f);
     }
 

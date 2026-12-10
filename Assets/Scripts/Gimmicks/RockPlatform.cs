@@ -25,6 +25,28 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
     [SerializeField] PoisonLower requiredDrain;
     [SerializeField] Collider2D blockingSpiritBox;
 
+    [SerializeField] AudioClip blockedSound;
+    [SerializeField, Range(0f, 1f)] float blockedSoundVolume = 0.8f;
+    AudioSource blockedSoundSource;
+    [SerializeField] AudioClip activationSound;
+    [SerializeField, Range(0f, 1f)] float activationSoundVolume = 0.8f;
+    AudioSource activationSoundSource;
+    internal bool HasActivationSound => activationSound != null;
+
+    void PlayActivationSound()
+    {
+        if (activationSound == null) return;
+        if (blockedSoundSource != null) blockedSoundSource.Stop();
+        SHELLSFX8.PlayAttached(this, activationSound, activationSoundVolume, ref activationSoundSource);
+    }
+
+    internal bool TryPlayBlockedSound()
+    {
+        if (blockedSound == null) return false;
+        SHELLSFX8.PlayAttached(this, blockedSound, blockedSoundVolume, ref blockedSoundSource);
+        return true;
+    }
+
     MovingPlatform platform;
     bool pressureControlled;
     bool pressureHeld;
@@ -96,6 +118,7 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
                     rb.position = pressureRattleCenter;
                 state = State.Moving;
                 platform.StartMoving();
+                PlayActivationSound();
             }
             return;
         }
@@ -130,6 +153,7 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
             state = State.Moving;
             rb.position = platform.StartPosition;
             platform.StartMoving();
+            PlayActivationSound();
             return;
         }
 

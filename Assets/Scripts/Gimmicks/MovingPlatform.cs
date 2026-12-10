@@ -37,6 +37,11 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     [SerializeField] bool waitAtEveryPoint = false;
     [SerializeField] bool moveOnStart = true;               // 해제하면 레버 등으로 StartMoving() 호출 시 출발
     [SerializeField] bool stabilizeShellRiders;
+    [Tooltip("켜면 내려가는 길 바로 아래에 산 플레이어가 있을 때 멈춰서 기다림 (플레이어가 발판과 바닥 사이에 끼어 박히는 것 방지)")]
+    [SerializeField] bool waitForPlayerBelow;
+
+    const float PlayerBelowSkin = 0.05f;
+    static readonly RaycastHit2D[] belowHits = new RaycastHit2D[8];
 
     // 이번 물리 프레임의 이동 속도 (멈춰 있으면 0). PlayerController가 읽음
     public Vector2 Velocity { get; private set; }
@@ -57,6 +62,11 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
     bool rockDrive;
     bool chargePrimed;
     Vector2 feedbackDirection;
+    [SerializeField, Tooltip("이 발판의 이동 효과음만 끕니다. 이동과 시각 효과는 유지됩니다.")]
+    bool muteMotionSound;
+    internal bool MuteMotionSound => muteMotionSound;
+    [SerializeField] bool suppressMotionVisualEffects;
+    internal bool SuppressMotionVisualEffects => suppressMotionVisualEffects;
     internal bool FeedbackMoving => moving;
     internal Vector2 FeedbackDirection => feedbackDirection;
     Renderer feedbackRenderer;
@@ -183,6 +193,14 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
         Vector2 next = Vector2.MoveTowards(current, route[targetIndex], speed * Time.fixedDeltaTime);
         Vector2 delta = next - current;
 
+        if (waitForPlayerBelow && delta.y < 0f && LivingPlayerBelow(delta))
+        {
+            UpdateMotionFeedback(false);
+            if (stabilizeShellRiders)
+                SyncShellRiders(Vector2.zero);
+            return;
+        }
+
         Velocity = delta / Time.fixedDeltaTime;
         UpdateMotionFeedback(delta.sqrMagnitude > 0.00000001f);
         rb.MovePosition(next);
@@ -193,6 +211,20 @@ public class MovingPlatform : MonoBehaviour, IWorldPausable
 
         if (next == route[targetIndex])
             ArriveAtTarget();
+    }
+
+    // 이번에 움직일 만큼 발판 콜라이더를 미리 쓸어 보고, 그 길에 산 플레이어가 있으면 true
+    bool LivingPlayerBelow(Vector2 delta)
+    {
+        var filter = new ContactFilter2D { useTriggers = false };
+        int count = rb.Cast(delta.normalized, filter, belowHits, delta.magnitude + PlayerBelowSkin);
+        for (int i = 0; i < count; i++)
+        {
+            var player = belowHits[i].collider.GetComponentInParent<PlayerController>();
+            if (player != null && !player.IsDead && !player.IsSoul)
+                return true;
+        }
+        return false;
     }
 
     // 지점 도착: 다음 목표를 정하고, 필요하면 잠시 대기

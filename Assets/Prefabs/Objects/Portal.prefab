@@ -169,6 +169,7 @@ MonoBehaviour:
   destination: {fileID: 0}
   arriveOffset: {x: 0, y: 0}
   velocityMode: 1
+  activationSound: {fileID: 8300000, guid: 1b13b387b49f40329d28a5e4334be45f, type: 3}
   allowSoul: 1
   allowAlive: 1
   playInteractionAnimation: 1

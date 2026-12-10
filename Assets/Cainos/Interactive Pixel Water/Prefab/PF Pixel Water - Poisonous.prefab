@@ -4979,6 +4979,8 @@ MonoBehaviour:
   surfaceParticleConfigs:
   - particleSystem: {fileID: 1395738343115737824}
     emitMulPerUnit: 0.5
+  surfaceParticlesFollowWaterline: 0
+  surfaceParticleHeightOffset: 0.03
   inWaterParticleEnabled: 1
   inWaterParticleConfigs:
   - particleSystem: {fileID: 1620655540150052881}
