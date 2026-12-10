@@ -68,7 +68,7 @@ public static class SHELLStage02Feedback
 
     public static void DrainBubbles(PoisonLower drain, Vector3 position)
     {
-        Burst(drain, "DrainBubbles", position, 0.58f);
+        // Drainage has no additional burst particles; native water FX are unchanged.
     }
 
     public static void SpiritReveal(SpiritOnlyRock rock)
@@ -103,9 +103,7 @@ public static class SHELLStage02Feedback
 
     public static void DrainFinished(PoisonLower drain, Vector3 position, AudioSource loop, bool playSound = true)
     {
-        GameObject finish = drain.SuppressVisualEffects ? null : Burst(drain, "DrainFinish", position, 0.79f);
-        if (finish != null && loop != null && loop.isPlaying && loop.clip != null)
-            finish.AddComponent<SHELLStage02DrainTail>().FadeFrom(loop);
+        // No drain-finish visual burst. Preserve the selected completion audio.
         if (playSound) Cue("stage02_drain_finish", position, 0.29f);
     }
 

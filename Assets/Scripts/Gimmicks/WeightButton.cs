@@ -127,8 +127,7 @@ public class WeightButton : MonoBehaviour
         if (platformWhilePressed != null && platformWhilePressed.activeSelf != shouldBePressed)
         {
             platformWhilePressed.SetActive(shouldBePressed);
-            if (shouldBePressed)
-                SHELLGimmickVFX.PlayPlatformReveal(platformWhilePressed);
+            // Pressing a plate changes the target without adding reveal particles.
         }
     }
 

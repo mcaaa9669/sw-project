@@ -17,6 +17,12 @@ public sealed class StageViewController : MonoBehaviour
         [Min(0)] public int deathLimit;
         public ViewMode cameraMode;
         public Vector2 cameraCenter;
+        public bool useVerticalCameraBands;
+        [Min(0.1f)] public float verticalBandStep = 8f;
+        [Min(0.1f)] public float verticalBandThreshold = 4.5f;
+        public float verticalBandMinY;
+        public float verticalBandMaxY;
+        [Min(0f)] public float verticalBandTransitionDuration = 0.55f;
         public bool shiftCameraAtPlayerX;
         public float cameraShiftThresholdX;
         public float cameraShiftOffsetX;
@@ -43,6 +49,7 @@ public sealed class StageViewController : MonoBehaviour
         [Tooltip("Drains to restore silently before respawning into a saved section.")]
         public PoisonLower[] drainedOnResume = Array.Empty<PoisonLower>();
         public BoxCollider2D leftExitBarrier;
+        public bool keepLeftExitBarrierPosition;
         public bool tightenLeftExitBarrierAfterEntry;
         public GameObject disableOnEntry;
         [Min(0.01f)] public float orthographicSize;
@@ -82,6 +89,8 @@ public sealed class StageViewController : MonoBehaviour
     private float elapsed;
     private bool followingHeightOverride;
     private bool cameraShifted;
+    private float verticalBandY;
+    private bool verticalBandTransition;
 
     public string CurrentSaveSection =>
         currentView >= 0 && views[currentView].saveEntry != null ? views[currentView].name : null;
@@ -183,6 +192,8 @@ public sealed class StageViewController : MonoBehaviour
         currentView = index;
         View view = views[index];
         stageCenter = FindStageCenter(view.name);
+        verticalBandY = GetStageCenter(view).y;
+        verticalBandTransition = false;
         if (view.spiritBackground != null)
             view.spiritBackground.SetActive(true);
         UpdateHud(view, deferStageBadge);
@@ -285,6 +296,11 @@ public sealed class StageViewController : MonoBehaviour
         BoxCollider2D barrier = view.leftExitBarrier;
         if (barrier == null)
             return;
+        if (view.keepLeftExitBarrierPosition)
+        {
+            barrier.enabled = true;
+            return;
+        }
 
         float size = view.orthographicSize > 0f ? view.orthographicSize : sceneSize;
         Vector2 center = GetStageCenter(view);
@@ -300,6 +316,22 @@ public sealed class StageViewController : MonoBehaviour
         barrier.enabled = true;
     }
 
+    internal static float GetVerticalBandCenter(float centerY, float playerY,
+        float step, float threshold, float minimum, float maximum)
+    {
+        step = Mathf.Max(0.1f, step);
+        // The gap between upward/downward thresholds prevents boundary flicker.
+        threshold = Mathf.Max(step * 0.5f + 0.05f, threshold);
+        float low = Mathf.Min(minimum, maximum);
+        float high = Mathf.Max(minimum, maximum);
+        centerY = Mathf.Clamp(centerY, low, high);
+        while (playerY > centerY + threshold && centerY < high)
+            centerY = Mathf.Min(centerY + step, high);
+        while (playerY < centerY - threshold && centerY > low)
+            centerY = Mathf.Max(centerY - step, low);
+        return centerY;
+    }
+
     private void LateUpdate()
     {
         if (suppressVignetteAfterCheckpoint != null && suppressVignetteAfterCheckpoint.IsActivated &&
@@ -313,17 +345,26 @@ public sealed class StageViewController : MonoBehaviour
         if (view.tightenLeftExitBarrierAfterEntry)
             ActivateLeftExitBarrier(view, tightenOnly: true);
 
-        bool follow = ShouldFollowAtHeight(view);
-        bool shift = ShouldShiftCamera(view);
-        if (followingHeightOverride != follow || cameraShifted != shift)
+        bool bandChanged = false;
+        if (view.useVerticalCameraBands && player != null)
+        {
+            float nextBandY = GetVerticalBandCenter(verticalBandY, player.position.y,
+                view.verticalBandStep, view.verticalBandThreshold, view.verticalBandMinY, view.verticalBandMaxY);
+            bandChanged = !Mathf.Approximately(nextBandY, verticalBandY);
+            verticalBandY = nextBandY;
+        }
+        bool follow = !view.useVerticalCameraBands && ShouldFollowAtHeight(view);
+        bool shift = !view.useVerticalCameraBands && ShouldShiftCamera(view);
+        if (followingHeightOverride != follow || cameraShifted != shift || bandChanged)
         {
             followingHeightOverride = follow;
             cameraShifted = shift;
+            verticalBandTransition = bandChanged;
             BeginTransition();
         }
 
         elapsed += Time.deltaTime;
-        float duration = view.transitionDuration;
+        float duration = verticalBandTransition ? view.verticalBandTransitionDuration : view.transitionDuration;
         float t = duration > 0f ? Mathf.SmoothStep(0f, 1f, elapsed / duration) : 1f;
         UpdateView(t);
     }
@@ -332,7 +373,9 @@ public sealed class StageViewController : MonoBehaviour
     {
         View view = views[currentView];
         Vector2 cameraGoal = GetStageCenter(view);
-        if (followingHeightOverride)
+        if (view.useVerticalCameraBands)
+            cameraGoal.y = verticalBandY;
+        else if (followingHeightOverride)
             cameraGoal = view.useHeightCameraCenter ? view.heightCameraCenter : (Vector2)player.position;
         else if (view.cameraMode == ViewMode.FollowPlayer && player != null)
             cameraGoal += (Vector2)player.position;
