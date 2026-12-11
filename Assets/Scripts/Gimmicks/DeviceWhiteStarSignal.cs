@@ -82,7 +82,7 @@ internal sealed class DeviceWhiteStarFlight : MonoBehaviour
         device = owner;
         CacheTileDestination();
         destination = TargetPosition();
-        duration = Mathf.Clamp(Vector3.Distance(origin, destination) / 12f, 0.55f, 1.15f);
+        duration = Mathf.Clamp(Vector3.Distance(origin, destination) / 9.2f, 0.72f, 1.5f);
         head = MakeStar("Soft White Light");
         head.transform.position = origin;
         head.transform.localScale = Vector3.one * 0.16f;

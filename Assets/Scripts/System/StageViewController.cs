@@ -206,9 +206,7 @@ public sealed class StageViewController : MonoBehaviour
         ActivateLeftExitBarrier(view);
         if (view.disableOnEntry != null)
             view.disableOnEntry.SetActive(false);
-        if (view.disableAdditionalOnEntry != null)
-            foreach (GameObject target in view.disableAdditionalOnEntry)
-                if (target != null) target.SetActive(false);
+        KeepEntryTargetsDisabled(view);
         if (soulWorldController != null)
         {
             soulWorldController.SetStageTimeOverride(view.soulWorldTimeOverride);
@@ -336,6 +334,13 @@ public sealed class StageViewController : MonoBehaviour
         return centerY;
     }
 
+    private static void KeepEntryTargetsDisabled(View view)
+    {
+        if (view.disableAdditionalOnEntry == null) return;
+        foreach (GameObject target in view.disableAdditionalOnEntry)
+            if (target != null && target.activeSelf) target.SetActive(false);
+    }
+
     private void LateUpdate()
     {
         if (suppressVignetteAfterCheckpoint != null && suppressVignetteAfterCheckpoint.IsActivated &&
@@ -346,6 +351,7 @@ public sealed class StageViewController : MonoBehaviour
             return;
 
         View view = views[currentView];
+        KeepEntryTargetsDisabled(view);
         if (view.tightenLeftExitBarrierAfterEntry)
             ActivateLeftExitBarrier(view, tightenOnly: true);
 
