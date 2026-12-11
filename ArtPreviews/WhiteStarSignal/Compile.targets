@@ -1,0 +1,1 @@
+<Project><Target Name="WhiteStarSource" BeforeTargets="CoreCompile"><ItemGroup><Compile Include="$(MSBuildProjectDirectory)/Assets/Scripts/Gimmicks/DeviceWhiteStarSignal.cs" Condition="!$([System.String]::Copy('@(Compile)').Contains('DeviceWhiteStarSignal.cs'))" /></ItemGroup></Target></Project>
