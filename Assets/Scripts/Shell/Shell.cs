@@ -33,6 +33,12 @@ public class Shell : MonoBehaviour
 
     public bool IsAttachedToConveyor => conveyor != null && conveyorSeat != null;
     internal bool AllowsJumpDuringConveyorTurn => IsAttachedToConveyor && conveyor.HasSolidBody;
+    internal bool InheritsJumpMomentum => IsAttachedToConveyor && conveyor.InheritJumpMomentum;
+
+    // 직전 물리 프레임의 자세 (롤러를 도는 중에도 지점 속도를 구하기 위해)
+    Vector3 conveyorPosePosition;
+    Quaternion conveyorPoseRotation = Quaternion.identity;
+    bool hasConveyorPose;
     public bool IsTurningOnConveyor { get; private set; }
     public Vector2 ConveyorVelocity { get; private set; }
     [SerializeField, Min(0f)] float poisonHorizontalDamping = 8f;
@@ -74,6 +80,8 @@ public class Shell : MonoBehaviour
             if (conveyorSeat != null)
             {
                 Vector2 previousPosition = transform.position;
+                Vector3 previousPose = transform.position;
+                Quaternion previousRotation = transform.rotation;
                 UpdateConveyorSupport();
                 if (!TryFollowConveyorSeat())
                 {
@@ -83,6 +91,10 @@ public class Shell : MonoBehaviour
 
                 ConveyorVelocity = IsTurningOnConveyor ? Vector2.zero
                     : ((Vector2)transform.position - previousPosition) / Time.fixedDeltaTime;
+
+                conveyorPosePosition = previousPose;
+                conveyorPoseRotation = previousRotation;
+                hasConveyorPose = true;
             }
             else
                 Destroy(gameObject);
@@ -322,6 +334,7 @@ public class Shell : MonoBehaviour
         conveyorSeat = null;
         IsTurningOnConveyor = false;
         ConveyorVelocity = Vector2.zero;
+        hasConveyorPose = false;
 
         transform.localScale = scaleBeforeConveyor;
 
@@ -335,6 +348,27 @@ public class Shell : MonoBehaviour
             WorldStateManager.Instance.ResumeReleasedShell(rb);
         else
             rb.bodyType = RigidbodyType2D.Dynamic;
+    }
+
+    // 한 점의 실제 속도: 직전 프레임 자세와 지금 자세를 비교 (롤러를 도는 중이면 접선 속도)
+    internal Vector2 GetConveyorPointVelocity(Vector2 worldPoint)
+    {
+        if (!IsAttachedToConveyor || !hasConveyorPose)
+            return ConveyorVelocity;
+
+        Vector3 local = Quaternion.Inverse(transform.rotation) * ((Vector3)worldPoint - transform.position);
+        Vector3 previous = conveyorPosePosition + conveyorPoseRotation * local;
+        return ((Vector2)worldPoint - (Vector2)previous) / Time.fixedDeltaTime;
+    }
+
+    // 롤러를 도는 시체를 밟고 뛸 때 받는 속도: 방향은 실제대로, 크기는 벨트 설정으로 줄임
+    internal Vector2 GetTurnLaunchVelocity(Vector2 worldPoint)
+    {
+        if (!InheritsJumpMomentum)
+            return Vector2.zero;
+
+        Vector2 velocity = GetConveyorPointVelocity(worldPoint) * conveyor.TurnLaunchScale;
+        return Vector2.ClampMagnitude(velocity, conveyor.MaxTurnLaunchSpeed);
     }
 
     void UpdateConveyorSupport()
