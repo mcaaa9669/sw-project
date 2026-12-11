@@ -52,6 +52,7 @@ public sealed class StageViewController : MonoBehaviour
         public bool keepLeftExitBarrierPosition;
         public bool tightenLeftExitBarrierAfterEntry;
         public GameObject disableOnEntry;
+        public GameObject[] disableAdditionalOnEntry;
         [Min(0.01f)] public float orthographicSize;
         public ViewMode backgroundMode;
         public Vector2 backgroundCenter;
@@ -205,6 +206,9 @@ public sealed class StageViewController : MonoBehaviour
         ActivateLeftExitBarrier(view);
         if (view.disableOnEntry != null)
             view.disableOnEntry.SetActive(false);
+        if (view.disableAdditionalOnEntry != null)
+            foreach (GameObject target in view.disableAdditionalOnEntry)
+                if (target != null) target.SetActive(false);
         if (soulWorldController != null)
         {
             soulWorldController.SetStageTimeOverride(view.soulWorldTimeOverride);

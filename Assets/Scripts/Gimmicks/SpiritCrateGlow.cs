@@ -61,19 +61,25 @@ public sealed class SpiritCrateGlow : MonoBehaviour
             WorldStateManager.Instance.CurrentWorld == WorldType.Spirit;
         halo.enabled = spirit;
         float time = Time.time;
-        halo.color = new Color(0.4f, 0.92f, 1f, 0.08f + 0.07f * (0.5f + 0.5f * Mathf.Sin(time * 2.8f)));
+        halo.color = new Color(0.4f, 0.92f, 1f, 0.12f + 0.12f * (0.5f + 0.5f * Mathf.Sin(time * 2.8f)));
         Bounds bounds = body.bounds;
         for (int i = 0; i < glints.Length; i++)
         {
-            float phase = Mathf.Repeat(time / 1.7f + i * 0.2f, 1f);
-            float fade = Mathf.Pow(Mathf.Sin(phase * Mathf.PI), 3f);
+            // Different lifetimes and fresh surface positions prevent a rigid ring.
+            // Positions change only at zero brightness, so nothing visibly jumps.
+            float clock = time / (1.35f + i * 0.19f) + i * 0.231f;
+            float cycle = Mathf.Floor(clock);
+            float phase = Mathf.Repeat(clock, 1f);
+            float fade = Mathf.Pow(Mathf.Sin(phase * Mathf.PI), 2f);
             glints[i].enabled = spirit;
-            float angle = i * Mathf.PI * 2f / glints.Length;
-            Vector3 offset = new Vector3(Mathf.Cos(angle) * (bounds.extents.x + 0.06f),
-                Mathf.Sin(angle) * (bounds.extents.y + 0.05f) + phase * 0.12f, 0f);
+            float seed = i * 17.17f + cycle * 31.73f;
+            float x = Mathf.Repeat(Mathf.Sin(seed + 1.3f) * 437.13f, 1f) * 1.6f - 0.8f;
+            float y = Mathf.Repeat(Mathf.Sin(seed + 7.9f) * 291.71f, 1f) * 1.55f - 0.72f;
+            Vector3 offset = new Vector3(x * bounds.extents.x,
+                y * bounds.extents.y + Mathf.SmoothStep(0f, 0.08f, phase), 0f);
             glints[i].transform.position = bounds.center + offset;
-            glints[i].transform.localScale = Vector3.one * (0.055f + fade * 0.075f);
-            glints[i].color = new Color(0.7f, 0.98f, 1f, fade * 0.8f);
+            glints[i].transform.localScale = Vector3.one * (0.075f + fade * (0.12f + i * 0.012f));
+            glints[i].color = new Color(0.86f, 1f, 1f, fade);
         }
     }
 }
