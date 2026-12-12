@@ -180,6 +180,17 @@ public sealed class SpikedConveyorBelt : MonoBehaviour, IWorldPausable
         }
     }
 
+    internal Vector3 SignalOutlinePoint(int index, int steps)
+    {
+        bool left = index <= steps;
+        int step = left ? index : index - steps - 1;
+        float angle = ((left ? 90f : 270f) + 180f * step / steps) * Mathf.Deg2Rad;
+        float radius = RollerRadius + 0.035f;
+        float x = (left ? -1f : 1f) * builtLength * 0.5f + Mathf.Cos(angle) * radius;
+        float y = Mathf.Sin(angle) * radius * Mathf.Abs(transform.lossyScale.y);
+        return transform.position + transform.right * x + transform.up * y;
+    }
+
     public void SetDirectionReversed(bool value)
     {
         reversed = value;

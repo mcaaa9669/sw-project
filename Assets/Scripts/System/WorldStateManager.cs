@@ -46,7 +46,10 @@ public class WorldStateManager : MonoBehaviour
     {
         public SpriteRenderer renderer;
         public Sprite spiritSprite;
+        public bool applySpiritTint;
+        public Color spiritTint = Color.white;
         [NonSerialized] public Sprite realSprite;
+        [NonSerialized] public Color realTint;
     }
 
     [SerializeField] private BackgroundLayer[] backgroundLayers = Array.Empty<BackgroundLayer>();
@@ -61,7 +64,10 @@ public class WorldStateManager : MonoBehaviour
         foreach (var layer in backgroundLayers)
         {
             if (layer?.renderer != null)
+            {
                 layer.realSprite = layer.renderer.sprite;
+                layer.realTint = layer.renderer.color;
+            }
         }
         spiritLayer = LayerMask.NameToLayer("SpiritWorld");
 
@@ -131,6 +137,8 @@ public class WorldStateManager : MonoBehaviour
                 continue;
 
             layer.renderer.sprite = IsSpirit ? layer.spiritSprite : layer.realSprite;
+            if (layer.applySpiritTint)
+                layer.renderer.color = IsSpirit ? layer.spiritTint : layer.realTint;
         }
     }
 
