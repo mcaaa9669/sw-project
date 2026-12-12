@@ -21,6 +21,7 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
     [SerializeField] float rattleDuration = 0.25f;  // 한 번 덜컥하는 시간
     [Tooltip("켜면 위아래로만 흔들림 (옆으로 흔들리면 위에 올린 상자가 미끄러져 떨어짐)")]
     [SerializeField] bool verticalShakeOnly;
+    [SerializeField] bool rattleInSpiritWorld;
 
     [SerializeField] PoisonLower requiredDrain;
     [SerializeField] Collider2D blockingSpiritBox;
@@ -112,6 +113,13 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
 
         if (drainReady && !boxBlocks)
         {
+            // Spirit time remains stopped: only blocked feedback is allowed.
+            if (paused)
+            {
+                if (state == State.Rattling) rb.position = pressureRattleCenter;
+                rattleCuePlayed = false;
+                return;
+            }
             if (state != State.Moving)
             {
                 if (state == State.Rattling)
@@ -139,12 +147,13 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
 
     void FixedUpdate()
     {
-        if (paused) return;
+        if (paused && !rattleInSpiritWorld) return;
         if (pressureControlled)
         {
             if (pressureHeld) UpdatePressure();
             return;
         }
+        if (paused) return;
         if (state != State.Rattling) return;
 
         // 돌이 떨어졌으면 원위치로 맞춘 뒤 이동 시작

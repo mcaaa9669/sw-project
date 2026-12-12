@@ -8,6 +8,8 @@ using UnityEngine.SceneManagement;
 public sealed class DeviceWhiteStarSignal : MonoBehaviour
 {
     [SerializeField] Object[] destinationOverrides;
+    [SerializeField] bool activationOnly;
+    [SerializeField] bool highlightTargetEdges;
     readonly Dictionary<Object, int> lastFrames = new();
     readonly List<(UnityEvent signal, UnityAction action)> listeners = new();
 
@@ -18,7 +20,7 @@ public sealed class DeviceWhiteStarSignal : MonoBehaviour
         foreach (var lever in GetComponentsInChildren<Lever>(true))
         {
             Bind(lever.onActivated);
-            Bind(lever.onDeactivated);
+            if (!activationOnly) Bind(lever.onDeactivated);
         }
     }
 
@@ -56,6 +58,12 @@ public sealed class DeviceWhiteStarSignal : MonoBehaviour
             var effect = new GameObject("White Light Device Connection");
             SceneManager.MoveGameObjectToScene(effect, gameObject.scene);
             effect.AddComponent<DeviceWhiteStarFlight>().Begin(origin, target, device);
+            if (highlightTargetEdges && target is SpikedConveyorBelt belt)
+            {
+                var accent = new GameObject("Temporary White Belt Highlight");
+                SceneManager.MoveGameObjectToScene(accent, gameObject.scene);
+                accent.AddComponent<DeviceBeltEdgeHighlight>().Begin(belt);
+            }
         }
     }
 }
@@ -170,6 +178,7 @@ internal sealed class DeviceWhiteStarFlight : MonoBehaviour
     Vector3 TargetPosition()
     {
         if (device == null) return destination;
+        if (target is SpikedConveyorBelt belt) return belt.transform.position;
         if (tileAnchor != null) return tileAnchor.TransformPoint(tileLocalCenter);
         if (target is PoisonLower poison) return poison.SurfaceCenter;
         if (target is MovingPlatform platform) return platform.FeedbackCenter;
@@ -224,5 +233,66 @@ internal sealed class DeviceWhiteStarFlight : MonoBehaviour
             ghosts[i].color = new Color(1f, 1f, 1f, 0.55f * (1f - fade));
         }
         if (fade >= 1f) Destroy(gameObject);
+    }
+}
+
+// Temporary opt-in edge accent; does not alter the target's materials or collisions.
+internal sealed class DeviceBeltEdgeHighlight : MonoBehaviour
+{
+    SpikedConveyorBelt belt;
+    LineRenderer glow, edge;
+    Material material;
+    float elapsed;
+    const int Steps = 12;
+    const int Count = (Steps + 1) * 2;
+
+    internal void Begin(SpikedConveyorBelt target)
+    {
+        belt = target;
+        material = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default"));
+        glow = Make("Soft Edge Glow", 0.12f, 1199);
+        edge = Make("White Edge Accent", 0.035f, 1200);
+        Draw(0f);
+    }
+
+    LineRenderer Make(string label, float width, int order)
+    {
+        var child = new GameObject(label);
+        child.transform.SetParent(transform, false);
+        var line = child.AddComponent<LineRenderer>();
+        line.sharedMaterial = material;
+        line.useWorldSpace = true;
+        line.loop = true;
+        line.positionCount = Count;
+        line.startWidth = line.endWidth = width;
+        line.numCornerVertices = 2;
+        line.sortingOrder = order;
+        return line;
+    }
+
+    void Update()
+    {
+        if (belt == null || !belt.gameObject.activeInHierarchy) { Destroy(gameObject); return; }
+        elapsed += Time.deltaTime;
+        if (elapsed >= 1.8f) { Destroy(gameObject); return; }
+        float fade = Mathf.Clamp01(elapsed / 0.12f) * Mathf.Clamp01((1.8f - elapsed) / 0.45f);
+        Draw(fade * (0.72f + 0.28f * Mathf.Cos(elapsed * Mathf.PI * 4f)));
+    }
+
+    void Draw(float alpha)
+    {
+        for (int i = 0; i < Count; i++)
+        {
+            Vector3 point = belt.SignalOutlinePoint(i, Steps);
+            glow.SetPosition(i, point);
+            edge.SetPosition(i, point);
+        }
+        glow.startColor = glow.endColor = new Color(1f, 0.99f, 0.95f, alpha * 0.18f);
+        edge.startColor = edge.endColor = new Color(1f, 0.99f, 0.95f, alpha * 0.85f);
+    }
+
+    void OnDestroy()
+    {
+        if (material != null) Destroy(material);
     }
 }

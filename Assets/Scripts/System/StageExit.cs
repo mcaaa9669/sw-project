@@ -26,7 +26,7 @@ public sealed class StageExit : MonoBehaviour
     [SerializeField, Tooltip("개수 옆에 띄울 코인 그림. 비우면 'COIN 3 / 10'처럼 글자로만 표시한다.")]
     Sprite coinIcon;
     [SerializeField] TMP_FontAsset coinFont;
-    [SerializeField, Min(0), Tooltip("'3 / N'의 N. 이 출구까지 나온 코인 수 (예: Stage01 출구 8). 0이면 게임 전체 수(CoinSummary.TotalCoins)")]
+    [SerializeField, Min(0), Tooltip("'3 / N'의 N. 이 출구까지 나온 코인 수 (예: Stage01 출구 7). 0이면 게임 전체 수(CoinSummary.TotalCoins)")]
     int coinTotal = 0;
     [SerializeField, Min(0f), Tooltip("코인 수가 커지며 나타나는 시간(초)")]
     float coinSummaryFade = 0.5f;
