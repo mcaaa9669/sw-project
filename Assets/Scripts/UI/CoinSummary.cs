@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,12 +9,18 @@ using UnityEngine.UI;
 //                → 검은 화면과 함께 페이드 아웃되며 컷씬(스토리)이 시작된다.
 public static class CoinSummary
 {
-    // 게임 전체 코인 수. 구간(소스테이지)마다 하나씩: 1-1 ~ 1-8(8개) + 2-1 ~ 2-4(4개)
-    // 구간이 늘거나 줄면 여기와 각 StageExit의 Coin Total을 고친다.
-    // 출구마다 "지금까지 나온 코인 수"를 따로 보여 줄 수 있다 (StageExit의 Coin Total).
-    //   Stage01 출구 : 8  (1-1 ~ 1-8)
-    //   Stage02 출구 : 0  → 이 값(12) 사용
-    public const int TotalCoins = 12;
+    // The current map has 7 Stage01 coins and 4 Stage02 coins.
+    // The new 1-7 keeps its historical coin ID 1-8 for save compatibility.
+    // Old 1-7 belonged to the deleted section and is no longer counted.
+    public const int Stage01Coins = 7;
+    public const int Stage02Coins = 4;
+    public const int TotalCoins = Stage01Coins + Stage02Coins;
+    static readonly HashSet<string> availableCoins = new()
+    {
+        "1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-8",
+        "2-1", "2-2", "2-3", "2-4"
+    };
+    public static bool IsCountedCoin(string id) => id != null && availableCoins.Contains(id);
 
     const float IconSize = 180f;
     const float FontSize = 120f;
@@ -78,7 +85,9 @@ public static class CoinSummary
         text.color = Color.white;
         text.alignment = TextAlignmentOptions.Center;
         text.textWrappingMode = TextWrappingModes.NoWrap;
-        text.text = (icon != null ? "" : "COIN  ") + $"{SaveSession.CoinCount} / {total}";
+        int collected = total == Stage01Coins
+            ? SaveSession.StageCoinCount("Stage01") : SaveSession.CoinCount;
+        text.text = (icon != null ? "" : "COIN  ") + $"{collected} / {total}";
 
         var group = root.GetComponent<CanvasGroup>();
         group.alpha = 0f;

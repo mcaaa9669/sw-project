@@ -1,0 +1,1 @@
+<Project><Target Name="SpiritGlowSource" BeforeTargets="CoreCompile"><ItemGroup><Compile Include="$(MSBuildProjectDirectory)/Assets/Scripts/Gimmicks/SpiritCrateGlow.cs" Condition="!$([System.String]::Copy('@(Compile)').Contains('SpiritCrateGlow.cs'))" /></ItemGroup></Target></Project>

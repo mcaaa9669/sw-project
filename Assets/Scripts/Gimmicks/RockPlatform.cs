@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 // 돌이 올려진 이동 발판 (MovingPlatform과 같은 오브젝트에 붙임)
 // - 버튼(PressureButton.onPressed → Activate)으로 작동
@@ -21,6 +22,7 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
     [SerializeField] float rattleDuration = 0.25f;  // 한 번 덜컥하는 시간
     [Tooltip("켜면 위아래로만 흔들림 (옆으로 흔들리면 위에 올린 상자가 미끄러져 떨어짐)")]
     [SerializeField] bool verticalShakeOnly;
+    [SerializeField] bool rattleInSpiritWorld;
 
     [SerializeField] PoisonLower requiredDrain;
     [SerializeField] Collider2D blockingSpiritBox;
@@ -59,6 +61,11 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
     float rattleTimer;
     bool rattleCuePlayed;
     bool paused;
+    GameObject spiritRattleVisual;
+    TilemapRenderer rattleSourceRenderer;
+    bool spiritRattleVisible;
+    bool sourceRendererWasEnabled;
+
 
     void Awake()
     {
@@ -97,7 +104,8 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
         if (!pressureControlled) return;
         pressureHeld = false;
         platform.StopMoving();
-        if (state == State.Rattling)
+        ClearSpiritRattleVisual();
+        if (state == State.Rattling && !paused)
             rb.position = pressureRattleCenter;
         state = State.Off;
     }
@@ -112,6 +120,13 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
 
         if (drainReady && !boxBlocks)
         {
+            // Spirit time remains stopped: only blocked feedback is allowed.
+            if (paused)
+            {
+                ClearSpiritRattleVisual();
+                rattleCuePlayed = false;
+                return;
+            }
             if (state != State.Moving)
             {
                 if (state == State.Rattling)
@@ -134,17 +149,22 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
 
         rattleTimer += Time.fixedDeltaTime;
         Vector2 offset = RattleOffset();
-        platform.MoveWhileRattling(pressureRattleCenter + offset);
+        if (paused && rattleInSpiritWorld)
+            SetSpiritRattleVisual(offset);
+        else
+            platform.MoveWhileRattling(pressureRattleCenter + offset);
     }
 
     void FixedUpdate()
     {
-        if (paused) return;
+        if (!paused) ClearSpiritRattleVisual();
+        if (paused && !rattleInSpiritWorld) return;
         if (pressureControlled)
         {
             if (pressureHeld) UpdatePressure();
             return;
         }
+        if (paused) return;
         if (state != State.Rattling) return;
 
         // 돌이 떨어졌으면 원위치로 맞춘 뒤 이동 시작
@@ -181,7 +201,62 @@ public class RockPlatform : MonoBehaviour, IWorldPausable
         return false;
     }
 
-    public void SetWorldPaused(bool value) => paused = value;
+    public void SetWorldPaused(bool value)
+    {
+        paused = value;
+        if (value && rattleInSpiritWorld && state == State.Rattling)
+            pressureRattleCenter = rb.position;
+        if (!value) ClearSpiritRattleVisual();
+    }
+
+    void SetSpiritRattleVisual(Vector2 offset)
+    {
+        if (spiritRattleVisual == null)
+        {
+            if (!TryGetComponent(out Tilemap source) ||
+                !TryGetComponent(out rattleSourceRenderer)) return;
+            spiritRattleVisual = new GameObject("Spirit Lift Visual Rattle");
+            spiritRattleVisual.transform.SetParent(transform, false);
+            var visualTiles = spiritRattleVisual.AddComponent<Tilemap>();
+            visualTiles.tileAnchor = source.tileAnchor;
+            visualTiles.orientation = source.orientation;
+            visualTiles.orientationMatrix = source.orientationMatrix;
+            visualTiles.color = source.color;
+            foreach (Vector3Int cell in source.cellBounds.allPositionsWithin)
+            {
+                if (!source.HasTile(cell)) continue;
+                visualTiles.SetTile(cell, source.GetTile(cell));
+                visualTiles.SetTileFlags(cell, TileFlags.None);
+                visualTiles.SetColor(cell, source.GetColor(cell));
+                visualTiles.SetTransformMatrix(cell, source.GetTransformMatrix(cell));
+            }
+            var visualRenderer = spiritRattleVisual.AddComponent<TilemapRenderer>();
+            visualRenderer.sharedMaterials = rattleSourceRenderer.sharedMaterials;
+            visualRenderer.sortingLayerID = rattleSourceRenderer.sortingLayerID;
+            visualRenderer.sortingOrder = rattleSourceRenderer.sortingOrder;
+            visualRenderer.mode = rattleSourceRenderer.mode;
+            visualRenderer.sortOrder = rattleSourceRenderer.sortOrder;
+            // Deliberately no Rigidbody2D/Collider2D: this is feedback only.
+        }
+        if (!spiritRattleVisible)
+        {
+            sourceRendererWasEnabled = rattleSourceRenderer.enabled;
+            spiritRattleVisual.SetActive(sourceRendererWasEnabled);
+            rattleSourceRenderer.enabled = false;
+            spiritRattleVisible = true;
+        }
+        spiritRattleVisual.transform.position = transform.position + (Vector3)offset;
+    }
+
+    void ClearSpiritRattleVisual()
+    {
+        if (!spiritRattleVisible) return;
+        if (spiritRattleVisual != null) spiritRattleVisual.SetActive(false);
+        if (rattleSourceRenderer != null) rattleSourceRenderer.enabled = sourceRendererWasEnabled;
+        spiritRattleVisible = false;
+    }
+
+    void OnDisable() => ClearSpiritRattleVisual();
 
     void OnDrawGizmosSelected()
     {

@@ -42,7 +42,22 @@ public static class SaveSession
         return Write(Guid.NewGuid().ToString("N"), FirstStage, null, Array.Empty<string>());
     }
 
-    public static int CoinCount => Current != null ? (Current.coins?.Length ?? 0) : unsavedCoins.Count;
+    public static int CoinCount => CountCoins(null);
+
+    public static int StageCoinCount(string stage) =>
+        CountCoins(stage == "Stage01" ? "1-" : stage == "Stage02" ? "2-" : null);
+
+    static int CountCoins(string prefix)
+    {
+        IEnumerable<string> coins = Current != null
+            ? Current.coins ?? Array.Empty<string>() : unsavedCoins;
+        var unique = new HashSet<string>();
+        foreach (string id in coins)
+            if (CoinSummary.IsCountedCoin(id) &&
+                (prefix == null || id.StartsWith(prefix, StringComparison.Ordinal)))
+                unique.Add(id);
+        return unique.Count;
+    }
 
     public static bool HasCoin(string coinId)
     {

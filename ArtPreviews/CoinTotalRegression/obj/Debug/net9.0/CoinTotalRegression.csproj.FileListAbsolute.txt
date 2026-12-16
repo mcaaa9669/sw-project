@@ -1,0 +1,15 @@
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\bin\Debug\net9.0\CoinTotalRegression.exe
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\bin\Debug\net9.0\CoinTotalRegression.deps.json
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\bin\Debug\net9.0\CoinTotalRegression.runtimeconfig.json
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\bin\Debug\net9.0\CoinTotalRegression.dll
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\bin\Debug\net9.0\CoinTotalRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\CoinTotalRegression.GeneratedMSBuildEditorConfig.editorconfig
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\CoinTotalRegression.AssemblyInfoInputs.cache
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\CoinTotalRegression.AssemblyInfo.cs
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\CoinTotalRegression.csproj.CoreCompileInputs.cache
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\CoinTotalRegression.sourcelink.json
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\CoinTotalRegression.dll
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\refint\CoinTotalRegression.dll
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\CoinTotalRegression.pdb
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\CoinTotalRegression.genruntimeconfig.cache
+D:\Unity Projects\shell\ArtPreviews\CoinTotalRegression\obj\Debug\net9.0\ref\CoinTotalRegression.dll
