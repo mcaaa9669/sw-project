@@ -16,14 +16,14 @@ EditorBuildSettings:
     guid: 0ff349cb5a8c4a1418347c7368b53ba9
   - enabled: 1
     path: Assets/Scenes/Stages/Stage01.unity
-    guid: 1d001609b69f15b4f90e6ac3cfbf1027
+    guid: 677ca2b9ee8ce874e9711c60c5070142
   - enabled: 1
     path: Assets/Scenes/Main/Cutscene Stage01-02.unity
     guid: 2306abaee0804986b8e37e819abedfd8
   - enabled: 1
     path: Assets/Scenes/Stages/Stage02.unity
-    guid: 722b60cb4670fad49ab44f251f2c9727
-  - enabled: 1
+    guid: d234576a78ed0734d8180a08f9584307
+  - enabled: 0
     path: Assets/Scenes/Stages/Stage03.unity
     guid: 28818169dd7335546a44f4faedc4d824
   - enabled: 1
